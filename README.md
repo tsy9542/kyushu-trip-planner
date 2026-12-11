@@ -51,7 +51,7 @@ on the site, search results also link out to Google Maps and Google.
     to filter recommendations. Hakata is marked as the base.
     The prefecture map and the spot list are side by side on desktop and stack
     on mobile. The interactive location map is below that block.
-  - **景點 / Spots** — 52 spots across Fukuoka city, Itoshima, Kumamoto, Nagasaki,
+  - **景點 / Spots** — 71 spots across Fukuoka city, Itoshima, Kumamoto, Nagasaki,
     Miyazaki and more, including 16 lesser-known spots. Filter by shopping,
     ANIME pilgrimage, nature, history, shrine visits, night views, prefecture,
     and travel time from Hakata. Added 2026-12-11: 南蔵院 (giant reclining
@@ -60,7 +60,18 @@ on the site, search results also link out to Google Maps and Google.
     garden), 清流公園南端エリア・Canal Base (opened 2027-01-09, with
     Mr.Gentleman, ballaholic FUKUOKA and BRISK STAND (BRISKSTAND HAKATA) and
     西日本シティビル (the new Hakata Station-front building, opened
-    2026-07-21) as a "new Hakata" walk.
+    2026-07-21) as a "new Hakata" walk. Added 2026-12-11 (tour-spots
+    edition): 19 more spots taken from day-tour itineraries so they are
+    searchable as spot recommendations — 皿倉山, 唐戶市場, 小倉城庭園,
+    THE OUTLETS KITAKYUSHU, 阿蘇中岳, 大觀峰, 水前寺成趣園, 城彩苑,
+    黑川溫泉, African Safari, 宇佐神宮, 九重夢大橋, 久住花公園, 天安河原,
+    天空小火車, 芥屋大門, 一蘭之森, 龍貓森林, 眼鏡橋. 皿倉山 is flagged
+    prominently on its card, in the overview notice and in the closing-day
+    table: the cable car and slope car are fully suspended 2027/2/15–2/26
+    for inspection, so it cannot be visited on this trip; 久住花公園 is
+    closed in winter and the 芥屋 boat tour is suspended in winter, also
+    marked on their cards. The day-tours page opens with a one-line note
+    that three Yamaguchi spots are not scheduled this time.
   - **美食 / Food** — Tabelog-first recommendations with Tabelog scores and
     Hyakumeiten (百名店) marks where applicable. Categories include ramen and
     other local food, desserts (matcha, pudding, cake, bread, pancakes, ice
@@ -84,12 +95,12 @@ on the site, search results also link out to Google Maps and Google.
     cat cafes Keurig Daimyo / MOCHA Tenjin-Daimyo / Keurig Tenjin LOFT,
     dog cafes Samoyed Park / moffle / Bichon Frise Island / ANELLA CAFE,
     mipig cafe Tenjin micro-pig cafe, and the Tenjin owl & hedgehog cafe;
-    filter by cat / dog / micro-pig / owl & hedgehog, with booking rules
-    and the note that 11 people must split into 2–3 groups) and
+    filter by cat / dog / micro-pig / owl & hedgehog, with booking rules)
+    and
     **素食友善 / Vegetarian-friendly** (8 shops — Vegan Ramen YADOKARI,
     BUGORO ALL VEGAN, Sonu Sonu, ちゃぶや咖喱魚, Evah Dining, Plant-based
     Cafe NICE, AIGNON, べじさら食堂 — with a vegetarian grading guide
-    全素 / 蛋奶素 / 五辛, and 11-person notes for the small shops).
+    全素 / 蛋奶素 / 五辛).
     A third filter group was added on 2026-12-11 (TV edition):
     **平價大份量・學生食堂 / Cheap big-portion student canteens** (16
     cards — 10 shops from the national TV show ヒューマングルメンタリー
@@ -111,10 +122,11 @@ on the site, search results also link out to Google Maps and Google.
     — call first.
   - **一日遊・旅行團 / Day tours** — 12 Klook / KKday day tours from
     Fukuoka (Takachiho + Aso, Yufuin + Beppu, Dazaifu + Yanagawa, Kumamoto,
-    Nagasaki, Kitakyushu, Itoshima and a chartered-van option for 11 people),
+    Nagasaki, Kitakyushu, Itoshima and a chartered-van option),
     each with its verified booking link, meeting point and time, and
     cancellation notes. The 2/22 Klook Takachiho tour the group already
-    booked is listed first so nobody books it twice.
+    booked is listed first so nobody books it twice. The page opens with a
+    one-line note that three Yamaguchi spots are not scheduled this time.
 - **購物 (Shopping)**
   - **連鎖店・生活購物 / Chain stores & daily shopping** — Chain restaurants
     (Matsuya, Sukiya, Saizeriya), convenience stores (7-Eleven, Lawson,
@@ -204,7 +216,7 @@ on the site, search results also link out to Google Maps and Google.
     open daily: 柳橋連合市場, 唐戶市場, 旦過市場; weekend flea markets:
     舞鶴公園 Fukuoka City Market, 2/21 CULTUNE, 唐人町, 天神步行者天國;
     shrine flea markets: 筥崎宮風之市場, 護國神社, 門司港, 雜餉隈),
-    each with address, hours, transport, admission and 11-person notes,
+    each with address, hours, transport and admission,
     plus a "2/20–2/25 剛好碰得到" local-events table (柳川雛祭, 宮地嶽
     光之道, 長崎燈會, 2/21 CULTUNE, 2/25 太宰府梅花祭, 糸島牡蠣小屋,
     舞鶴公園梅園). Dates not yet announced are marked "出發前再確認主辦公告".
@@ -225,9 +237,15 @@ on the site, search results also link out to Google Maps and Google.
   - **交通票券 / Tickets** — JR Kyushu Rail Pass, SUNQ Pass and other transport
     passes, with a calculator to check whether a pass is worth it for the
     places you plan to visit.
-  - **上網 / eSIM & SIM** — eSIM vs. physical SIM comparison for a 6-day trip,
-    with data plans, approximate prices, where to buy, QR-code activation,
-    airport pickup, and how to check whether your phone supports eSIM.
+  - **上網 / eSIM** — 2026-12-11 (declutter edition): the eSIM vs. physical
+    SIM comparison section was removed; the page now keeps only the
+    price-and-safety comparison, expanded to an 8-provider table
+    (KKday, Klook, Trip.com, 威訊, DJB Plus, Saily, Airalo, Shopee) with
+    7-day prices, network type, throttling, refund / cancellation and
+    customer service (prices checked December 2026; Shopee lists seller
+    selection rules only, no unverified price). One-line conclusion plus
+    safety reminders (buy only from official platforms or well-reviewed
+    sellers, never buy QR codes of unknown origin).
   - **實用旅行日文 / Practical travel Japanese** — 81 polite Japanese
     phrases across 10 situations (greetings, ordering, allergies, transport,
     directions, shopping and outfit help, hotel, payment, photos, emergencies).
@@ -256,10 +274,18 @@ days are recorded on their own cards (the CLOSED field in `js/app.js`) and
 in search — e.g. 大和家 and 麺やおの食堂 are closed Sundays (2/21),
 POETRY READING is closed Sunday–Monday (2/21–2/22), 王餃子 and 一喜 are
 closed Sunday and the 2/23 public holiday, 北キツネの大好物 is closed
-Wednesdays (2/24), and 気分上々 has moved (see above). The static
-overview 公休提醒 table was built in the earlier closing-day pass and was
-not re-issued with these 23 shops in this build, so for the TV-edition
-shops check the card itself, not the overview table.
+Wednesdays (2/24), and 気分上々 has moved (see above). These conflicts
+were also added to the static overview 公休提醒 table in a follow-up
+edit, so the table and the cards now agree.
+
+Declutter pass, 2026-12-11: all group-size advice was removed from the
+site (the "11 人" notes, group-splitting advice and the group-tips
+section), page intros were shortened to one line, and each card now keeps
+one highlight line plus address / hours / price / closed days / transport
+/ Google Maps link. Static visible text fell from about 35,298 to about
+19,702 characters (about −44%). All 369 cards were kept; the raw data
+and rendered text contain none of 「11 人」「11人」「分組」「團體」「團員」
+「人多」 (the travel-Japanese numbers card now says 「11 位」).
 
 ## How to view / 怎麼看
 
@@ -296,7 +322,7 @@ js/
                       single-column cards, tables that stack into cards on
                       phones, lazy-loaded images, copy buttons on the
                       Japanese phrases page.
-                      Data arrays: SPOTS (52 spots), FOODS, COUPONS, CHAINS, OMIYAGE
+                      Data arrays: SPOTS (71 spots), FOODS, COUPONS, CHAINS, OMIYAGE
                       (25 entries: 24 souvenirs + 1 推し活 shrine note card),
                       ACTS (fun / night / rainy / morning cards share one
                       array; renderFunCategory renders each fun category into

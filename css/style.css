@@ -13,16 +13,16 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 html,body,button,input,select,textarea,svg text,.maplibregl-map,.maplibregl-ctrl,.maplibregl-popup,.maplibregl-ctrl-attrib{font-family:var(--font-body)}
 a{color:var(--sage-d)}
 button,[role="button"],select,summary{ min-height:2.25rem }
 h1{font-size:1.35rem;margin:0;font-weight:700;letter-spacing:.02em;font-family:var(--font-title)}
-h2{font-size:1.18rem;margin:0 0 .6rem;font-family:var(--font-title);font-weight:700;letter-spacing:.02em}
+h2{font-size:1.12rem;margin:0 0 .45rem;font-family:var(--font-title);font-weight:700;letter-spacing:.02em}
 h3{font-size:1.02rem;margin:0 0 .35rem;font-family:var(--font-title);font-weight:700;letter-spacing:.01em}
 p{margin:.3rem 0}
 .small{font-size:.86rem;color:var(--ink2)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 14px 40px}
 
 /* header — 米白底配鼠尾草綠；標題與資訊列會隨頁面捲走，不再整段黏在頂部遮住內容 */
 header.top{background:var(--card)}
@@ -31,13 +31,13 @@ header.top{background:var(--card)}
 .tabbar.nav-hidden{transform:translateY(-110%)}
 .tabbar-in{max-width:1120px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){.tabbar{transition:none}html{scroll-behavior:auto}}
-.filter-group{margin:14px 0 4px}
+.filter-group{margin:10px 0 2px}
 .filter-group .fg-label{font-size:.82rem;font-weight:700;color:var(--sage-d);letter-spacing:.04em;margin-bottom:2px;font-family:var(--font-title)}
 .filter-group .fg-label span{font-weight:400;color:var(--ink2)}
-.must{background:var(--sage-soft);border-radius:10px;padding:7px 11px;font-size:.86rem}
+.must{background:var(--sage-soft);border-radius:10px;padding:6px 10px;font-size:.85rem;line-height:1.5}
 .must b{color:var(--sage-d)}
 /* 公休日／休店日欄位：每張卡固定位置，撞到行程日期用暖黃、無休用鼠尾草綠、未查證用灰 */
-.closed{background:var(--warn-bg);border:1px solid #e3d3a8;border-radius:10px;padding:7px 11px;font-size:.87rem;line-height:1.6}
+.closed{background:var(--warn-bg);border:1px solid #e3d3a8;border-radius:10px;padding:6px 10px;font-size:.85rem;line-height:1.5}
 .closed b{color:var(--warn-ink)}
 .closed.open{background:var(--sage-soft);border-color:var(--sage-bg)}
 .closed.open b{color:var(--sage-d)}
@@ -45,7 +45,7 @@ header.top{background:var(--card)}
 .closed.unknown b{color:var(--ink2)}
 .closed-table td:first-child{white-space:nowrap;font-weight:700}
 /* 御守：適合誰／產業・身分推薦欄 + 依身分挑御守篩選 */
-.omi-who{background:var(--sage-soft);border:1px solid var(--sage-bg);border-radius:10px;padding:9px 11px;font-size:.87rem;line-height:1.65}
+.omi-who{background:var(--sage-soft);border:1px solid var(--sage-bg);border-radius:10px;padding:7px 10px;font-size:.85rem;line-height:1.55}
 .omi-who-title{font-size:.8rem;font-weight:700;color:var(--sage-d);letter-spacing:.05em;margin-bottom:3px;font-family:var(--font-title)}
 .omi-who b{color:var(--sage-d)}
 .identity-filter{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;box-shadow:var(--shadow);margin:0 0 14px}
@@ -98,13 +98,13 @@ nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:6px 0 9px;scrollbar-width:
 nav.tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;border:1px solid transparent;background:transparent;color:var(--ink2);font-size:.95rem;padding:8px 14px;border-radius:999px;cursor:pointer;font-family:inherit}
 .tab[aria-selected="true"]{background:var(--sage-bg);color:var(--ink);border-color:var(--sage);font-weight:600}
-main{padding-top:18px}
+main{padding-top:12px}
 .page{display:none}
 .page.active{display:block}
 
 /* fixed info */
-.fixed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px}
-.fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.fixed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:12px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:11px 14px;box-shadow:var(--shadow)}
 .fcard .k{font-size:.8rem;color:var(--ink2)}
 .fcard .v{font-weight:700;font-size:1rem;font-family:var(--font-title);letter-spacing:.02em}
 .tag{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;background:var(--sage-bg);color:var(--ink);margin:2px 4px 2px 0}
@@ -112,11 +112,11 @@ main{padding-top:18px}
 .btn{display:inline-flex;align-items:center;gap:6px;background:var(--sage-d);color:#fff !important;border:none;border-radius:10px;padding:8px 14px;font-size:.9rem;text-decoration:none;cursor:pointer;font-family:inherit;min-height:2.25rem}
 .btn.ghost{background:var(--card2);color:var(--ink) !important;border:1px solid var(--line)}
 .btn.sm{padding:5px 10px;font-size:.83rem;min-height:2rem}
-.note{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:10px 14px;font-size:.88rem;margin:12px 0}
-.oknote{background:var(--sage-bg);border-radius:12px;padding:10px 14px;font-size:.88rem;margin:12px 0}
+.note{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:8px 12px;font-size:.86rem;line-height:1.55;margin:10px 0}
+.oknote{background:var(--sage-bg);border-radius:12px;padding:8px 12px;font-size:.86rem;line-height:1.55;margin:10px 0}
 
 /* itinerary */
-.day{display:grid;grid-template-columns:92px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.day{display:grid;grid-template-columns:92px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:11px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
 .day .d{text-align:center}
 .day .d .num{font-size:1.3rem;font-weight:800}
 .day .d .wk{font-size:.82rem;color:var(--ink2)}
@@ -165,20 +165,20 @@ main{padding-top:18px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:.88rem;cursor:pointer;font-family:inherit}
 .chip[aria-pressed="true"]{background:var(--sage-d);color:#fff;border-color:var(--sage-d);font-weight:600}
 select,input[type="search"]{font-family:inherit;font-size:.92rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px}
 .card .head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .card .area{font-size:.78rem;color:var(--ink2);white-space:nowrap}
-.card .desc{font-size:.9rem}
-.trans{background:var(--card2);border-radius:10px;padding:8px 11px;font-size:.85rem}
+.card .desc{font-size:.88rem;line-height:1.55}
+.trans{background:var(--card2);border-radius:10px;padding:6px 10px;font-size:.84rem;line-height:1.5}
 .trans b{color:var(--sage-d)}
-.card .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.card .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
 .badge100{display:inline-block;background:var(--gold);color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px}
 .score{font-weight:800;color:var(--clay)}
 .hero-img{width:100%;height:210px;object-fit:cover;border-radius:var(--radius);display:block}
 figure{margin:0}
 figcaption{font-size:.78rem;color:var(--ink2);padding-top:4px}
-.img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
 .img-grid .hero-img{height:170px}
 
 /* passes / coupons */
@@ -190,9 +190,9 @@ th{background:var(--card2);font-size:.85rem}
 .calc input[type="checkbox"]{width:20px;height:20px;accent-color:var(--sage-d);flex:0 0 auto}
 .calc .result{font-size:1.02rem;font-weight:700;margin-top:10px}
 .coupon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.coupon{border-radius:var(--radius);padding:16px;border:1.5px dashed var(--clay);background:var(--card);box-shadow:var(--shadow)}
+.coupon{border-radius:var(--radius);padding:13px 14px;border:1.5px dashed var(--clay);background:var(--card);box-shadow:var(--shadow)}
 .coupon .big{font-size:1.45rem;font-weight:800;color:var(--clay)}
-section.block{margin:26px 0}
+section.block{margin:18px 0}
 ul.tight{margin:.3rem 0;padding-left:1.25rem}
 ul.tight li{margin:.22rem 0}
 footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-size:.83rem;color:var(--ink2)}
@@ -216,8 +216,8 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
 .jp-num .k{font-size:.88rem;color:var(--sage-d);font-weight:700}
 .jp-num .r{font-size:.78rem;color:var(--ink2)}
 /* 一日遊・旅行團 */
-.tour-facts{display:grid;gap:6px;margin-top:2px}
-.tour-facts .tf{background:var(--card2);border-radius:10px;padding:7px 10px;font-size:.86rem;line-height:1.55}
+.tour-facts{display:grid;gap:5px;margin-top:2px}
+.tour-facts .tf{background:var(--card2);border-radius:10px;padding:6px 10px;font-size:.85rem;line-height:1.5}
 .tour-facts .tf b{color:var(--sage-d)}
 .tour-price{font-size:1.02rem;font-weight:800;color:var(--clay)}
 .tour-price small{font-weight:400;color:var(--ink2);font-size:.78rem}
@@ -226,7 +226,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
 
 /* ============================================================
    手機優先最佳化（2026-12-11）
-   目標：11 人在福岡旅行途中用手機單手查、點、照著走。
+   目標：旅行途中用手機單手查、點、照著走。
    保持原設計：米白底、鼠尾草綠、源泉圓體、無深色模式覆寫。
    ============================================================ */
 :root{--bottom-padding:20px;--tap:44px}
