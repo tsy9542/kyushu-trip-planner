@@ -39,7 +39,7 @@
     <nav class="groups" aria-label="功能分類">
       <button class="gtab" data-group="home" aria-selected="true">總覽</button>
       <button class="gtab" data-group="explore" aria-selected="false">探索・美食<span class="cnt">4</span></button>
-      <button class="gtab" data-group="shopping" aria-selected="false">購物<span class="cnt">5</span></button>
+      <button class="gtab" data-group="shopping" aria-selected="false">購物<span class="cnt">6</span></button>
       <button class="gtab" data-group="leisure" aria-selected="false">娛樂・夜遊・雨天<span class="cnt">9</span></button>
       <button class="gtab" data-group="practical" aria-selected="false">實用資訊<span class="cnt">3</span></button>
     </nav>
@@ -54,6 +54,7 @@
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="limited" data-group="shopping">期間限定</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="coupon" data-group="shopping">購物優惠券</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="omiyage" data-group="shopping">伴手禮</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="mustbuy" data-group="shopping">必吃必買清單</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="fun" data-group="leisure">娛樂總覽</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="karaoke" data-group="leisure">Karaoke</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="sento" data-group="leisure">錢湯・大眾湯</button>
@@ -842,6 +843,19 @@
       <li><b>先講清楚：</b>神席是抽選運，參拜是祈願，不是中選承諾。</li>
       <li><b>不在福岡的名社：</b>東京福德神社、皆中稻荷神社、小網神社，京都車折神社，靜岡川津來宮神社——詳見清單「追星・推し活名社備註」卡，留著日後遠征再排。</li>
     </ul>
+  </section>
+</div>
+
+<!-- ================= MUSTBUY ================= -->
+<div class="page" id="page-mustbuy">
+  <section class="block" style="margin-top:0">
+    <h2>必吃必買清單</h2>
+    <div class="filters">
+      <button class="chip mb-chip" data-mb="all" aria-pressed="true">全部</button>
+      <button class="chip mb-chip" data-mb="dest" aria-pressed="false">目的地必吃必買</button>
+      <button class="chip mb-chip" data-mb="store" aria-pressed="false">商店必買清單</button>
+    </div>
+    <div id="mustBuyList"></div>
   </section>
 </div>
 

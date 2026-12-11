@@ -572,6 +572,8 @@ function closedHtml(name){
   return '<div class="closed'+cls+'"><b>公休日／休店日：</b>'+closedShort(v)+'</div>';
 }
 function spotCard(s){
+  var MBSPOT={'太宰府天滿宮':'dazaifu','柳川遊船・鰻魚蒸籠飯':'yanagawa','糸島・櫻井二見浦':'itoshima','由布院・金鱗湖與湯之坪街道':'yufuin','別府地獄巡禮':'beppu','門司港懷舊區':'mojiko','熊本城':'kumamoto','高千穗峽':'takachiho','阿蘇・草千里':'aso'};
+  var mbBtn=MBSPOT[s.n]?'<button type="button" class="btn sm" onclick="goMustBuy(\''+MBSPOT[s.n]+'\')">到此地必吃必買</button>':'';
   var cats=s.cats.map(function(c){return '<span class="tag">'+CATLABEL[c]+'</span>'}).join('');
   return '<article class="card"><div class="head"><h3>'+s.n+'</h3><span class="area">'+s.pref+'・'+s.area+'</span></div>'
    +'<div>'+(s.niche?'<span class="tag niche">小眾私房</span>':'')+cats+'</div>'
@@ -579,7 +581,7 @@ function spotCard(s){
    +'<p class="desc">'+brief(s.d)+'</p>'
    +closedHtml(s.n)
    +'<div class="trans">從博多：'+cleanNote(s.t)+'（約 '+s.mins+' 分）</div>'
-   +'<div class="links"><a class="btn sm ghost" target="_blank" rel="noopener" href="'+gDir(s.n+' '+s.pref)+'">Google 路線</a>'
+   +'<div class="links">'+mbBtn+'<a class="btn sm ghost" target="_blank" rel="noopener" href="'+gDir(s.n+' '+s.pref)+'">Google 路線</a>'
    +'<a class="btn sm ghost" target="_blank" rel="noopener" href="'+gSearch(s.n+' '+s.pref+' 日本')+'">地圖位置</a></div></article>';
 }
 function foodCard(f){
@@ -744,13 +746,15 @@ applyTourFilter('all');
 /* chains render + filter */
 var CHAINLABEL={foodchain:'連鎖餐飲',konbini:'超商',market:'超市・折扣',dept:'百貨・商場',life:'電器・生活',anime:'ANIME・IP',maid:'女僕咖啡廳',limited:'期間限定'};
 function chainCard(c){
+  var MBCHAIN={'7-Eleven セブンイレブン':'seven','LAWSON ローソン':'lawson','FamilyMart ファミリーマート':'familymart','ドン・キホーテ Don Quijote 唐吉訶德':'donki','LOPIA ロピア 博多 Yodobashi 店':'lopia','業務スーパー Gyomu Super':'gyomu'};
+  var mbBtn=MBCHAIN[c.n]?'<button type="button" class="btn sm" onclick="goMustBuy(\''+MBCHAIN[c.n]+'\')">必買清單</button>':'';
   return '<article class="card" data-hcat="'+c.cat+'"><div class="head"><h3>'+c.n+'</h3><span class="area">'+c.area+'</span></div>'
    +'<div><span class="tag">'+CHAINLABEL[c.cat]+'</span>'+(c.limited?'<span class="tag rose">'+c.limited+'</span>':'')+'</div>'
    +'<p class="desc">'+brief(c.d)+'</p>'
    +closedHtml(c.n)
    +(c.must&&cleanNote(c.must)?'<div class="must">推薦：'+cleanNote(c.must)+'</div>':'')
    +'<div class="trans">'+(c.tip&&cleanNote(c.tip)?cleanNote(c.tip)+'<br>':'')+'從博多約 '+c.mins+' 分</div>'
-   +'<div class="links"><a class="btn sm ghost" target="_blank" rel="noopener" href="'+gDir(c.dir||(c.n+' 福岡'))+'">Google 路線</a>'
+   +'<div class="links">'+mbBtn+'<a class="btn sm ghost" target="_blank" rel="noopener" href="'+gDir(c.dir||(c.n+' 福岡'))+'">Google 路線</a>'
    +'<a class="btn sm ghost" target="_blank" rel="noopener" href="'+gSearch(c.dir||(c.n+' 福岡'))+'">地圖位置</a></div></article>';
 }
 
@@ -975,7 +979,8 @@ document.getElementById('rainyCards').innerHTML=ACTS.filter(function(c){return c
 document.getElementById('rainyCount').textContent='共 '+ACTS.filter(function(c){return c.cat==='rainy';}).length+' 個室內備案';
 
 document.getElementById('couponGrid').innerHTML=COUPONS.map(function(c){
-  return '<div class="coupon"><h3>'+c.n+'</h3><div class="big">'+c.big+'</div><p class="desc" style="font-size:.88rem">'+brief(c.d)+'</p>'+closedHtml(c.n)+'<a class="btn sm" target="_blank" rel="noopener" href="'+c.link+'">'+c.lt+'</a></div>';
+  var mbBtn=(c.n.indexOf('松本清')===0)?' <button type="button" class="btn sm" onclick="goMustBuy(\'matsumoto\')">必買清單</button>':'';
+  return '<div class="coupon"><h3>'+c.n+'</h3><div class="big">'+c.big+'</div><p class="desc" style="font-size:.88rem">'+brief(c.d)+'</p>'+closedHtml(c.n)+'<a class="btn sm" target="_blank" rel="noopener" href="'+c.link+'">'+c.lt+'</a>'+mbBtn+'</div>';
 }).join('');
 
 /* food filter — grouped chips, single-select across all groups */
@@ -1138,6 +1143,327 @@ document.querySelectorAll('#kyushuMap .pref-g').forEach(function(g){
 });
 document.getElementById('prefAllBtn').addEventListener('click',function(){selectPref('all');});
 
+
+/* ---------- 必吃必買清單（2026/12 查價；價格出發前再確認） ---------- */
+var MUSTBUY=[
+{id:'dazaifu',kind:'dest',title:'太宰府天滿宮',groups:[
+ ['必吃',[
+  ['梅枝餅（やす武）','北海道十勝紅豆「雅」＋國產糯米皮，上品不甜膩；每月 25 日艾草、17 日古代米限定','1 個 ¥180・5 個 ¥900','https://umegaemochi.com/','不定休（8:30–18:00）','omiyage|梅枝餅（やす武）'],
+  ['梅枝餅（かさの家）','1922 年創業老店，餅皮香脆；有茶房可坐下配抹茶慢慢吃，和やす武站著吃不同','1 個 ¥180・5 個 ¥900','http://www.kasanoya.com/','無休（9:00–18:00）',''],
+  ['一蘭 太宰府参道店 合格拉麵','全球唯一五角碗＋59cm 合格麵，碗底寫「決定」，考生必吃討彩頭','以現場食券機為準','一蘭 太宰府参道店 太宰府市宰府2-6-2','年中無休','food|一蘭 太宰府参道店（合格拉麵）'],
+  ['参道抹茶甜點','表參道茶房的抹茶＋梅枝餅套餐，逛累坐下休息剛好','','太宰府天滿宮 表參道 茶房 抹茶','未查證','']
+ ]],
+ ['街邊美食',[
+  ['梅枝餅現烤邊走邊吃','參道多家現烤，買 1 個熱熱吃、盒裝帶回分送','','太宰府天滿宮 表參道 梅ヶ枝餅','各店不同',''],
+  ['隈研吾星巴克','木組建築本身就是景點，買杯咖啡拍照休息','','スターバックス 太宰府天満宮表参道店','未查證',''],
+  ['參道草莓大福・冰淇淋','二月草莓季，參道小店的季節甜點邊走邊吃','','太宰府天滿宮 表參道 いちご大福','未查證','']
+ ]],
+ ['紀念品・用品',[
+  ['學業御守','學問之神總本宮的學業錦守・和守・巾着守，考生與研究生首選','初穗料約 ¥1,000–¥2,000','太宰府天滿宮 授与所','本宮無休','omiyage|太宰府天滿宮 學業御守'],
+  ['學業鉛筆','2B／HB／Mark sheet 對應款，可實際帶進考場用','','太宰府天滿宮 授与所 学業鉛筆','本宮無休','omiyage|太宰府天滿宮 學業御守'],
+  ['梅守・夢守・仕事守','健康長壽梅守送長輩、仕事守送上班族、夢守「叶糸」送追夢的人','初穗料約 ¥1,000–¥2,000','太宰府天滿宮 授与所','本宮無休','omiyage|太宰府天滿宮 梅守・夢守・仕事守'],
+  ['御朱印帳','梅花紋御朱印帳，參拜後請御朱印收集','','太宰府天滿宮 御朱印帳','本宮無休','']
+ ]]
+]},
+{id:'yanagawa',kind:'dest',title:'柳川',groups:[
+ ['必吃',[
+  ['元祖本吉屋 鰻魚蒸籠飯','せいろ蒸し發源店，秘傳醬汁拌飯＋炭烤鰻魚二度蒸','せいろ蒸し ¥4,800・定食 ¥5,900','https://www.motoyoshiya.jp/access/','週一休——2/22（一）去不了','food|柳川 若松屋／本吉屋 鰻魚蒸籠飯'],
+  ['若松屋 鰻魚蒸籠飯','川下り下船處附近的老店，和本吉屋二選一或都試','','柳川 若松屋 うなぎ','週三休——2/24（三）去不了','food|柳川 若松屋／本吉屋 鰻魚蒸籠飯'],
+  ['川下り船上小吃','どんこ船上買的冰淇淋與小點，冬天船上有暖桌','','柳川 川下り どんこ船','遊船年中無休','']
+ ]],
+ ['街邊美食',[
+  ['柳川草莓甜點','二月甘王草莓季，沖端一帶咖啡店的季節甜點','','柳川 沖端 カフェ いちご','未查證',''],
+  ['沖端老街小吃','御花周邊老街的和菓子與茶屋，遊船前後散步吃','','柳川 沖端 御花 和菓子','未查證','']
+ ]],
+ ['紀念品・用品',[
+  ['柳川雛祭小物','2/11–4/3 雛祭期間的雛人形吊飾與さげもん小物','','柳川 雛祭 さげもん','未查證',''],
+  ['柳川鰻魚加工品','鰻魚佃煮等常溫加工品，帶回台灣配飯','','柳川 うなぎ 佃煮 土産','未查證',''],
+  ['有明海海苔','柳川近海的海苔製品，輕巧好分送','','柳川 有明海苔 土産','未查證','']
+ ]]
+]},
+{id:'itoshima',kind:'dest',title:'糸島',groups:[
+ ['必吃',[
+  ['糸島牡蠣小屋 炭烤牡蠣','岐志・船越漁港冬季限定，自己炭烤糸島カキ','牡蠣 1kg 約 ¥1,200–¥1,500（炭代另計）','https://www.crossroadfukuoka.jp/feature/itoshima-kaki','各店不同；週二定休店 2/23 休','food|糸島牡蠣小屋（岐志漁港）'],
+  ['牡蠣小屋海鮮（帆立貝・サザエ）','和牡蠣一起烤的帆立貝、蠑螺與烏賊','帆立貝・サザエ 1 個約 ¥300–¥350','https://www.kaki-fujimaru.jp/food','各店不同',''],
+  ['糸島海鮮丼','漁港直營食堂的海鮮丼，牡蠣季之外也吃得到','','糸島 海鮮丼 漁港 食堂','未查證',''],
+  ['夫婦岩周邊海景咖啡','櫻井二見浦看夕陽配咖啡與甜點','','糸島 櫻井二見浦 カフェ','未查證','']
+ ]],
+ ['街邊美食',[
+  ['糸島草莓甜點','二月草莓季，海邊咖啡店的草莓蛋糕與聖代','','糸島 いちご スイーツ カフェ','未查證',''],
+  ['糸島布丁','海邊小店的花鹽布丁等在地甜點，邊看海邊吃','','糸島 プリン 花塩','未查證','']
+ ]],
+ ['紀念品・用品',[
+  ['糸島鹽（またいちの塩）','糸島海水製鹽，料理與伴手禮都好用','','糸島 またいちの塩','未查證',''],
+  ['糸島咖啡豆','海邊自家烘焙咖啡店的豆子，輕巧好帶','','糸島 コーヒー豆 自家焙煎','未查證',''],
+  ['糸島農產加工品','道之驛與直賣所的果醬、調味料等在地加工品','','糸島 直売所 農産加工品','未查證','']
+ ]]
+]},
+{id:'yufuin',kind:'dest',title:'由布院',groups:[
+ ['必吃',[
+  ['B-speak Pロール','山荘無量塔出品的瑞士捲，甘さ控えめ、常賣完先預約','1 本 ¥1,620','https://www.b-speak.net/','不定休（年 2 回）',''],
+  ['鞠智 さつまいもスイートポテト','紅はるか與紫芋的一口地瓜甜點，湯之坪街道邊走邊吃','2 個入 ¥645','鞠智 湯布院 くくち','未查證',''],
+  ['由布院牛奶・布丁','在地酪農的牛奶與布丁，溫泉街散步補給','','湯布院 ミルク プリン','未查證',''],
+  ['金鱗湖周邊午餐','湖畔餐廳的豐後牛與鄉土料理，晨霧後吃午餐','','由布院 金鱗湖 ランチ 豊後牛','未查證','']
+ ]],
+ ['街邊美食',[
+  ['湯之坪街道可樂餅','街道小店的現炸可樂餅，邊逛雜貨邊吃','','湯布院 湯の坪街道 コロッケ','未查證',''],
+  ['湯之坪街道冰淇淋','牛奶冰淇淋與季節口味，溫泉街定番','','湯布院 湯の坪街道 ソフトクリーム','未查證',''],
+  ['由布院布丁・起司蛋糕','街道甜點店的小蛋糕，配咖啡休息','','湯布院 プリン チーズケーキ 湯の坪','未查證','']
+ ]],
+ ['紀念品・用品',[
+  ['溫泉入浴劑・溫泉小物','由布院溫泉的入浴劑，回家也能泡湯氛圍','','湯布院 温泉 入浴剤 土産','未查證',''],
+  ['湯之坪街道雜貨','街道選物店的器皿與布小物，慢慢挑','','湯布院 湯の坪街道 雑貨','各店不同',''],
+  ['由布院柚子胡椒','大分名產柚子胡椒，小瓶好帶、配鍋物絕配','','湯布院 柚子胡椒','未查證','']
+ ]]
+]},
+{id:'beppu',kind:'dest',title:'別府',groups:[
+ ['必吃',[
+  ['海地獄 地獄蒸し焼きプリン','地獄熱水蒸烤的濃厚布丁，卵・牛乳・砂糖而已','1 個 ¥400','http://beppu-jigoku.com/souvenir/index.html','年中無休',''],
+  ['溫泉蛋（海地獄・かまど地獄）','地獄熱湯或噴氣蒸的溫泉蛋，巡禮邊走邊吃','','別府 海地獄 温泉たまご','年中無休',''],
+  ['岡本屋 地獄蒸しプリン・とり天','明礬溫泉老店，布丁加とり天一次滿足','とり天外帶 ¥810','https://jigoku-prin.com/shop/','未查證',''],
+  ['血の池ぷりん','血之池地獄的紅色布丁，拍照也好看','1 個 ¥350','http://beppu-jigoku.com/souvenir/index.html','年中無休','']
+ ]],
+ ['街邊美食',[
+  ['極楽まんじゅう','海地獄出口的地熱蒸小饅頭，一口大小','15 個入 ¥650','https://umijigoku.co.jp/enjoy/gift.html','年中無休',''],
+  ['地獄巡禮足湯小吃','鐵輪一帶足湯旁的蒸物與飲料，泡腳配小吃','','別府 鉄輪 足湯 地獄蒸し','未查證','']
+ ]],
+ ['紀念品・用品',[
+  ['別府竹工藝','別府竹細工的籃子與小物，傳統工藝品','依作品','https://bamboo.beppu-tourism.com/','未查證',''],
+  ['海地獄入浴劑 えんまんの湯','海地獄溫泉水粉末入浴劑','5 袋入 ¥560・10 袋入 ¥1,020','http://beppu-jigoku.com/souvenir/index.html','年中無休',''],
+  ['血の池軟膏・溫泉小物','地獄賣店的溫泉相關小物與軟膏','','別府 血の池地獄 軟膏 土産','年中無休','']
+ ]]
+]},
+{id:'mojiko',kind:'dest',title:'門司港',groups:[
+ ['必吃',[
+  ['燒咖哩（プリンセスピピ 王様焼きカレー）','門司港名物燒咖哩的代表店，起司焗烤咖哩飯','¥1,040 起','門司港 プリンセスピピ 焼きカレー','不定休（主要週二）',''],
+  ['門司港香蕉甜點（バナナピア）','香蕉曾是門司港名產，香蕉啤酒與甜點是定番','バナナピア ¥660','門司港 バナナピア','未查證',''],
+  ['門司港地啤酒','ヴァイツェン與復刻サクラビール，配燒咖哩','330ml ¥780 起（未稅標示）','https://mojikosaryo.com/menu/','未查證',''],
+  ['河豚料理','關門海峽的河豚，門司港與對岸唐戶市場都吃得到','','門司港 ふく料理','未查證','']
+ ]],
+ ['街邊美食',[
+  ['香蕉冰淇淋・香蕉汁','懷舊區小店的香蕉系列邊走邊吃','','門司港 バナナ ソフトクリーム','未查證',''],
+  ['門司港布丁','懷舊區咖啡店的瓶裝布丁，配海峽景色','','門司港 プリン カフェ','未查證','']
+ ]],
+ ['紀念品・用品',[
+  ['啤酒燉燒咖哩調理包','門司港ビール燉的咖哩包，回家加起司焗烤','¥600','https://mojibeer.ntf.ne.jp/onlineshop/curry/','未查證',''],
+  ['復古建築小物','舊門司稅關等洋樓圖案的明信片與雜貨','','門司港レトロ 雑貨 土産','各店不同',''],
+  ['門司港限定商品','香蕉人像與海峽圖案的限定雜貨','','門司港 バナナマン 土産','未查證','']
+ ]]
+]},
+{id:'kumamoto',kind:'dest',title:'熊本城周邊',groups:[
+ ['必吃',[
+  ['熊本拉麵','黑蒜油豚骨拉麵，城彩苑與下通都吃得到','','熊本 ラーメン 黒マー油','未查證','food|熊本 馬肉料理・熊本拉麵'],
+  ['馬肉料理・馬刺し','熊本名物馬刺し與馬肉可樂餅，城彩苑一次收集','','桜の馬場城彩苑 馬刺し 菅乃屋','未查證','food|熊本 馬肉料理・熊本拉麵'],
+  ['太平燕','熊本中華風春雨湯麵，清爽不膩','','熊本 太平燕 城彩苑','未查證',''],
+  ['からし蓮根・いきなり団子','芥末蓮藕與地瓜紅豆糰子，熊本鄉土小吃','','熊本 からし蓮根 いきなり団子','未查證','']
+ ]],
+ ['街邊美食',[
+  ['くまモン人形燒','城彩苑的熊本熊造型人形燒，邊走邊吃','1 個 ¥350','桜の馬場城彩苑 くまモンの人形焼','未查證',''],
+  ['うにコロッケ','天草海膽可樂餅，城彩苑人氣小吃','¥460','桜の馬場城彩苑 うにコロッケ','未查證',''],
+  ['くまモン肉包','熊本熊造型肉包，拍照好看','1 個 ¥800','桜の馬場城彩苑 くまモンの肉まん','未查證','']
+ ]],
+ ['紀念品・用品',[
+  ['熊本熊周邊','城彩苑旬彩館的くまモングッズ專區','','桜の馬場城彩苑 くまモン グッズ','未查證',''],
+  ['熊本銘菓','香梅等熊本老店的和菓子，送禮體面','','熊本 香梅 銘菓 城彩苑','未查證',''],
+  ['熊本酒・燒酎','城彩苑酒藏的熊本燒酎與日本酒','','桜の馬場城彩苑 くまもと酒蔵','未查證','']
+ ]]
+]},
+{id:'takachiho',kind:'dest',title:'高千穗',groups:[
+ ['必吃',[
+  ['高千穗牛','A4 以上等級的高千穗牛牛排，JA 直營餐廳最安心','','高千穂牛 レストラン 和','未查證',''],
+  ['高千穗峽流水麵・鄉土料理','峽谷周邊的鄉土定食與流水麵（季節依店家）','','高千穂峡 そうめん流し','未查證',''],
+  ['チキン南蛮','宮崎名物南蠻炸雞，高千穗食堂也吃得到','','高千穂 チキン南蛮','未查證','']
+ ]],
+ ['街邊美食',[
+  ['道之驛高千穗小吃','道之驛的農產加工品與輕食，一日遊休息點','','道の駅高千穂','無休',''],
+  ['高千穗茶・茶甜點','在地茶的茶飲與甜點，神話小鎮散步配','','高千穂 茶 スイーツ','未查證','']
+ ]],
+ ['紀念品・用品',[
+  ['高千穗神社御守','夫婦杉與結緣相關御守，授與所請','初穗料以授與所為準','高千穂神社 お守り','無休',''],
+  ['神樂面・神樂小物','高千穗神樂的面具與人形小物','','高千穂 神楽面 土産','未查證',''],
+  ['高千穗農產加工品','醬料、果醬等在地加工品，道之驛與直賣所買','','高千穂 農産加工品 道の駅','未查證','']
+ ]]
+]},
+{id:'aso',kind:'dest',title:'阿蘇',groups:[
+ ['必吃',[
+  ['阿蘇牛奶・牛奶冰淇淋','阿蘇酪農的濃厚牛奶與霜淇淋，草千里周邊吃','','阿蘇 ミルク ソフトクリーム 草千里','未查證',''],
+  ['あか牛丼','阿蘇あか牛的牛丼，山線午餐定番','','阿蘇 あか牛丼','未查證',''],
+  ['阿蘇鄉土料理（だご汁・高菜めし）','だご汁與高菜飯，阿蘇的家常味','','阿蘇 だご汁 高菜めし','未查證','']
+ ]],
+ ['街邊美食',[
+  ['草千里休息站小吃','2/22 一日遊停留點的輕食與飲料補給','','草千里 売店 軽食','未查證',''],
+  ['阿蘇牛奶布丁・優格','在地乳製品小甜點，邊看草原邊吃','','阿蘇 ミルクプリン ヨーグルト','未查證','']
+ ]],
+ ['紀念品・用品',[
+  ['阿蘇ミルク牧場乳製品','起司、奶油與冰淇淋等牧場直營乳製品','','らくのうマザーズ 阿蘇ミルク牧場','週二休——2/23（二）去不了',''],
+  ['阿蘇農產加工品','道之驛阿蘇的果醬、調味料與農產加工品','','道の駅阿蘇 農産加工品','未查證',''],
+  ['阿蘇溫泉入浴劑','阿蘇溫泉相關入浴劑與小物','','阿蘇 温泉 入浴剤 土産','未查證','']
+ ]]
+]},
+{id:'seven',kind:'store',title:'7-Eleven',groups:[
+ ['必吃',[
+  ['ななチキ','肉厚多汁的招牌炸雞，櫃檯熱食首選','約 ¥251（含稅）','セブンイレブン ななチキ','無休（24 小時）',''],
+  ['揚げ鶏','和風鹽味、脆皮路線，和ななチキ吃比較','約 ¥251（含稅）','セブンイレブン 揚げ鶏','無休（24 小時）',''],
+  ['セブンカフェ スムージー','冷凍杯現打果昔，水果系口味最受歡迎','約 ¥300–¥417','セブンイレブン セブンカフェ スムージー','無休（24 小時）',''],
+  ['飯糰（明太子・鮭魚）','二月明太子與草莓季限定飯糰輪替快','','セブンイレブン おにぎり 明太子','無休（24 小時）',''],
+  ['三明治・金色系列便當','蛋沙拉三明治與金色系列便當水準穩定','','セブンイレブン サンドイッチ 金の','無休（24 小時）',''],
+  ['7プレミアム ロールケーキ','クリームが主役のふんわりロールケーキ・ミルク，北海道生乳奶油捲（プレミアムロールケーキ系）','約 ¥300（含稅）','セブンイレブン 7プレミアム ロールケーキ','無休（24 小時）','']
+ ]],
+ ['必買日用品',[
+  ['充電線・行動電源','忘帶充電線的救星，櫃檯旁小物區找','','セブンイレブン 充電ケーブル','無休（24 小時）',''],
+  ['折疊傘・雨具','突然下雨先買一把，輕便好帶','','セブンイレブン 折りたたみ傘','無休（24 小時）',''],
+  ['面膜・旅行保養小樣','小包裝保養與面膜，行李減重好幫手','','セブンイレブン フェイスマスク','無休（24 小時）',''],
+  ['常備藥・OK繃','感冒藥等常備藥依藥師指示購買，OK繃先備','','セブンイレブン 常備薬 絆創膏','無休（24 小時）','']
+ ]]
+]},
+{id:'lawson',kind:'store',title:'LAWSON',groups:[
+ ['必吃',[
+  ['からあげクン（原味・辣味・起司）','一口炸雞 5 個入，原味、レッド辣味、北海道チーズ三選','各 ¥288','https://www.lawson.co.jp/recommend/original/detail/1390563_1996.html','無休（24 小時）',''],
+  ['Lチキ','一整片酥脆炸雞，原味與辣味','原味 ¥248・辣味 ¥259','ローソン Lチキ','無休（24 小時）',''],
+  ['Uchi Café プレミアムロールケーキ','生乳捲是 LAWSON 甜點王牌，奶油不膩','約 ¥214','ローソン プレミアムロールケーキ','無休（24 小時）',''],
+  ['Uchi Café 甜點','布丁、巴斯克等週替甜點水準直逼蛋糕店','','ローソン Uchi Cafe スイーツ','無休（24 小時）',''],
+  ['まちかど厨房','店內現做便當與飯糰，熱騰騰最好吃','','ローソン まちかど厨房','無休（24 小時）',''],
+  ['MACHI café 咖啡','現煮咖啡配甜點，晨間補給','','ローソン MACHI cafe コーヒー','無休（24 小時）','']
+ ]],
+ ['必買日用品',[
+  ['無印良品 文具','店內無印專區的原子筆、筆記本與筆袋','','ローソン 無印良品 文房具','無休（24 小時）',''],
+  ['無印良品 化妝品','敏感肌化妝水、導入液與卸妝油小包裝','','ローソン 無印良品 化粧水','無休（24 小時）',''],
+  ['無印良品 零食','不揃いバウム與咖哩調理包，超商就買得到','','ローソン 無印良品 バウム カレー','無休（24 小時）',''],
+  ['無印良品 襪子・手部保養','足なり直角襪與護手霜，臨時補貨方便','襪子 ¥430・護手霜 ¥548','ローソン 無印良品 靴下 ハンドクリーム','無休（24 小時）','']
+ ]]
+]},
+{id:'familymart',kind:'store',title:'FamilyMart',groups:[
+ ['必吃',[
+  ['ファミチキ','無骨炸雞是三家超商最有名的單品','¥248','ファミリーマート ファミチキ','無休（24 小時為主）',''],
+  ['ファミマ・ザ・クレープ','生巧克力可麗餅，甜點櫃人氣款','生チョコ ¥270','ファミリーマート ファミマ・ザ・クレープ','無休（24 小時為主）',''],
+  ['スフレ・プリン','起司舒芙蕾＋卡士達布丁雙層口感','¥360','ファミリーマート スフレプリン','無休（24 小時為主）',''],
+  ['FAMIMA CAFE 咖啡','現煮咖啡配炸雞，晨間定番','','ファミリーマート FAMIMA CAFE','無休（24 小時為主）',''],
+  ['飯糰（紅鮭等）','手巻紅鮭等飯糰，趕車前快速補給','','ファミリーマート おにぎり 紅しゃけ','無休（24 小時為主）',''],
+  ['ファミマル零食','自有品牌ファミマル的零食與甜點','','ファミリーマート ファミマル お菓子','無休（24 小時為主）','']
+ ]],
+ ['必買日用品',[
+  ['ファミマル襪子・毛巾','自有品牌襪子與毛巾意外好買，聯名款先搶','','ファミリーマート ファミマル 靴下 タオル','無休（24 小時為主）',''],
+  ['IP 聯名雜貨','聯名包裝零食與小物常在這家首發','','ファミリーマート コラボ 雑貨','無休（24 小時為主）',''],
+  ['充電線・電池','臨時缺電的救星，小物區找','','ファミリーマート 充電ケーブル 電池','無休（24 小時為主）','']
+ ]]
+]},
+{id:'donki',kind:'store',title:'唐吉訶德',groups:[
+ ['必吃',[
+  ['情熱価格 しいたけスナック','香菇脆片是情熱価格人氣零食，輕巧好分送','','ドン・キホーテ しいたけスナック','無固定公休日（深夜營業）',''],
+  ['情熱価格 ごまにんにく・混合堅果','大包裝堅果與蒜味零食，自用掃貨','','ドン・キホーテ ごまにんにく ミックスナッツ','無固定公休日（深夜營業）',''],
+  ['烤地瓜（焼き芋）','店門口的熱烤地瓜，冬天邊走邊吃','','ドン・キホーテ 焼き芋','無固定公休日（深夜營業）',''],
+  ['伴手禮零食整盒','KitKat 抹茶等整盒零食湊免稅門檻；博多通りもん在博多站買更齊','','ドン・キホーテ お菓子 詰め合わせ','無固定公休日（深夜營業）','omiyage|博多通りもん（博多通饅頭）'],
+  ['一蘭袋麵等拉麵禮盒','人氣拉麵禮盒一次買齊，先比博多站價格','','ドン・キホーテ 一蘭 袋麺','無固定公休日（深夜營業）','']
+ ]],
+ ['必買日用品',[
+  ['藥妝（面膜・防曬）','毛穴撫子米面膜、防曬等先比松本清再湊門檻','','ドン・キホーテ フェイスマスク 日焼け止め','無固定公休日（深夜營業）',''],
+  ['電器・美容家電','吹風機與美容家電先和 Bic Camera 比價再買','','ドン・キホーテ 美容家電 ドライヤー','無固定公休日（深夜營業）',''],
+  ['行李箱・收納用品','行李爆掉時的救星，深夜也買得到','','ドン・キホーテ スーツケース 収納','無固定公休日（深夜營業）',''],
+  ['IP 雜貨・限定包裝','角色雜貨與限定包裝，深夜慢慢挖寶','','ドン・キホーテ キャラクター 雑貨','無固定公休日（深夜營業）','']
+ ]]
+]},
+{id:'lopia',kind:'store',title:'LOPIA',groups:[
+ ['必吃',[
+  ['甘王草莓整盒','百貨價的一半左右，買回飯店吃最划算','','ロピア 博多 あまおう いちご','公休日未查證（依 Yodobashi 博多）',''],
+  ['自製熟食與大披薩','肉舖起家的熟食與大份量披薩是隱藏強項','','ロピア 博多 惣菜 ピザ','公休日未查證（依 Yodobashi 博多）',''],
+  ['和牛肉片','大份量肉品價格有感，住宿能煮再買','','ロピア 博多 和牛','公休日未查證（依 Yodobashi 博多）',''],
+  ['便宜零食整盒','散裝零食先在這裡比價，伴手禮補貨','','ロピア 博多 お菓子','公休日未查證（依 Yodobashi 博多）',''],
+  ['水果・生鮮','季節水果整盒買，回飯店當宵夜','','ロピア 博多 果物','公休日未查證（依 Yodobashi 博多）','']
+ ]],
+ ['必買日用品',[
+  ['日用品大包裝','衛生紙等大包裝日用品，長住補給','','ロピア 博多 日用品','公休日未查證（依 Yodobashi 博多）',''],
+  ['調味料・乾貨','日本調味料與乾貨，帶回台灣下廚用','','ロピア 博多 調味料','公休日未查證（依 Yodobashi 博多）',''],
+  ['伴手禮補貨袋','買太多先在同棟百圓店買分裝袋','','ヨドバシ博多 ロピア 収納袋','公休日未查證（依 Yodobashi 博多）','']
+ ]]
+]},
+{id:'gyomu',kind:'store',title:'業務超市',groups:[
+ ['必吃',[
+  ['冷凍甜點','業務用冷凍蛋糕與甜點，大包裝便宜','','業務スーパー 冷凍スイーツ','無固定公休日（依分店）',''],
+  ['大包裝零食','以公斤計價的零食，自用掃貨最划算','','業務スーパー お菓子 大容量','無固定公休日（依分店）',''],
+  ['業務用咖哩・調理包','大包裝咖哩與調理包，帶回台灣慢慢吃','','業務スーパー カレー レトルト','無固定公休日（依分店）',''],
+  ['進口零食','進口餅乾巧克力常比一般超市便宜','','業務スーパー 輸入菓子','無固定公休日（依分店）',''],
+  ['冷凍食品','冷凍餃子等業務用冷凍品，住宿能煮再買','','業務スーパー 冷凍食品 餃子','無固定公休日（依分店）','']
+ ]],
+ ['必買日用品',[
+  ['調味料大包裝','醬油、味噌等業務用調味料','','業務スーパー 調味料','無固定公休日（依分店）',''],
+  ['乾貨・罐頭','海苔、罐頭等常溫乾貨好攜帶','','業務スーパー 乾物 缶詰','無固定公休日（依分店）',''],
+  ['伴手禮補貨','便宜零食整箱買，先確認行李重量','','業務スーパー お土産 補充','無固定公休日（依分店）','']
+ ]]
+]},
+{id:'matsumoto',kind:'store',title:'松本清',groups:[
+ ['必吃',[
+  ['matsukiyo 自有品牌零食','自有品牌食品與健康零食，湊門檻順手帶','','マツモトキヨシ matsukiyo 食品','無固定公休日（依分店）',''],
+  ['維他命・健康食品','B 群等健康食品，依標示與藥師指示選','','マツモトキヨシ 健康食品 ビタミン','無固定公休日（依分店）',''],
+  ['喉糖・口罩周邊食品','旅行常備的喉糖與能量補給','','マツモトキヨシ のど飴','無固定公休日（依分店）',''],
+  ['飲料・能量飲','逛街補水與提神飲料','','マツモトキヨシ 飲料 エナジードリンク','無固定公休日（依分店）',''],
+  ['蛋白棒・輕食','趕行程時的輕食補給','','マツモトキヨシ プロテインバー','無固定公休日（依分店）','']
+ ]],
+ ['必買日用品',[
+  ['面膜・防曬','人氣面膜與防曬先比唐吉再集中一家湊折扣','','マツモトキヨシ フェイスマスク 日焼け止め','無固定公休日（依分店）','coupon|松本清（マツモトキヨシ）'],
+  ['眼藥水・常備藥','依藥師指示購買，攜帶回台先查規定','','マツモトキヨシ 目薬 常備薬','無固定公休日（依分店）',''],
+  ['matsukiyo 自有品牌日用品','口罩、衛生用品等自有品牌划算款','','マツモトキヨシ matsukiyo 日用品','無固定公休日（依分店）',''],
+  ['髮品・保養','髮膜與保養品，滿額折扣見購物券頁','','マツモトキヨシ ヘアケア スキンケア','無固定公休日（依分店）','coupon|松本清（マツモトキヨシ）']
+ ]]
+]}
+];
+function mbItemHtml(it){
+  var link=it[3]||'';
+  var linkHtml='';
+  if(link.indexOf('http')===0){linkHtml='<a class="btn sm ghost" target="_blank" rel="noopener" href="'+link+'">官方連結</a>';}
+  else if(link){linkHtml='<a class="btn sm ghost" target="_blank" rel="noopener" href="'+gSearch(link)+'">Google Maps</a>';}
+  var internalHtml='';
+  if(it[5]){var p=it[5].split('|');internalHtml='<button type="button" class="btn sm" onclick="goInternalCard(\''+p[0]+'\',\''+p[1]+'\')">站內卡片</button>';}
+  return '<article class="card mb-card"><h3>'+it[0]+'</h3>'
+   +'<p class="desc">'+it[1]+'</p>'
+   +(it[2]?'<div class="trans">參考價：<b>'+it[2]+'</b>（2026 年 12 月查價，出發前再確認）</div>':'')
+   +'<div class="closed'+(it[4].indexOf('未查證')>=0?' unknown':(/^(無休|年中無休|無固定)/.test(it[4])?' open':''))+'"><b>公休日／休店日：</b>'+it[4]+'</div>'
+   +'<div class="links">'+internalHtml+linkHtml+'</div></article>';
+}
+function renderMustBuy(){
+  var el=document.getElementById('mustBuyList');if(!el)return;
+  el.innerHTML=MUSTBUY.map(function(sec){
+    return '<section class="block mb-section" id="mb-'+sec.id+'" data-kind="'+sec.kind+'"><h2>'+sec.title+'</h2>'
+     +sec.groups.map(function(g){
+        return '<h3 class="mb-group-title">'+g[0]+'</h3><div class="cards">'+g[1].map(mbItemHtml).join('')+'</div>';
+      }).join('')
+     +'</section>';
+  }).join('');
+}
+function applyMustBuyFilter(f){
+  document.querySelectorAll('.mb-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.mb===f?'true':'false');});
+  document.querySelectorAll('.mb-section').forEach(function(sec){
+    sec.classList.toggle('hidden',!(f==='all'||sec.dataset.kind===f));
+  });
+}
+document.querySelectorAll('.mb-chip').forEach(function(ch){
+  ch.addEventListener('click',function(){applyMustBuyFilter(ch.dataset.mb);});
+});
+renderMustBuy();
+function goMustBuy(id){
+  var sec=null;MUSTBUY.forEach(function(s){if(s.id===id)sec=s;});
+  goPage('mustbuy');
+  applyMustBuyFilter(sec?sec.kind:'all');
+  setTimeout(function(){
+    var el=document.getElementById('mb-'+id);
+    if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('search-flash');void el.offsetWidth;el.classList.add('search-flash');setTimeout(function(){el.classList.remove('search-flash');},2500);}
+  },90);
+}
+function goInternalCard(page,title){
+  try{
+    if(page==='food'){document.querySelectorAll('.food-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f==='all'?'true':'false');});if(typeof applyFoodFilter==='function')applyFoodFilter('all');}
+    if(page==='omiyage'){try{currentOmiCat='all';currentOmiIdent='all';}catch(e2){}document.querySelectorAll('.omi-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.o==='all'?'true':'false');});document.querySelectorAll('.ident-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.ident==='all'?'true':'false');});document.querySelectorAll('#omiCards .card').forEach(function(c){c.classList.remove('hidden');});}
+  }catch(err){}
+  goPage(page);
+  setTimeout(function(){
+    var pg=document.getElementById('page-'+page);if(!pg)return;
+    var cards=pg.querySelectorAll('.card,.coupon');
+    for(var i=0;i<cards.length;i++){
+      var h=cards[i].querySelector('h3');
+      if(h&&h.textContent.indexOf(title)>=0){cards[i].scrollIntoView({behavior:'smooth',block:'center'});cards[i].classList.remove('search-flash');void cards[i].offsetWidth;cards[i].classList.add('search-flash');setTimeout(function(){cards[i].classList.remove('search-flash');},2500);return;}
+    }
+  },90);
+}
+
 /* ---------- 全站檢索（標題右邊區塊）：搜尋所有分頁的卡片與章節，點結果直接跳頁定位 ---------- */
 (function(){
   var input=document.getElementById('siteSearchInput');
@@ -1145,7 +1471,7 @@ document.getElementById('prefAllBtn').addEventListener('click',function(){select
   var clearBtn=document.getElementById('siteSearchClear');
   var wrap=document.getElementById('siteSearch');
   if(!input||!box)return;
-  var PAGE_LABELS={home:'總覽・每日安排',map:'九州地圖探索',food:'美食（Tabelog）',spots:'景點篩選',tours:'一日遊・旅行團',pass:'交通票券',sim:'上網 eSIM',coupon:'購物優惠券',chains:'連鎖店・生活購物',limited:'期間限定',fun:'娛樂總覽',karaoke:'Karaoke',sento:'錢湯・大眾湯',live:'音樂・Live House',market:'市集・市場',cinema:'電影院',night:'深夜夜遊',morning:'晨間・早起',rainy:'雨天備案',omiyage:'伴手禮',digs:'挖寶・選物・古著',japanese:'實用旅行日文'};
+  var PAGE_LABELS={home:'總覽・每日安排',map:'九州地圖探索',food:'美食（Tabelog）',spots:'景點篩選',tours:'一日遊・旅行團',pass:'交通票券',sim:'上網 eSIM',coupon:'購物優惠券',chains:'連鎖店・生活購物',limited:'期間限定',fun:'娛樂總覽',karaoke:'Karaoke',sento:'錢湯・大眾湯',live:'音樂・Live House',market:'市集・市場',cinema:'電影院',night:'深夜夜遊',morning:'晨間・早起',rainy:'雨天備案',omiyage:'伴手禮',mustbuy:'必吃必買清單',digs:'挖寶・選物・古著',japanese:'實用旅行日文'};
   function sNorm(s){return String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/'/g,'').replace(/[・·]/g,' ').replace(/\s+/g,' ').trim();}
   function snippet(s,n){s=plainText(String(s||'').replace(/<[^>]*>/g,'')).replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n)+'…':s;}
   /* 中英日同義詞：打 coffee 也找得到「咖啡」、打 sukia 也找得到「すき家」 */
@@ -1184,6 +1510,7 @@ document.getElementById('prefAllBtn').addEventListener('click',function(){select
   addEntry('舞鶴公園梅園','market','舞鶴公園梅園約 270 株梅，1 月下旬–2 月中旬開花，比太宰府早開，可跟大濠公園、福岡城跡排半天','梅園 梅花 舞鶴公園 在地活動表 常態體驗','舞鶴公園梅園');
   OMIYAGE.forEach(function(o){var identText='';if(o.ident){identText=o.ident.split(',').map(function(k){return (typeof OMI_IDENT_LABELS!=='undefined'&&OMI_IDENT_LABELS[k])?OMI_IDENT_LABELS[k]:k;}).join(' ');}addEntry(o.n,'omiyage',o.d,o.price+' '+o.where+' '+(o.must||'')+' '+(o.gift||'')+' '+(o.bring||'')+' '+(o.kw||'')+' '+String(o.who||'').replace(/<[^>]*>/g,' ')+' '+identText+' 適合誰 產業 身分推薦 伴手禮 必買 お土産'+(o.cat.indexOf('fukuoka')>=0?' 福岡必買特色':'')+(o.cat.indexOf('omamori')>=0?' 神社御守 緣起物 御守 お守り':''));});
   COUPONS.forEach(function(c){addEntry(c.n,'coupon',c.d,c.big);});
+  if(typeof MUSTBUY!=='undefined'){MUSTBUY.forEach(function(sec){addEntry(sec.title+'必吃必買','mustbuy',sec.title+'的必吃、街邊美食與紀念品清單','必吃必買 必買清單 '+(sec.kind==='store'?'商店必買清單 超商必買':'目的地必吃必買')+' '+sec.title,sec.title);sec.groups.forEach(function(g){g[1].forEach(function(it){addEntry(it[0],'mustbuy',it[1],'必吃必買 必買清單 '+(sec.kind==='store'?'商店必買清單 超商必買':'目的地必吃必買')+' '+sec.title+' '+g[0]+' '+(it[2]||'')+' '+it[4],it[0]);});});});}
   if(typeof PHRASES!=='undefined'){PHRASES.forEach(function(p){addEntry(p.zh,'japanese',p.ja+' '+p.kana+' '+p.romaji,(JPLABEL[p.cat]||'')+' 日文 日本語 '+(p.note||''),p.zh);});}
   document.querySelectorAll('.page').forEach(function(pg){
     var page=pg.id.replace('page-','');
@@ -1236,6 +1563,7 @@ document.getElementById('prefAllBtn').addEventListener('click',function(){select
       if(page==='omiyage'){try{currentOmiCat='all';currentOmiIdent='all';}catch(e2){}document.querySelectorAll('.omi-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.o==='all'?'true':'false');});document.querySelectorAll('.ident-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.ident==='all'?'true':'false');});document.querySelectorAll('#omiCards .card').forEach(function(c){c.classList.remove('hidden');});}
       if(page==='spots'){activeCats.clear();document.querySelectorAll('#catFilters .chip').forEach(function(x){x.setAttribute('aria-pressed','false');});document.getElementById('prefSelect').value='all';document.getElementById('timeSelect').value='999';document.getElementById('spotSearch').value='';renderSpots();}
       if(page==='japanese'){document.querySelectorAll('.jp-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.j==='all'?'true':'false');});if(typeof applyJpFilter==='function')applyJpFilter('all');}
+      if(page==='mustbuy'){if(typeof applyMustBuyFilter==='function')applyMustBuyFilter('all');}
       if(page==='tours'){document.querySelectorAll('.tour-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.t==='all'?'true':'false');});if(typeof applyTourFilter==='function')applyTourFilter('all');}
     }catch(err){}
   }
@@ -1245,7 +1573,7 @@ document.getElementById('prefAllBtn').addEventListener('click',function(){select
   function findTarget(entry){
     var pg=document.getElementById('page-'+entry.page);if(!pg)return null;
     var nt=sNorm(entry.targetTitle);if(!nt)return null;
-    var cands=pg.querySelectorAll('.card,.day,.fcard,.coupon,section.block');
+    var cands=pg.querySelectorAll('.card,.day,.fcard,.coupon,.mb-section,section.block');
     var fallback=null,bestText=null;
     for(var i=0;i<cands.length;i++){
       var el=cands[i];var hn=sNorm(headingOf(el));

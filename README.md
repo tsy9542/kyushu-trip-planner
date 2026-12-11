@@ -21,7 +21,7 @@ itineraries are intentionally not included.
 
 ## What is inside / 網站內容
 
-The site has 22 pages under 5 top-level groups. The top bar shows the
+The site has 23 pages under 5 top-level groups. The top bar shows the
 5 groups; each group opens its own second row of pages, so the navigation
 stays short even as pages are added. There is also a site-wide search box
 in the header (Ctrl/⌘+K): it searches every page, supports English and
@@ -137,7 +137,31 @@ on the site, search results also link out to Google Maps and Google.
     cancellation notes. The 2/22 Klook Takachiho tour the group already
     booked is listed first so nobody books it twice. (The three Yamaguchi
     spots are not scheduled this trip; they are not listed as cards.)
-- **購物 (Shopping)**
+- **購物 (Shopping)** — 6 pages.
+  - **必吃必買清單 / Must-eat & must-buy list** — Added 2026-12-11,
+    16 sections and 145 mini-cards: 9 destinations (太宰府天滿宮, 柳川,
+    糸島, 由布院, 別府, 門司港, 熊本城周邊, 高千穗, 阿蘇), each split
+    into 必吃 / 街邊美食 / 紀念品・用品, and 7 shops (7-Eleven, LAWSON,
+    FamilyMart, 唐吉訶德, LOPIA, 業務超市, 松本清), each split into
+    必吃 / 必買日用品. Every item has one highlight line, a reference
+    price where verified (priced December 2026, re-check before the
+    trip; no price shown where it could not be verified), a closed-day
+    field (「未查證」 where it could not be verified), and an official
+    link or Google Maps search; items already on the site have a
+    「站內卡片」 button jumping back to the original card. The page
+    opens straight from its title to the filter chips (全部 /
+    目的地必吃必買 / 商店必買清單), with no intro paragraph or
+    conclusion box. 9 spot cards have a 「到此地必吃必買」 button and
+    6 chain-store cards have a 「必買清單」 button (Matsumoto Kiyoshi's
+    is on its coupon card); each jumps to the list, applies the
+    matching filter and scrolls to the right section. Site search
+    covers the new list (必吃必買, 必買清單, 超商必買, 梅枝餅,
+    からあげクン, ファミチキ, ななチキ, 無印良品 and more). Price
+    spot checks: 梅枝餅 ¥180 each, 本吉屋 ¥4,800, 糸島牡蠣
+    1kg ¥1,200–1,500, B-speak ¥1,620, 別府布丁 ¥400, 門司港燒咖哩
+    from ¥1,040, convenience-store fried chicken ¥248–288.
+    プレミアムロールケーキ is LAWSON's Uchi Café signature (listed
+    under LAWSON); 7-Eleven lists its own 7プレミアム ロールケーキ.
   - **連鎖店・生活購物 / Chain stores & daily shopping** — Chain restaurants
     (Matsuya, Sukiya, Saizeriya), convenience stores (7-Eleven, Lawson,
     FamilyMart), cheap supermarkets (LOPIA and others), department stores,
@@ -335,6 +359,15 @@ cable-car suspension (2027/2/15–2/26, seasonal inspection), the 久住花公�
 winter closure and the 芥屋 boat winter suspension (seasonal warnings,
 not closures), and the PARCO 2027/2/28 end-of-business notice (the
 mall is still open during the trip).
+Must-eat & must-buy list pass, 2026-12-11: added the 「必吃必買清單」
+page under Shopping (Shopping is now 6 pages, the site 23 pages):
+16 sections, 145 mini-cards (9 destinations × 必吃 / 街邊美食 /
+紀念品・用品, 7 shops × 必吃 / 必買日用品), jump buttons on 9 spot
+cards (「到此地必吃必買」) and 6 chain-store cards plus the
+Matsumoto Kiyoshi coupon card (「必買清單」), and full site-search
+coverage of the new list. No existing card was deleted and the
+overview and its closed-day table were untouched; the card total
+went from 366 to 511 (366 existing cards + 145 new mini-cards).
 
 ## How to view / 怎麼看
 
@@ -362,7 +395,7 @@ css/
                       filters, passes / coupons)
   maplibre.css        MapLibre vendor CSS, extracted unchanged — do not edit
 js/
-  app.js              Main programme: two-level navigation (5 groups, 22 pages),
+  app.js              Main programme: two-level navigation (5 groups, 23 pages),
                       site-wide search (SYN synonyms + INDEX, Ctrl/⌘+K),
                       slim sticky tabbar hide-on-scroll, food / spot /
                       souvenir / chain-store / fun filters and cards, pass

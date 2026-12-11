@@ -193,6 +193,9 @@ th{background:var(--card2);font-size:.85rem}
 .coupon{border-radius:var(--radius);padding:13px 14px;border:1.5px dashed var(--clay);background:var(--card);box-shadow:var(--shadow)}
 .coupon .big{font-size:1.45rem;font-weight:800;color:var(--clay)}
 section.block{margin:18px 0}
+.mb-section{scroll-margin-top:112px}
+.mb-group-title{margin:14px 0 8px;color:var(--sage-d)}
+.mb-card .desc{font-size:.9rem}
 ul.tight{margin:.3rem 0;padding-left:1.25rem}
 ul.tight li{margin:.22rem 0}
 footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-size:.83rem;color:var(--ink2)}
