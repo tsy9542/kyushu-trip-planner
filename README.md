@@ -1,0 +1,109 @@
+# Kyushu Trip Planner / 九州旅行規劃工具
+
+A practical, shareable trip-planning website for a group trip to Kyushu, Japan.
+No slogans, no filler — just the information the group needs to decide where to go,
+what to eat, and how to get there.
+
+實用取向的九州旅行規劃網站，給整團一起看的版本。
+
+## Trip / 這次旅行
+
+- **Dates:** 2027-02-20 – 2027-02-25
+- **Group:** 11 people
+- **Base:** Hakata, Fukuoka — all day trips start from Hakata
+- **Hotel:** Grand Prime, 2027-02-20 – 2027-02-25
+- **Fixed plans:**
+  - 2027-02-22 — Klook Takachiho Gorge day tour (Mt. Aso, Kusasenrigahama, Takachiho Gorge, Takachiho River boat ride)
+  - 2027-02-24 — Group dinner at Akariya, Hakata
+
+This site is written for the whole group, not for one person. Personal
+itineraries are intentionally not included.
+
+## What is inside / 網站內容
+
+- **Overview / 總覽** — Daily plan for 2027-02-20 – 2027-02-25, fixed events, hotel information.
+- **Kyushu map / 九州地圖** — A real-shape SVG map of the seven Kyushu prefectures
+  (Fukuoka, Saga, Nagasaki, Kumamoto, Oita, Miyazaki, Kagoshima). Click a prefecture
+  to filter recommendations. Hakata is marked as the base.
+  The prefecture map and the spot list are side by side on desktop and stack
+  on mobile. The interactive location map is below that block.
+- **Spots / 景點** — 48 spots across Fukuoka city, Itoshima, Kumamoto, Nagasaki,
+  Miyazaki and more, including 16 lesser-known spots. Filter by shopping,
+  ANIME pilgrimage, nature, history, shrine visits, night views, prefecture,
+  and travel time from Hakata.
+- **Food / 美食** — Tabelog-first recommendations with Tabelog scores and
+  Hyakumeiten (百名店) marks where applicable. Categories include ramen and
+  other local food, desserts (matcha, pudding, cake, bread, pancakes, ice
+  cream, drinks, crepes), izakaya, and bars. Each entry lists the shop's
+  signature / most-recommended items.
+- **Tickets / 交通票券** — JR Kyushu Rail Pass, SUNQ Pass and other transport
+  passes, with a calculator to check whether a pass is worth it for the
+  places you plan to visit.
+- **Coupons / 購物券** — Discount and tax-free coupons for Don Quijote,
+  Bic Camera, Matsumoto Kiyoshi, Yodobashi Camera and other drugstores /
+  electronics stores. Tax-refund notes follow the post-November 2026
+  pay-first, refund-later system.
+- **Souvenirs / 伴手禮** — 13 recommended souvenirs with the best place to buy
+  each one (airport duty-free is usually cheapest, Hakata Station has the
+  widest selection).
+- **eSIM / SIM / 上網** — eSIM vs. physical SIM comparison for a 6-day trip,
+  with data plans, approximate prices, where to buy, QR-code activation,
+  airport pickup, and how to check whether your phone supports eSIM.
+
+Every food and spot entry includes transport from Hakata and a Google Maps
+route link.
+
+## How to view / 怎麼看
+
+### Option 1: Open the file directly
+
+Open `index.html` in a browser. No build step and no server is required.
+
+### Option 2: GitHub Pages
+
+1. Go to the repository **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+3. Choose branch `main` and folder `/ (root)`, then save.
+4. The site will be published at
+   `https://tsy9542.github.io/kyushu-trip-planner/`
+
+## Files / 檔案
+
+```text
+index.html   The whole website in one file (images inlined)
+README.md    This file
+```
+
+`index.html` is an exported, self-contained build. To change content, edit the
+source site and re-export it as `index.html`; do not hand-edit the exported
+file for large changes.
+
+## Sources and notes / 資料來源與提醒
+
+- Food scores and Hyakumeiten marks are from Tabelog.
+- Travel and food write-ups link to Dcard, Threads, Instagram Reels and
+  YouTube Shorts posts where available, so you can check the original review.
+- Prices for transport passes, coupons and eSIM / SIM plans were checked in
+  November–December 2026. Prices, availability and tax-refund rules can change.
+  Confirm them again before booking or buying.
+- The shared Google Maps list that the group maintains is linked in the site.
+  It is not copied in full, so the link is always the latest version.
+
+## Design / 設計
+
+- Background: off-white `#faf7f0`, with sage green `#8fa58c` as the accent colour.
+- The site is locked to the light theme, so it stays off-white even when a
+  phone or browser is in dark mode.
+- Fonts: GenSen Rounded TW (源泉圓體) for the whole site, loaded in weights
+  400 / 500 / 700 / 900. GenSen Rounded is released under the SIL Open Font
+  License 1.1.
+
+## Reuse / 套用到其他旅行
+
+This site was built from a reusable prompt set: one main prompt describing
+the trip, the group, the fixed plans, the hotel and the site structure, plus
+small follow-up prompts for each change (filters, map, souvenirs, eSIM,
+fonts, layout). To reuse it for another trip, copy that structure and replace
+the destination, dates, group size, hotel, fixed plans and map area.
+A full copy of that prompt set is kept separately as
+`travel-planner-prompt-template.md`.
