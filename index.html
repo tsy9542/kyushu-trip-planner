@@ -204,11 +204,15 @@
 
   <section class="block">
     <h2>推薦地點地圖</h2>
-    <div id="mapEl" role="application" aria-label="九州推薦地點互動地圖"></div>
+    <div class="map-wrap" id="mapWrap">
+      <div id="mapEl" role="application" aria-label="九州推薦地點互動地圖"></div>
+      <div class="map-loading" id="mapLoading" role="status">地圖載入中…</div>
+    </div>
     <div id="mapFallback">
-      <img src="assets/kyushu-map-static.png" alt="九州推薦地點靜態地圖，標示博多、太宰府、糸島、門司港、熊本、高千穗、長崎、由布院的位置" width="1000" height="560" loading="lazy" decoding="async">
+      <img id="mapFallbackImg" src="assets/kyushu-map-static.png" alt="九州推薦地點靜態地圖，標示博多、太宰府、糸島、門司港、熊本、高千穗、長崎、由布院的位置" width="1000" height="560" loading="lazy" decoding="async">
       <p class="small"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
-      <p class="small">互動地圖在此裝置無法載入時，改顯示這張靜態地圖；詳細交通請看上方並排清單。</p>
+      <p class="small">互動地圖在此裝置無法載入，改顯示這張靜態地圖；地點介紹與交通請看上方「列出的地點介紹」清單，每個地點都有 Google 路線連結。</p>
+      <button type="button" class="btn sm" id="mapRetryBtn">重新載入互動地圖</button>
     </div>
   </section>
 </div>

@@ -1088,8 +1088,14 @@ function calc(){
 }
 document.querySelectorAll('.trip').forEach(function(t){t.addEventListener('change',calc);});calc();
 
-/* ---------- map ---------- */
-var mapDone=false, currentPref='all';
+/* ---------- map ----------
+   2026-12-11 修復手機空白地圖：原本 renderPlaceList() 呼叫了未定義的 typeTag()，
+   在 try 之外拋錯，導致清單空白、互動地圖從未掛載、備援也沒觸發，只剩大空白框。
+   現在：補上 typeTag；清單與地圖各自防護、互不拖累；進分頁等版面就緒（雙 rAF）
+   再掛載；掛載失敗／不支援／12 秒內沒畫出畫布與標記，一律改顯示靜態地圖＋清單。 */
+var mapDone=false, currentPref='all', mapGeneration=0, mapWatchdog=null;
+var TYPE_LABEL={spot:'景點',shop:'購物',food:'美食'};
+function typeTag(type){return '<span class="tag">'+(TYPE_LABEL[type]||'景點')+'</span>';}
 function filteredPlaces(){
   return SPOTS.filter(function(s){return currentPref==='all'||s.pref===currentPref;});
 }
@@ -1100,23 +1106,70 @@ function renderPlaceList(){
   }).join('')||'<p class="small">此縣市暫無推薦。</p>';
 }
 function showFallback(){
-  document.getElementById('mapEl').style.display='none';
+  mapGeneration++;
+  if(mapWatchdog){clearTimeout(mapWatchdog);mapWatchdog=null;}
+  mapDone=false;
+  document.getElementById('mapWrap').style.display='none';
   document.getElementById('mapFallback').style.display='block';
-  renderPlaceList();
+  try{renderPlaceList();}catch(e){}
 }
-function initMap(){
-  renderPlaceList();
-  if(mapDone)return; mapDone=true;
+function mapHasRendered(el){
+  var canvas=el.querySelector('canvas');
+  if(!canvas||!canvas.width||!canvas.height)return false;
+  return !!el.querySelector('.pin,.maplibregl-ctrl-attrib,.maplibregl-ctrl-group');
+}
+function mountMapNow(gen){
+  var el=document.getElementById('mapEl');
   try{
+    if(!window.MapHelpers||!MapHelpers.mountPlaceListMap)throw new Error('map helpers unavailable');
     var list=filteredPlaces();
     var places=list.map(function(s){return {label:s.n,lat:s.lat,lng:s.lng,venue:s.n,locality:s.area,region:s.pref};});
     var rows=Array.prototype.slice.call(document.querySelectorAll('#placeList [data-row]'));
-    if(window.MapHelpers&&MapHelpers.mountPlaceListMap){
-      var h=MapHelpers.mountPlaceListMap(document.getElementById('mapEl'),{places:places,rows:rows,baseStyle:'light'},showFallback);
-      if(!h){showFallback();}
-    }else{showFallback();}
+    mapDone=true;
+    var h=MapHelpers.mountPlaceListMap(el,{places:places,rows:rows,baseStyle:'light'},function(){
+      if(gen===mapGeneration)showFallback();
+    });
+    if(!h){showFallback();return;}
+    var started=Date.now();
+    (function check(){
+      if(gen!==mapGeneration)return;
+      if(mapHasRendered(el)){
+        document.getElementById('mapLoading').classList.add('hidden');
+        return;
+      }
+      if(Date.now()-started>12000){showFallback();return;}
+      mapWatchdog=setTimeout(check,400);
+    })();
   }catch(e){showFallback();}
 }
+function initMap(){
+  if(mapDone){
+    /* 已掛載成功：不要重畫清單（會弄丟清單與標記的連動），只通知地圖重新量尺寸 */
+    try{window.dispatchEvent(new Event('resize'));}catch(e){}
+    return;
+  }
+  try{renderPlaceList();}catch(e){}
+  document.getElementById('mapWrap').style.display='block';
+  document.getElementById('mapFallback').style.display='none';
+  document.getElementById('mapLoading').classList.remove('hidden');
+  var gen=++mapGeneration;
+  /* 分頁剛切成顯示、容器高度剛確定，等兩個影格再掛載，避免量到 0 高度 */
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    if(gen===mapGeneration&&!mapDone)mountMapNow(gen);
+  });});
+}
+function resetMap(){
+  mapGeneration++;
+  if(mapWatchdog){clearTimeout(mapWatchdog);mapWatchdog=null;}
+  mapDone=false;
+  document.getElementById('mapEl').innerHTML='';
+  initMap();
+}
+document.getElementById('mapRetryBtn').addEventListener('click',resetMap);
+(function(){
+  var img=document.getElementById('mapFallbackImg');
+  if(img)img.addEventListener('error',function(){img.style.display='none';});
+})();
 /* prefecture schematic */
 var PREFINFO={'all':'全部縣市。福岡縣內多在 1 小時內；熊本約 40 分、長崎與由布院約 2 小時、高千穗參加一日遊團。',
 '福岡':'福岡：住宿基地。太宰府 40 分、柳川 1 小時、糸島與門司港約 1–1.5 小時，當日來回。',
@@ -1131,11 +1184,7 @@ function selectPref(pref){
   document.querySelectorAll('#kyushuMap .pref-g').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.pref===pref?'true':'false')});
   document.getElementById('prefAllBtn').setAttribute('aria-pressed',pref==='all'?'true':'false');
   document.getElementById('prefInfo').textContent=PREFINFO[currentPref]||'';
-  mapDone=false;
-  document.getElementById('mapEl').style.display='block';
-  document.getElementById('mapFallback').style.display='none';
-  document.getElementById('mapEl').innerHTML='';
-  initMap();
+  resetMap();
 }
 document.querySelectorAll('#kyushuMap .pref-g').forEach(function(g){
   g.addEventListener('click',function(){selectPref(g.dataset.pref);});

@@ -153,7 +153,9 @@ main{padding-top:12px}
 @media(max-width:520px){.pref-g .pn{font-size:16px}.pref-g .pc{font-size:9px}}
 
 /* map */
-#mapEl{height:440px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.map-wrap{position:relative}
+#mapEl{height:440px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--sage-soft)}
+.map-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--sage-soft);border:1px solid var(--line);border-radius:var(--radius);color:var(--ink2);font-size:.92rem;pointer-events:none}
 #mapFallback{display:none}
 #mapFallback img{width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--line)}
 .map-selected{outline:2.5px solid var(--sage-d);outline-offset:2px}

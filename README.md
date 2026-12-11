@@ -368,6 +368,17 @@ Matsumoto Kiyoshi coupon card (「必買清單」), and full site-search
 coverage of the new list. No existing card was deleted and the
 overview and its closed-day table were untouched; the card total
 went from 366 to 511 (366 existing cards + 145 new mini-cards).
+Map blank-screen fix, 2026-12-11: the 「推薦地點地圖」 on the 九州地圖 page
+showed only a large empty box on phones. Root cause: the spot-list renderer
+called an undefined typeTag(), throwing outside any error handling, so the
+list stayed blank, the interactive map never mounted, and the fallback never
+triggered. Fixed by defining typeTag (景點 / 購物 / 美食 labels), guarding
+the list and the map separately so one cannot drag the other down, mounting
+the map only once the page layout is ready (double requestAnimationFrame),
+showing a loading hint instead of a blank box, and falling back to the static
+Kyushu map + spot list if the interactive map does not render within 12
+seconds or cannot load on the device, with a 「重新載入互動地圖」 button.
+No other content or design was changed; the card total stays 511.
 
 ## How to view / 怎麼看
 
