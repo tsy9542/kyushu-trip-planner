@@ -307,6 +307,16 @@
       </ul>
     </div>
     <div class="note"><b>11 人吃素食先講好：</b>素食專門店大多座位少、只有十幾個位子，11 人請拆組、分批，或先預約／詢問包場，不要直接整團走進去。葷素同行時，優先選葷素皆有的店（例如咖哩、法式 AIGNON），或素食者先去專門店、其他人去附近吃，約好時間再會合。</div>
+    <div class="filter-group">
+      <div class="fg-label">⑦ 平價大份量・學生食堂 <span>— 日本電視節目介紹的便宜大份店＋在地人ワンコイン午餐；價格多為播出／取材當年價，出發前再確認是否漲價</span></div>
+      <div class="filters" style="margin:4px 0 0">
+        <button class="chip food-chip" data-f="cheap" aria-pressed="false">全部平價大份量</button>
+        <button class="chip food-chip" data-f="cheap_omo" aria-pressed="false">オモウマい店介紹</button>
+        <button class="chip food-chip" data-f="cheap_one" aria-pressed="false">ワンコイン午餐 ¥500 左右</button>
+      </div>
+    </div>
+    <div class="oknote"><b>平價大份量・學生食堂怎麼看：</b>前半是日本電視節目「オモウマい店」（中京電視・日本電視系，每週二 19:00）全國版介紹過的福岡店——截至 2026 年 12 月播出共 13 家，這裡只挑福岡市區、從博多出發去得了的 10 家；郊區還有三家（築紫野的森のログレストランアラスカ、久留米的魚国、飯塚的レディーバード），但離博多較遠，這次不排。後半是ワンコイン午餐（¥500 左右，當地居民與上班族的午餐，價格是 2020–2024 年查證，出發前再確認是否漲價）。</div>
+    <div class="note"><b>11 人吃平價店先講好：</b>這些店很多是小店面、座位少（知味観 18 席、屋台更少），11 人要分批或分桌，不要整團同時擠進去；現金 only 的店（大和家、知味観、ラーメンファミリー、屋台まみちゃん、とんとん義太郎、喫茶ふじ）先換好零錢；熱門店排隊時間要預留，午餐尖峰（12:00–13:00）是上班族與學生主場，11:30 前或 13:00 後去比較不用等。ワンコイン午餐多只在平日供應，2/20（六）、2/21（日）多半吃不到。</div>
     <p class="food-count" id="foodCount"></p>
     <div class="cards" id="foodCards" style="margin-top:10px"></div>
     <p class="small hidden" id="foodEmpty">這個分類目前沒有店家，試試其他分類。</p>
@@ -554,7 +564,8 @@
 <div class="page" id="page-digs">
   <section class="block" style="margin-top:0">
     <h2>挖寶・選物・古著</h2>
-    <p class="small">特殊小物、飾品與生活物挖寶店，加上日系服飾品牌與二手古著。天神・大名一帶密度最高：選物店在天神與藥院、服飾選貨店沿天神西通、古著店擠在大名巷弄，半徑 500 公尺內名店密集，留半天慢慢逛最划算。每張卡都標了公休日，撞到行程日期的會直接寫明。</p>
+    <p class="small">特殊小物、飾品與生活物挖寶店，加上日系服飾品牌、二手古著，以及電視介紹・隱匿挖寶店。天神・大名一帶密度最高：選物店在天神與藥院、服飾選貨店沿天神西通、古著店擠在大名巷弄，半徑 500 公尺內名店密集，留半天慢慢逛最划算。每張卡都標了公休日，撞到行程日期的會直接寫明。</p>
+    <div class="oknote"><b>電視介紹・隱匿挖寶店的來源：</b>福岡在地節目「ももち浜ストア」（テレビ西日本 TNC，週一至週五早上播出）的「ヒマつ武士」（主持人走進 SNS 與導覽書找不到的隱匿點）、「路地裏の名店」（大名・赤坂巷弄名店，2018–2019 年特集）、「木曜日のチューモク」等單元。官方網站有「お店情報」頁可查播出店家：<a target="_blank" rel="noopener" href="https://www.tnc.co.jp/store/shop/">tnc.co.jp/store/shop</a>（頁面註明內容為播出當時資訊，營業時間與價格出發前再確認）。這類店不一定有品牌、可能很隱匿，卡片上會寫明是哪個節目介紹過；非節目介紹的巷弄小店會另外標示，不會混充。</div>
     <div class="oknote"><b>竹編・工藝小物提醒</b>
       <ul class="tight">
         <li>別府竹細工是大分名產；福岡天神的工藝選物店（中川政七商店、BBB POTTERS）與博多站伴手禮區也找得到竹編小物，不必專程去別府。</li>
@@ -568,11 +579,22 @@
         <button class="chip dig-chip" data-g="zakka" aria-pressed="false">生活雜貨・選物</button>
         <button class="chip dig-chip" data-g="fashion" aria-pressed="false">日系服飾品牌</button>
         <button class="chip dig-chip" data-g="vintage" aria-pressed="false">二手古著</button>
+        <button class="chip dig-chip" data-g="tv" aria-pressed="false">電視介紹・隱匿挖寶店</button>
       </div>
     </div>
     <p class="food-count" id="digCount"></p>
     <div class="cards" id="digCards" style="margin-top:10px"></div>
     <p class="small hidden" id="digEmpty">這個分類目前沒有項目，試試其他分類。</p>
+  </section>
+  <section class="block">
+    <h2>隱匿挖寶店怎麼找</h2>
+    <ul class="tight">
+      <li><b>沒有招牌、開在二樓或巷弄深處是常態：</b>大名・赤坂巷弄裡有很多 4–5 坪的小雜貨店，門口可能只有一塊小看板，走太快就會錯過，要慢慢走、慢慢看。</li>
+      <li><b>Google Maps 先存好位置：</b>出發前把想去的店存進共用清單，現場照著地圖找，不要只靠店名搜尋（小店在地圖上的標記常常不準）。</li>
+      <li><b>營業時間出發前再確認：</b>小店臨時店休、不定休很常見，卡片上寫未查證的店，先查官方 IG／公告再出發，免得撲空。</li>
+      <li><b>很多小店只收現金：</b>身上先備好千圓鈔與零錢，不要預設能刷卡或用電子支付。</li>
+      <li><b>店面小，11 人分組逛：</b>4 坪的店塞不下全團，2–3 人一組輪流進去，其他人在巷口等，約好集合點再移動。</li>
+    </ul>
   </section>
   <section class="block">
     <h2>大名古著徒步路線</h2>
@@ -1193,7 +1215,7 @@
 </main>
 <button type="button" id="backTop" aria-label="回到頁面頂部">↑ 回到頂部</button>
 <footer>
-  <p>資料來源：Klook／KKday 福岡出發一日遊商品頁（2026/12/11 查證，價格與成團以訂購頁為準）、Tabelog 百名店官方名單與各店評分、Dcard／YouTube／IG・Threads 旅人心得（各卡附搜尋連結）、福岡縣觀光官方資訊、JR 九州周遊券與福岡交通票券整理、伴手禮價格與購買通路整理、日本優惠券與退稅新制整理、日本 eSIM／實體 SIM 方案查價與福岡機場 SIM 櫃檯比較、animate 與 LOPIA 與寶可夢中心與 maidreamin 官方店鋪資訊、福岡 PARCO 營業結束公告、福岡咖啡廳官方店鋪頁與 Tabelog 資料（REC COFFEE、豆香洞コーヒー、FILTER SUPPLY、Tully's Coffee、Starbucks、Komeda 珈琲店、Blue Bottle Coffee 福岡天神・博多官方店鋪頁）、福岡動物咖啡廳各店官方店鋪資訊（Neko Cafe Keurig、Cat Cafe MOCHA、Samoyed Park、moffle、Bichon Frise Island、ANELLA CAFE、mipig cafe、ふくろうのいるカフェ天神）、福岡素食友善店家官方資訊（Vegan Ramen YADOKARI、BUGORO ALL VEGAN、Sonu Sonu、ちゃぶや咖喱魚、Evah Dining、Plant-based Cafe NICE、AIGNON、べじさら食堂）、Karaoke 各連鎖官方店鋪與會員說明（JOYSOUND 海外旅客 MEMBER PASS、まねきねこ、カラオケ館、Big Echo、Jankara）、福岡市公眾浴場一覽（入浴料 ¥550 與各錢湯營業時間）、2027 年 2 月福岡演唱會場次整理（Zepp Fukuoka、Marine Messe、福岡 Sunpalace 官方行程）、MAPPA EXPO 15th Anniversary 官方展覽資訊與各美術館博物館官網（連結均附於各分頁）。票價、折扣、營業時間、活動檔期與 Klook 行程公告可能變動，出發前請以官方頁面為準。本頁景點清單另可對照全員共用的 Google Maps 清單。</p>
+  <p>資料來源：Klook／KKday 福岡出發一日遊商品頁（2026/12/11 查證，價格與成團以訂購頁為準）、Tabelog 百名店官方名單與各店評分、Dcard／YouTube／IG・Threads 旅人心得（各卡附搜尋連結）、福岡縣觀光官方資訊、JR 九州周遊券與福岡交通票券整理、伴手禮價格與購買通路整理、日本優惠券與退稅新制整理、日本 eSIM／實體 SIM 方案查價與福岡機場 SIM 櫃檯比較、animate 與 LOPIA 與寶可夢中心與 maidreamin 官方店鋪資訊、福岡 PARCO 營業結束公告、福岡咖啡廳官方店鋪頁與 Tabelog 資料（REC COFFEE、豆香洞コーヒー、FILTER SUPPLY、Tully's Coffee、Starbucks、Komeda 珈琲店、Blue Bottle Coffee 福岡天神・博多官方店鋪頁）、福岡動物咖啡廳各店官方店鋪資訊（Neko Cafe Keurig、Cat Cafe MOCHA、Samoyed Park、moffle、Bichon Frise Island、ANELLA CAFE、mipig cafe、ふくろうのいるカフェ天神）、福岡素食友善店家官方資訊（Vegan Ramen YADOKARI、BUGORO ALL VEGAN、Sonu Sonu、ちゃぶや咖喱魚、Evah Dining、Plant-based Cafe NICE、AIGNON、べじさら食堂）、Karaoke 各連鎖官方店鋪與會員說明（JOYSOUND 海外旅客 MEMBER PASS、まねきねこ、カラオケ館、Big Echo、Jankara）、福岡市公眾浴場一覽（入浴料 ¥550 與各錢湯營業時間）、2027 年 2 月福岡演唱會場次整理（Zepp Fukuoka、Marine Messe、福岡 Sunpalace 官方行程）、MAPPA EXPO 15th Anniversary 官方展覽資訊與各美術館博物館官網、テレビ西日本「ももち浜ストア」お店情報與中京電視「オモウマい店」官方播出頁（電視介紹・隱匿挖寶店與平價大份量店家，價格多為播出當年價）（連結均附於各分頁）。票價、折扣、營業時間、活動檔期與 Klook 行程公告可能變動，出發前請以官方頁面為準。本頁景點清單另可對照全員共用的 Google Maps 清單。</p>
 </footer>
 </div>
 

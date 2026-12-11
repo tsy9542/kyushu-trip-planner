@@ -82,6 +82,25 @@ on the site, search results also link out to Google Maps and Google.
     BUGORO ALL VEGAN, Sonu Sonu, ちゃぶや咖喱魚, Evah Dining, Plant-based
     Cafe NICE, AIGNON, べじさら食堂 — with a vegetarian grading guide
     全素 / 蛋奶素 / 五辛, and 11-person notes for the small shops).
+    A third filter group was added on 2026-12-11 (TV edition):
+    **平價大份量・學生食堂 / Cheap big-portion student canteens** (16
+    cards — 10 shops from the national TV show ヒューマングルメンタリー
+    オモウマい店 (Chukyo TV / NTV) that introduced Fukuoka shops: 大和家
+    YAMATO 魂 (Fukuoka University area, karaage-don and パワー定食),
+    麺やおの食堂 (Tenjin, free rice / miso / kaedama refills), 博多ラーメン
+    松尾商店 (ramen ¥750 + ¥650 all-you-can-eat half fried rice — the
+    ¥650 is an add-on, not the ramen price), 王餃子, 中華料理 知味観,
+    魁龍 博多本店, ラーメンファミリー, 屋台まみちゃん, ミスタージョージ
+    and 北キツネの大好物, plus 6 ワンコイン lunch spots around ¥500:
+    鉄板居酒屋 一喜, とんとん義太郎, 気分上々, 喰い気配, しらすくじら
+    and 喫茶・お食事の店 ふじ; the three suburban オモウマい店 shops are
+    only mentioned in one line as too far from Hakata for this trip).
+    Prices are mostly the broadcast / survey-year prices — confirm before
+    going. Corrections verified 2026-12-11: 気分上々 moved to 博多駅前
+    1-18-15 (the ¥500 menu at the old 4-4-21 address was the 2008–2012
+    price, current price unverified); 一喜's business status conflicts
+    between sources (Tabelog lists it closed, Hot Pepper still lists it)
+    — call first.
   - **一日遊・旅行團 / Day tours** — 12 Klook / KKday day tours from
     Fukuoka (Takachiho + Aso, Yufuin + Beppu, Dazaifu + Yanagawa, Kumamoto,
     Nagasaki, Kitakyushu, Itoshima and a chartered-van option for 11 people),
@@ -102,7 +121,18 @@ on the site, search results also link out to Google Maps and Google.
     UNITED ARROWS, JOURNAL STANDARD, SHIPS, TOMORROWLAND, plus Daimyo
     independent select shops) and 二手古著 (JAM, 西海岸 ANCHOR, Ace in
     the Hole, AURA, TWOFACE, alconne, TideMark, Favol), with a
-    "大名古著徒步路線" walking-route note.
+    "大名古著徒步路線" walking-route note. Added 2026-12-11 (TV edition):
+    a fourth filter group **電視介紹・隱匿挖寶店 / TV-featured hidden
+    shops** — 7 cards sourced from the Fukuoka local TV show ももち浜ストア
+    (TNC, テレビ西日本; corners ヒマつ武士 / 路地裏の名店 / 木曜日の
+    チューモク, with the show's official お店情報 page linked): 365日
+    暮らしを遊ぶ文具&雑貨店 福岡周船寺店 (now open 10:00–19:00, was
+    10:00–20:00 when broadcast in 2023), Standard Products 博多バスターミナル店,
+    the 4-tsubo Daimyo alley shop じぇいず J's style & living, POETRY
+    READING and JIVE CLASSICS, a Daimyo–Akasaka alley-walk note, and a
+    "隱匿挖寶店怎麼找" how-to-find-hidden-shops note. The がらくた shop
+    from the 2019 broadcast closed on 2019/4/14 and is kept only as a
+    do-not-go reminder card.
   - **期間限定 / Limited-time only** — Only things with a deadline: Fukuoka
     PARCO's final week (closing 2027-02-28), MAPPA EXPO, seasonal strawberry
     and plum-blossom items, and weekly convenience-store collab snacks, plus a
@@ -193,6 +223,15 @@ overview page's 公休提醒 table collects them day by day. The zoo's rule
 was corrected 2026-12-11: it is closed Mondays, so it is closed 2/22,
 open 2/23 (Tuesday, a public holiday) and open 2/24 — the deferred
 closure does not apply because 2/22 is an ordinary Monday.
+Note on the 2026-12-11 TV edition: the 23 new TV-introduced shops' closing
+days are recorded on their own cards (the CLOSED field in `js/app.js`) and
+in search — e.g. 大和家 and 麺やおの食堂 are closed Sundays (2/21),
+POETRY READING is closed Sunday–Monday (2/21–2/22), 王餃子 and 一喜 are
+closed Sunday and the 2/23 public holiday, 北キツネの大好物 is closed
+Wednesdays (2/24), and 気分上々 has moved (see above). The static
+overview 公休提醒 table was built in the earlier closing-day pass and was
+not re-issued with these 23 shops in this build, so for the TV-edition
+shops check the card itself, not the overview table.
 
 ## How to view / 怎麼看
 
