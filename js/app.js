@@ -1,3 +1,4 @@
+
 /* ---------- tabs ---------- */
 var tabs=document.querySelectorAll('.tab');
 var gtabs=document.querySelectorAll('.gtab');
@@ -338,28 +339,20 @@ function funCard(c){
    +'<div class="links"><a class="btn sm ghost" target="_blank" rel="noopener" href="'+gDir(c.n+' 福岡')+'">Google 路線</a>'
    +'<a class="btn sm ghost" target="_blank" rel="noopener" href="'+gSearch(c.n+' 福岡')+'">地圖位置</a></div></article>';
 }
-document.getElementById('funCards').innerHTML=ACTS.filter(function(c){return ['karaoke','sento','live','market','cinema'].indexOf(c.cat)>=0;}).map(funCard).join('');
+function renderFunCategory(cat,cardsId,countId){
+  var list=ACTS.filter(function(c){return c.cat===cat;});
+  var el=document.getElementById(cardsId);if(el)el.innerHTML=list.map(funCard).join('');
+  var cnt=document.getElementById(countId);if(cnt)cnt.textContent='共 '+list.length+' 項';
+}
+renderFunCategory('karaoke','karaokeCards','karaokeCount');
+renderFunCategory('sento','sentoCards','sentoCount');
+renderFunCategory('live','liveCards','liveCount');
+renderFunCategory('market','marketCards','marketCount');
+renderFunCategory('cinema','cinemaCards','cinemaCount');
 document.getElementById('nightCards').innerHTML=ACTS.filter(function(c){return c.cat==='night';}).map(funCard).join('');
 document.getElementById('nightCount').textContent='共 '+ACTS.filter(function(c){return c.cat==='night';}).length+' 個深夜去處';
 document.getElementById('rainyCards').innerHTML=ACTS.filter(function(c){return c.cat==='rainy';}).map(funCard).join('');
 document.getElementById('rainyCount').textContent='共 '+ACTS.filter(function(c){return c.cat==='rainy';}).length+' 個室內備案';
-function applyFunFilter(f){
-  var shown=0;
-  document.querySelectorAll('#funCards .card').forEach(function(card){
-    var ok=(f==='all'||card.dataset.gcat===f);
-    card.classList.toggle('hidden',!ok); if(ok)shown++;
-  });
-  document.getElementById('funCount').textContent=(f==='all'?'全部共 ':'此分類共 ')+shown+' 項';
-  document.getElementById('funEmpty').classList.toggle('hidden',shown>0);
-}
-document.querySelectorAll('.fun-chip').forEach(function(ch){
-  ch.addEventListener('click',function(){
-    document.querySelectorAll('.fun-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});
-    ch.setAttribute('aria-pressed','true');
-    applyFunFilter(ch.dataset.g);
-  });
-});
-applyFunFilter('all');
 
 document.getElementById('couponGrid').innerHTML=COUPONS.map(function(c){
   return '<div class="coupon"><h3>'+c.n+'</h3><div class="big">'+c.big+'</div><p class="desc" style="font-size:.9rem">'+c.d+'</p><a class="btn sm" target="_blank" rel="noopener" href="'+c.link+'">'+c.lt+'</a></div>';
@@ -509,7 +502,7 @@ document.getElementById('prefAllBtn').addEventListener('click',function(){select
   var clearBtn=document.getElementById('siteSearchClear');
   var wrap=document.getElementById('siteSearch');
   if(!input||!box)return;
-  var PAGE_LABELS={home:'總覽・每日安排',map:'九州地圖探索',food:'美食（Tabelog）',spots:'景點篩選',pass:'交通票券',sim:'上網 eSIM／SIM 卡',coupon:'購物優惠券',chains:'連鎖店・生活購物',limited:'期間限定',fun:'娛樂',night:'深夜夜遊',rainy:'雨天備案',omiyage:'伴手禮'};
+  var PAGE_LABELS={home:'總覽・每日安排',map:'九州地圖探索',food:'美食（Tabelog）',spots:'景點篩選',pass:'交通票券',sim:'上網 eSIM／SIM 卡',coupon:'購物優惠券',chains:'連鎖店・生活購物',limited:'期間限定',fun:'娛樂總覽',karaoke:'Karaoke',sento:'錢湯・大眾湯',live:'音樂・Live House',market:'市集・市場',cinema:'電影院',night:'深夜夜遊',rainy:'雨天備案',omiyage:'伴手禮'};
   function sNorm(s){return String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/'/g,'').replace(/[・·]/g,' ').replace(/\s+/g,' ').trim();}
   function snippet(s,n){s=String(s||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n)+'…':s;}
   /* 中英日同義詞：打 coffee 也找得到「咖啡」、打 sukia 也找得到「すき家」 */
@@ -529,7 +522,7 @@ document.getElementById('prefAllBtn').addEventListener('click',function(){select
   SPOTS.forEach(function(s){addEntry(s.n,'spots',s.d,s.pref+' '+s.area+' '+(s.cats||[]).join(' ')+' '+s.t);});
   FOODS.forEach(function(f){addEntry(f.n,'food',f.d,f.area+' '+(f.must||'')+' '+f.t);});
   CHAINS.forEach(function(c){addEntry(c.n,c.cat==='limited'?'limited':'chains',c.d,c.area+' '+(CHAINLABEL[c.cat]||'')+' '+(c.must||'')+' '+(c.tip||''));});
-  ACTS.forEach(function(c){addEntry(c.n,c.cat==='night'?'night':(c.cat==='rainy'?'rainy':'fun'),c.d,c.area+' '+(FUNLABEL[c.cat]||'')+' '+(c.must||'')+' '+(c.tip||''));});
+  var ACT_PAGE={karaoke:'karaoke',sento:'sento',live:'live',market:'market',cinema:'cinema',night:'night',rainy:'rainy'};ACTS.forEach(function(c){addEntry(c.n,ACT_PAGE[c.cat]||'fun',c.d,c.area+' '+(FUNLABEL[c.cat]||'')+' '+(c.must||'')+' '+(c.tip||''));});
   OMIYAGE.forEach(function(o){addEntry(o.n,'omiyage',o.d,o.price+' '+o.where+' '+(o.must||''));});
   COUPONS.forEach(function(c){addEntry(c.n,'coupon',c.d,c.big);});
   document.querySelectorAll('.page').forEach(function(pg){
@@ -581,7 +574,6 @@ document.getElementById('prefAllBtn').addEventListener('click',function(){select
     try{
       if(page==='food'){document.querySelectorAll('.food-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f==='all'?'true':'false');});applyFoodFilter('all');}
       if(page==='chains'){document.querySelectorAll('.chain-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.h==='all'?'true':'false');});applyChainFilter('all');}
-      if(page==='fun'){document.querySelectorAll('.fun-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g==='all'?'true':'false');});applyFunFilter('all');}
       if(page==='omiyage'){document.querySelectorAll('.omi-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.o==='all'?'true':'false');});document.querySelectorAll('#omiCards .card').forEach(function(c){c.classList.remove('hidden');});}
       if(page==='spots'){activeCats.clear();document.querySelectorAll('#catFilters .chip').forEach(function(x){x.setAttribute('aria-pressed','false');});document.getElementById('prefSelect').value='all';document.getElementById('timeSelect').value='999';document.getElementById('spotSearch').value='';renderSpots();}
     }catch(err){}

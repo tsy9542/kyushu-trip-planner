@@ -40,7 +40,7 @@
       <button class="gtab" data-group="home" aria-selected="true">總覽</button>
       <button class="gtab" data-group="explore" aria-selected="false">探索・美食<span class="cnt">3</span></button>
       <button class="gtab" data-group="shopping" aria-selected="false">購物<span class="cnt">4</span></button>
-      <button class="gtab" data-group="leisure" aria-selected="false">娛樂・夜遊・雨天<span class="cnt">3</span></button>
+      <button class="gtab" data-group="leisure" aria-selected="false">娛樂・夜遊・雨天<span class="cnt">8</span></button>
       <button class="gtab" data-group="practical" aria-selected="false">實用資訊<span class="cnt">2</span></button>
     </nav>
     <nav class="tabs" role="tablist" aria-label="分頁">
@@ -52,7 +52,12 @@
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="limited" data-group="shopping">期間限定</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="coupon" data-group="shopping">購物優惠券</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="omiyage" data-group="shopping">伴手禮</button>
-      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="fun" data-group="leisure">娛樂</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="fun" data-group="leisure">娛樂總覽</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="karaoke" data-group="leisure">Karaoke</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="sento" data-group="leisure">錢湯・大眾湯</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="live" data-group="leisure">音樂・Live</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="market" data-group="leisure">市集・市場</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="cinema" data-group="leisure">電影院</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="night" data-group="leisure">深夜夜遊</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="rainy" data-group="leisure">雨天備案</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="pass" data-group="practical">交通票券</button>
@@ -456,20 +461,36 @@
   </section>
 </div>
 
-<!-- ================= FUN ================= -->
+<!-- ================= FUN (OVERVIEW) ================= -->
 <div class="page" id="page-fun">
   <section class="block" style="margin-top:0">
-    <h2>娛樂</h2>
-    <p class="small">這頁是白天到晚上都排得進去的玩樂清單：Karaoke、錢湯與大眾湯、Live House 與演唱會、市集與市場、電影院。價格為 2026 年 12 月查證的參考值，演唱會檔期以官方公告為準。玩到深夜的組合在同分類的「深夜夜遊」分頁，下雨天的室內行程在「雨天備案」分頁，兩邊都已獨立出來，不用再在同一頁裡翻找。</p>
+    <h2>娛樂總覽</h2>
+    <p class="small">點任一分類就跳到該類型的獨立分頁：Karaoke、錢湯與大眾湯、Live House 與演唱會、市集與市場、電影院。玩到深夜的組合在「深夜夜遊」分頁，下雨天的室內行程在「雨天備案」分頁。價格為 2026 年 12 月查證的參考值，演唱會檔期以官方公告為準。</p>
     <div class="oknote"><b>這趟剛好遇上的期間限定（先筆記）</b>
       <ul class="tight">
         <li><b>MAPPA EXPO 15th Anniversary：</b>2027/1/30–3/28 在福岡亞洲美術館，《鏈鋸人 蕾潔篇》《進擊的巨人》《咒術迴戰》原畫與世界觀展，前期展到 3/2——這趟看到的是前期版本。一般前賣 ¥2,000／當日 ¥2,200，週三休館（2/24 去不了），週五、六開到 20:00。</li>
-        <li><b>2/20（六）抵達當晚就有 Live：</b>SIRUP 在 Zepp Fukuoka（18:00 開演），同週末平井大在 Marine Messe 連唱兩天（2/20–2/21），2/23 祝日 UNICORN 在福岡 Sunpalace。完整場次表在本頁下方。</li>
+        <li><b>2/20（六）抵達當晚就有 Live：</b>SIRUP 在 Zepp Fukuoka（18:00 開演），同週末平井大在 Marine Messe 連唱兩天（2/20–2/21），2/23 祝日 UNICORN 在福岡 Sunpalace。完整場次表在「音樂・Live」分頁。</li>
         <li><b>錢湯與市場都有公休日陷阱：</b>柳橋連合市場週日與祝日休（2/21、2/23 去不了）；離飯店最近的鶴亀湯週日休、本庄湯週三休、大徳湯週一休，先對好日期再出發。</li>
       </ul>
     </div>
+    <div class="cards" style="margin-top:14px">
+      <article class="card"><div class="head"><h3>Karaoke</h3><span class="area">5 家</span></div><p class="desc">JOYSOUND、Manekineko、カラオケ館、Big Echo、Jankara 五家連鎖的推薦分店，會員價與海外旅客能不能加會員的完整比較表也在這一頁，放在卡片下方。</p><div class="links"><button class="btn sm" type="button" onclick="goPage('karaoke')">查看 Karaoke 推薦</button></div></article>
+      <article class="card"><div class="head"><h3>錢湯・大眾湯</h3><span class="area">6 處</span></div><p class="desc">離飯店最近的鶴亀湯、天神的本庄湯，到波葉の湯、八百治の湯與照葉 Spa Resort。含各店公休日提醒，泡湯前先對日期。</p><div class="links"><button class="btn sm" type="button" onclick="goPage('sento')">查看錢湯・大眾湯推薦</button></div></article>
+      <article class="card"><div class="head"><h3>音樂祭・Live House</h3><span class="area">4 項</span></div><p class="desc">2/20 SIRUP、平井大、2/23 UNICORN 與天神 Live House 巡禮。這趟日期內的完整場次表也在這一頁，放在卡片下方。</p><div class="links"><button class="btn sm" type="button" onclick="goPage('live')">查看音樂・Live 推薦</button></div></article>
+      <article class="card"><div class="head"><h3>市集・市場</h3><span class="area">4 處</span></div><p class="desc">柳橋連合市場、唐戶市場、旦過市場與週末市集雷達。市場多有公休日，先看卡片上的提醒再排行程。</p><div class="links"><button class="btn sm" type="button" onclick="goPage('market')">查看市集・市場推薦</button></div></article>
+      <article class="card"><div class="head"><h3>電影院</h3><span class="area">4 家</span></div><p class="desc">飯店對面的 Canal City 影城、博多站 T・ジョイ、天神 TOHO 與迷你戲院路線。含 IMAX／4DX 與入場特典提醒。</p><div class="links"><button class="btn sm" type="button" onclick="goPage('cinema')">查看電影院推薦</button></div></article>
+    </div>
   </section>
+</div>
 
+<!-- ================= KARAOKE ================= -->
+<div class="page" id="page-karaoke">
+  <section class="block" style="margin-top:0">
+    <h2>Karaoke</h2>
+    <p class="small">五家連鎖的推薦分店，價格與會員比較表在卡片下方。</p>
+    <p class="food-count" id="karaokeCount"></p>
+    <div class="cards" id="karaokeCards" style="margin-top:10px"></div>
+  </section>
   <section class="block">
     <h2>Karaoke 價格與會員比較（海外旅客能不能加會員？）</h2>
     <p class="small">先講結論：<b>會員價真的便宜很多</b>，同一時段會員通常比一般價便宜約 25–40%，唱 2 小時一人就差 ¥300–600。好消息是海外旅客大多有路可走——JOYSOUND 直營店甚至有專門給外國客人的「免註冊會員 Pass」。日本 Karaoke 是<b>以人頭計價、每 30 分鐘計費</b>，多數店採一人一杯飲料制（ワンドリンク制），看價目表時要把飲料錢一起算。</p>
@@ -489,23 +510,27 @@
       <li><b>規矩先懂：</b>未滿 18 歲深夜不能滯留（多數店 23:00 後限制），點酒全員可能要驗證件，護照請隨身帶；延長時間（延長）店員會打內線電話確認，不想續唱要明確拒絕。</li>
     </ul>
   </section>
+</div>
 
-  <section class="block">
-    <h2>全部推薦（可依類型篩選）</h2>
-    <div class="filters" style="margin:4px 0 0">
-      <button class="chip fun-chip" data-g="all" aria-pressed="true">全部顯示</button>
-      <button class="chip fun-chip" data-g="karaoke" aria-pressed="false">Karaoke</button>
-      <button class="chip fun-chip" data-g="sento" aria-pressed="false">錢湯・大眾湯</button>
-      <button class="chip fun-chip" data-g="live" aria-pressed="false">音樂祭・Live House</button>
-      <button class="chip fun-chip" data-g="market" aria-pressed="false">市集・市場</button>
-      <button class="chip fun-chip" data-g="cinema" aria-pressed="false">電影院</button>
-    </div>
-    <p class="food-count" id="funCount"></p>
-    <div class="cards" id="funCards" style="margin-top:10px"></div>
-    <p class="small hidden" id="funEmpty">這個分類目前沒有項目，試試其他分類。</p>
+<!-- ================= SENTO ================= -->
+<div class="page" id="page-sento">
+  <section class="block" style="margin-top:0">
+    <h2>錢湯・大眾湯</h2>
+    <p class="small">社區錢湯與大型溫浴，每家都有公休日，卡片上已標明，先對好日期再出發。</p>
+    <p class="food-count" id="sentoCount"></p>
+    <div class="cards" id="sentoCards" style="margin-top:10px"></div>
     <div class="note"><b>提醒：博多「万葉の湯」已於 2024 年 8 月閉館</b>，網路上很多舊攻略還在推薦它，導航前請先確認；市區大型溫浴改以波葉の湯、照葉スパリゾート為主。錢湯（銭湯）是社區型小浴場，入浴料全市統一大人 ¥550，要自備毛巾與盥洗用品（或現場買），刺青入場規定各店不同，泡湯禮儀比照一般大眾湯：先洗淨身體再入池、毛巾不入水。</div>
   </section>
+</div>
 
+<!-- ================= LIVE ================= -->
+<div class="page" id="page-live">
+  <section class="block" style="margin-top:0">
+    <h2>音樂祭・Live House</h2>
+    <p class="small">這趟 2/20–2/25 日期內已公布的演出與 Live House 巡禮，完整場次表在卡片下方。</p>
+    <p class="food-count" id="liveCount"></p>
+    <div class="cards" id="liveCards" style="margin-top:10px"></div>
+  </section>
   <section class="block">
     <h2>音樂活動場次表：2027/2/20–2/25（查證當下已公布）</h2>
     <div style="overflow-x:auto">
@@ -525,7 +550,26 @@
       <li><b>Live House 規矩：</b>站席場入場多要另付一杯飲料費（約 ¥600），按整理券號碼入場，大行李先寄置物櫃；結束後周邊販售排隊長，趕車的人先離場。</li>
     </ul>
   </section>
+</div>
 
+<!-- ================= MARKET ================= -->
+<div class="page" id="page-market">
+  <section class="block" style="margin-top:0">
+    <h2>市集・市場</h2>
+    <p class="small">柳橋連合市場週日與祝日休，唐戶市場週末最熱鬧，排行程前先看卡片提醒。</p>
+    <p class="food-count" id="marketCount"></p>
+    <div class="cards" id="marketCards" style="margin-top:10px"></div>
+  </section>
+</div>
+
+<!-- ================= CINEMA ================= -->
+<div class="page" id="page-cinema">
+  <section class="block" style="margin-top:0">
+    <h2>電影院</h2>
+    <p class="small">日片多為日文字幕或無字幕，看不懂日文先選洋片字幕版；動畫劇場版常有入場特典，先查官網公告。</p>
+    <p class="food-count" id="cinemaCount"></p>
+    <div class="cards" id="cinemaCards" style="margin-top:10px"></div>
+  </section>
 </div>
 
 <!-- ================= NIGHT ================= -->
@@ -544,8 +588,8 @@
       <tr><td><b>中洲屋台</b></td><td>18:00 起陸續開攤到凌晨 1–2 點</td><td>多為現金支付；雨天與強風日可能休息</td></tr>
       <tr><td><b>福岡塔展望台</b></td><td>開到 22:00</td><td>日落前半小時上塔，一次收夕陽與夜景</td></tr>
       <tr><td><b>本庄湯</b>（天神・今泉）</td><td>16:00–24:00</td><td>市區開最晚的錢湯之一，大人 ¥550；週三公休</td></tr>
-      <tr><td><b>JOYSOUND 博多口駅前店</b></td><td>11:00–翌 6:00</td><td>唱到凌晨的選擇，海外旅客出示 MEMBER PASS 即會員價，詳見「娛樂」分頁</td></tr>
-      <tr><td><b>ジャンカラ Jankara 天神店</b></td><td>24 小時</td><td>夜間フリータイム會員約 ¥1,490 起，詳見「娛樂」分頁</td></tr>
+      <tr><td><b>JOYSOUND 博多口駅前店</b></td><td>11:00–翌 6:00</td><td>唱到凌晨的選擇，海外旅客出示 MEMBER PASS 即會員價，詳見「Karaoke」分頁</td></tr>
+      <tr><td><b>ジャンカラ Jankara 天神店</b></td><td>24 小時</td><td>夜間フリータイム會員約 ¥1,490 起，詳見「Karaoke」分頁</td></tr>
       <tr><td><b>唐吉訶德中洲店・天神店</b></td><td>營業到深夜</td><td>最後補貨站，先湊滿 ¥33,000 折 7% 再結帳，券的用法見「購物優惠券」分頁</td></tr>
     </table>
   </section>
@@ -565,7 +609,7 @@
 <div class="page" id="page-rainy">
   <section class="block" style="margin-top:0">
     <h2>雨天備案</h2>
-    <p class="small">下雨天不用取消行程，換成全室內版本就好：美術館、博物館、展覽、水族館都在這頁，並附「哪天去才不撞休館日」對照表。商場型的雨天去處（Canal City、天神地下街、博多站 AMU PLAZA 與阪急）在「連鎖店・生活購物」分頁；Karaoke 的白天時段便宜到晚上的 1/3–1/2，也是很划算的雨天備案，在「娛樂」分頁。</p>
+    <p class="small">下雨天不用取消行程，換成全室內版本就好：美術館、博物館、展覽、水族館都在這頁，並附「哪天去才不撞休館日」對照表。商場型的雨天去處（Canal City、天神地下街、博多站 AMU PLAZA 與阪急）在「連鎖店・生活購物」分頁；Karaoke 的白天時段便宜到晚上的 1/3–1/2，也是很划算的雨天備案，在「Karaoke」分頁。</p>
     <p class="food-count" id="rainyCount"></p>
     <div class="cards" id="rainyCards" style="margin-top:10px"></div>
   </section>
@@ -812,8 +856,8 @@
 </footer>
 </div>
 
-<script src="js/maplibre.js"></script></script>
-<script src="js/map-helpers.js"></script></script>
+<script src="js/maplibre.js"></script>
+<script src="js/map-helpers.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

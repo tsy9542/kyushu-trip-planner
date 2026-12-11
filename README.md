@@ -21,7 +21,7 @@ itineraries are intentionally not included.
 
 ## What is inside / 網站內容
 
-The site has 13 pages under 5 top-level groups. The top bar shows the
+The site has 18 pages under 5 top-level groups. The top bar shows the
 5 groups; each group opens its own second row of pages, so the navigation
 stays short even as pages are added. There is also a site-wide search box
 in the header (Ctrl/⌘+K): it searches every page, supports English and
@@ -61,10 +61,20 @@ on the site, search results also link out to Google Maps and Google.
   - **伴手禮 / Souvenirs** — 13 recommended souvenirs with the best place to buy
     each one (airport duty-free is usually cheapest, Hakata Station has the
     widest selection).
-- **娛樂・夜遊・雨天 (Fun, nightlife & rainy days)**
-  - **娛樂 / Fun** — Karaoke (with a price and membership comparison for
-    overseas visitors), public baths, live houses and concerts, markets and
-    cinemas.
+- **娛樂・夜遊・雨天 (Fun, nightlife & rainy days)** — 8 pages. The fun
+  filters used to sit at the bottom of one long page, so the category
+  chips were only reachable after scrolling past the karaoke price table;
+  each category is now its own page, with its filter chips at the top.
+  - **娛樂總覽 / Fun overview** — Jump-off cards for the five categories
+    below, plus the trip's live-music highlights.
+  - **Karaoke** — 5 chains (JOYSOUND, Manekineko, カラオケ館, Big Echo,
+    Jankara), with a price and membership comparison for overseas visitors.
+  - **錢湯・大眾湯 / Public baths** — 6 baths, with each bath's closing
+    days marked on its card.
+  - **音樂・Live / Live music** — 4 items: the concerts already announced
+    for 2027-02-20 – 2027-02-25, plus a Tenjin live-house walk.
+  - **市集・市場 / Markets** — 4 markets, with closing-day reminders.
+  - **電影院 / Cinemas** — 4 cinemas, with IMAX / 4DX notes.
   - **深夜夜遊 / Late-night** — Yatai food stalls, night views, night cruises
     and open-top buses, plus a late-opening-hours quick reference.
   - **雨天備案 / Rainy-day plans** — Museums, galleries, exhibitions and the
@@ -114,8 +124,9 @@ js/
                       calculator, prefecture-map selection (selectPref) and
                       map init (initMap).
                       Data arrays: SPOTS, FOODS, COUPONS, CHAINS, OMIYAGE,
-                      ACTS (fun / night / rainy cards share one array,
-                      filtered by category)
+                      ACTS (fun / night / rainy cards share one array;
+                      renderFunCategory renders each fun category into
+                      its own page: karaoke, sento, live, market, cinema)
   map-helpers.js      Map helpers, extracted unchanged: mountMap /
                       mountPlaceListMap (interactive map + list linking),
                       Google Maps links, static-map URL builder
