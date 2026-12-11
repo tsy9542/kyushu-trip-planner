@@ -21,7 +21,7 @@ itineraries are intentionally not included.
 
 ## What is inside / 網站內容
 
-The site has 18 pages under 5 top-level groups. The top bar shows the
+The site has 21 pages under 5 top-level groups. The top bar shows the
 5 groups; each group opens its own second row of pages, so the navigation
 stays short even as pages are added. There is also a site-wide search box
 in the header (Ctrl/⌘+K): it searches every page, supports English and
@@ -44,7 +44,16 @@ on the site, search results also link out to Google Maps and Google.
     Hyakumeiten (百名店) marks where applicable. Categories include ramen and
     other local food, desserts (matcha, pudding, cake, bread, pancakes, ice
     cream, drinks, crepes), izakaya, and bars. Each entry lists the shop's
-    signature / most-recommended items.
+    signature / most-recommended items. There is also a **咖啡廳 / Cafes**
+    filter group (12 cafes: specialty shops such as REC COFFEE, 豆香洞,
+    FILTER SUPPLY and FUK COFFEE, plus chains Tully's Coffee, Starbucks
+    and Komeda, and kissaten such as Brasileiro).
+  - **一日遊・旅行團 / Day tours** — 12 Klook / KKday day tours from
+    Fukuoka (Takachiho + Aso, Yufuin + Beppu, Dazaifu + Yanagawa, Kumamoto,
+    Nagasaki, Kitakyushu, Itoshima and a chartered-van option for 11 people),
+    each with its verified booking link, meeting point and time, and
+    cancellation notes. The 2/22 Klook Takachiho tour the group already
+    booked is listed first so nobody books it twice.
 - **購物 (Shopping)**
   - **連鎖店・生活購物 / Chain stores & daily shopping** — Chain restaurants
     (Matsuya, Sukiya, Saizeriya), convenience stores (7-Eleven, Lawson,
@@ -61,7 +70,7 @@ on the site, search results also link out to Google Maps and Google.
   - **伴手禮 / Souvenirs** — 13 recommended souvenirs with the best place to buy
     each one (airport duty-free is usually cheapest, Hakata Station has the
     widest selection).
-- **娛樂・夜遊・雨天 (Fun, nightlife & rainy days)** — 8 pages. The fun
+- **娛樂・夜遊・雨天 (Fun, nightlife & rainy days)** — 9 pages. The fun
   filters used to sit at the bottom of one long page, so the category
   chips were only reachable after scrolling past the karaoke price table;
   each category is now its own page, with its filter chips at the top.
@@ -80,6 +89,11 @@ on the site, search results also link out to Google Maps and Google.
   - **雨天備案 / Rainy-day plans** — Museums, galleries, exhibitions and the
     aquarium, with a "which day to go" table so visits don't collide with
     closing days.
+  - **晨間・早起 / Early mornings** — The counterpart to late-night plans:
+    5 queue-worthy bakeries, 6 morning walk / run routes (Ohori Park loop,
+    Maizuru Park, Kushida Shrine at dawn and more) and 4 morning-market
+    breakfasts, with a warning not to plan a morning outing on 2/22 (the
+    group tour meets at 07:50).
 - **實用資訊 (Practical info)**
   - **交通票券 / Tickets** — JR Kyushu Rail Pass, SUNQ Pass and other transport
     passes, with a calculator to check whether a pass is worth it for the
@@ -87,6 +101,11 @@ on the site, search results also link out to Google Maps and Google.
   - **上網 / eSIM & SIM** — eSIM vs. physical SIM comparison for a 6-day trip,
     with data plans, approximate prices, where to buy, QR-code activation,
     airport pickup, and how to check whether your phone supports eSIM.
+  - **實用旅行日文 / Practical travel Japanese** — 80 polite Japanese
+    phrases across 10 situations (greetings, ordering, allergies, transport,
+    directions, shopping and outfit help, hotel, payment, photos, emergencies).
+    Every phrase shows the Chinese meaning, Japanese text, hiragana reading
+    and romaji, with a one-tap copy button for the Japanese and the romaji.
 
 Every food and spot entry includes transport from Hakata and a Google Maps
 route link.
@@ -117,16 +136,21 @@ css/
                       filters, passes / coupons)
   maplibre.css        MapLibre vendor CSS, extracted unchanged — do not edit
 js/
-  app.js              Main programme: two-level navigation (5 groups, 13 pages),
+  app.js              Main programme: two-level navigation (5 groups, 21 pages),
                       site-wide search (SYN synonyms + INDEX, Ctrl/⌘+K),
                       slim sticky tabbar hide-on-scroll, food / spot /
                       souvenir / chain-store / fun filters and cards, pass
                       calculator, prefecture-map selection (selectPref) and
-                      map init (initMap).
+                      map init (initMap). Mobile-first: 44px touch targets,
+                      single-column cards, tables that stack into cards on
+                      phones, lazy-loaded images, copy buttons on the
+                      Japanese phrases page.
                       Data arrays: SPOTS, FOODS, COUPONS, CHAINS, OMIYAGE,
-                      ACTS (fun / night / rainy cards share one array;
-                      renderFunCategory renders each fun category into
-                      its own page: karaoke, sento, live, market, cinema)
+                      ACTS (fun / night / rainy / morning cards share one
+                      array; renderFunCategory renders each fun category into
+                      its own page: karaoke, sento, live, market, cinema,
+                      mbakery, mwalk, mfood), TOURS (12 Klook / KKday day
+                      tours), PHRASES (80 travel-Japanese phrases)
   map-helpers.js      Map helpers, extracted unchanged: mountMap /
                       mountPlaceListMap (interactive map + list linking),
                       Google Maps links, static-map URL builder

@@ -10,6 +10,9 @@ tabs.forEach(function(t){t.addEventListener('click',function(){
   tabs.forEach(function(x){x.setAttribute('aria-selected','false')});
   t.setAttribute('aria-selected','true');
   syncGroup(t.dataset.group);
+  /* 手機橫滑導覽：把目前選中的分頁捲進畫面中央，不要被藏在畫面外 */
+  try{t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}catch(e){t.scrollIntoView(false);}
+  gtabs.forEach(function(g){if(g.dataset.group===t.dataset.group){try{g.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}catch(e){}}});
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
   document.getElementById('page-'+t.dataset.page).classList.add('active');
   window.scrollTo({top:0});
@@ -40,6 +43,48 @@ function goPage(name){document.querySelector('.tab[data-page="'+name+'"]').click
     if(!ticking){ticking=true;window.requestAnimationFrame(update);}
   },{passive:true});
   bar.addEventListener('focusin',function(){bar.classList.remove('nav-hidden');});
+})();
+
+/* ---------- 表格手機版增強：包上 .table-scroll、欄位名寫入 data-label、加上提示 ----------
+   手機 CSS 會把每列變成一張堆疊卡片（欄位名在上、內容在下），不再擠成一團或橫向溢出。 */
+(function(){
+  document.querySelectorAll('table').forEach(function(tbl){
+    var parent=tbl.parentElement;var wrap;
+    if(parent&&parent.classList.contains('table-scroll')){wrap=parent;}
+    else if(parent&&/overflow-x:\s*auto/.test(parent.getAttribute('style')||'')){parent.classList.add('table-scroll');wrap=parent;}
+    else{
+      wrap=document.createElement('div');wrap.className='table-scroll';
+      parent.insertBefore(wrap,tbl);wrap.appendChild(tbl);
+    }
+    var rows=tbl.querySelectorAll('tr');if(!rows.length)return;
+    var headers=[];
+    rows[0].querySelectorAll('th,td').forEach(function(c){headers.push(c.textContent.trim());});
+    if(rows[0].querySelector('th'))rows[0].classList.add('head-row');
+    for(var r=1;r<rows.length;r++){
+      var ci=0;
+      rows[r].querySelectorAll('td,th').forEach(function(td){
+        var span=parseInt(td.getAttribute('colspan')||'1',10);
+        if(span===1&&headers[ci])td.setAttribute('data-label',headers[ci]);
+        ci+=span;
+      });
+    }
+    var hint=document.createElement('p');hint.className='table-hint';
+    hint.textContent='手機版已把表格改成卡片式排列，上下滑動即可看完整張表。';
+    wrap.parentElement.insertBefore(hint,wrap);
+  });
+})();
+
+/* ---------- 回到頂部大按鈕 ---------- */
+(function(){
+  var btn=document.getElementById('backTop');if(!btn)return;
+  var ticking=false;
+  function update(){ticking=false;btn.classList.toggle('show',(window.scrollY||0)>600);}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;window.requestAnimationFrame(update);}},{passive:true});
+  update();
+  btn.addEventListener('click',function(){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  });
 })();
 
 /* ---------- data ---------- */
@@ -140,7 +185,7 @@ var FOODS=[
  {n:'茶舗ふりゅう',cat:'dessert_matcha',cats:['dessert_matcha'],area:'博多區',mins:12,d:'日本茶專門店的品茶空間：用八女星野抹茶做的甜點與拿鐵，抹茶控的深度行程。',must:'抹茶巧克力蛋糕（ガトーショコラ）、濃厚抹茶拿鐵、星野抹茶薄茶',t:'地鐵櫛田神社前站步行約 8 分',ref:'https://chakatsu.com/shop/fukuoka_matcha/'},
  {n:'nana’s green tea 福岡PARCO店',cat:'dessert_matcha',cats:['dessert_matcha','dessert_ice'],area:'天神 PARCO B1',mins:15,d:'逛天神累了最方便的抹茶補給站：連鎖品質穩定，巴菲份量足，PARCO 樓上就是ANIME樓層可連逛。',must:'抹茶生巧克力巴菲、抹茶白玉拿鐵',t:'地鐵天神站直結 PARCO 新館 B1',ref:'https://fukuokainsider.com/article/fukuoka_matcha/'},
  {n:'抹茶カフェ HACHI 姪浜',cat:'dessert_matcha',cats:['dessert_matcha','dessert_pudding_cake'],area:'姪浜',mins:35,d:'抹茶專門咖啡館：用木枡裝的抹茶提拉米蘇是招牌畫面；排能古島或西區行程時順路。',must:'枡裝抹茶提拉米蘇、抹茶巴菲、抹茶阿芙佳朵',t:'JR 姪浜站南口步行約 8 分',ref:'https://vokka.jp/17726/'},
- {n:'FUK COFFEE（祇園店）',cat:'dessert_pudding_cake',cats:['dessert_pudding_cake','dessert_ice'],area:'祇園',mins:8,d:'機場主題咖啡品牌，離飯店最近的祇園店是排隊名店；大濠公園 Parks 店人較少、品質一樣。',must:'冰淇淋布丁（プリン＋冰淇淋）是被推爆的招牌、拿鐵拉花',t:'地鐵櫛田神社前站步行約 1 分',ref:'https://lizzzstyle.tw/fuk-coffee/'},
+ {n:'FUK COFFEE（祇園店）',cat:'dessert_pudding_cake',cats:['dessert_pudding_cake','dessert_ice','cafe','cafe_specialty'],area:'祇園',mins:8,d:'機場主題咖啡品牌，離飯店最近的祇園店是排隊名店；大濠公園 Parks 店人較少、品質一樣。祇園店：博多區祇園町 6-22，營業 8:00–20:00（出發前請再確認），也是飯店周邊最早開的咖啡選擇之一。',must:'冰淇淋布丁（プリン＋冰淇淋）是被推爆的招牌、拿鐵拉花',t:'地鐵櫛田神社前站步行約 1 分',ref:'https://lizzzstyle.tw/fuk-coffee/'},
  {n:'フランス菓子 16区',cat:'dessert_pudding_cake',cats:['dessert_pudding_cake'],area:'藥院',mins:20,score:'3.75',b100:'甜點 WEST 百名店 2026',d:'福岡法式甜點的代名詞、百名店常連，2 樓有內用區；創辦人是把達克瓦茲帶進日本的人。',must:'達克瓦茲（發源店必買）、栗子蒙布朗、季節水果塔',t:'地鐵藥院大通站步行約 5 分'},
  {n:'チョコレートショップ 本店',cat:'dessert_pudding_cake',cats:['dessert_pudding_cake'],area:'綱場町・博多站',mins:10,score:'3.71',b100:'甜點 WEST 百名店 2026',d:'1942 年創業的博多巧克力老舖，博多站 AMU 也有「博多の石畳」店可順手買。',must:'博多の石畳巧克力蛋糕、生巧克力、博多ロッシェ',t:'地鐵吳服町站步行約 5 分（本店）'},
  {n:'Prince of the Fruit',cat:'dessert_pudding_cake',cats:['dessert_pudding_cake','dessert_ice'],area:'藥院',mins:20,score:'3.93',d:'Tabelog 3.93 的水果巴菲專門店，用當季頂級水果堆滿整杯；二月正是甘王草莓巴菲的季節。',must:'甘王草莓巴菲、季節水果巴菲（依當日水果）',t:'地鐵藥院大通站步行約 4 分',ref:'https://utravel.com.hk/news/detail/20089995/%E7%A6%8F%E5%B2%A1%E7%94%9C%E5%93%81cafe%E6%8E%A8%E4%BB%8B-%E9%81%8A%E7%A6%8F%E5%B2%A1%E5%BF%85%E9%A3%9F-%E5%8D%81%E5%A4%A7%E7%A5%9E%E7%B4%9A%E7%94%9C%E5%93%81%E7%A7%81%E8%97%8F%E6%8E%A8%E4%BB%8B-%E5%85%A8%E6%97%A5%E6%9C%AC%E6%9C%80%E5%BC%B7%E5%B8%83%E4%B8%81%E9%99%84%E5%9C%B0%E5%9D%80%E5%90%8D%E5%96%AE'},
@@ -220,6 +265,137 @@ var OMIYAGE=[
  {n:'伊都きんぐ 草莓系列',cat:'strawberry',price:'依品項',life:'生銅鑼燒需冷藏、效期短',where:'天神地下街店（可自選搭配）、機場國內線有禮盒款',d:'甘王草莓加工專門店：草莓造型餅乾可愛破表，生銅鑼燒是 11 月下旬–5 月下旬限定，這趟二月正吃得到。',must:'どらきんぐ生（在日本吃）、草莓造型餅乾禮盒（帶回家）'}
 ];
 
+var PHRASES=[
+ {cat:'greeting',zh:'您好（白天打招呼）',ja:'こんにちは。',kana:'こんにちは。',romaji:'Konnichiwa.',note:'早上10點到傍晚都用這句，進店、問路開場都適合。'},
+ {cat:'greeting',zh:'早安（禮貌版）',ja:'おはようございます。',kana:'おはようございます。',romaji:'Ohayou gozaimasu.',note:'早上對飯店人員、店員用這句，比只說「おはよう」更禮貌。'},
+ {cat:'greeting',zh:'晚安（晚上打招呼）',ja:'こんばんは。',kana:'こんばんは。',romaji:'Konbanwa.',note:'天黑後進餐廳、回飯店時用。'},
+ {cat:'greeting',zh:'不好意思／請問一下（搭話萬用句）',ja:'すみません。',kana:'すみません。',romaji:'Sumimasen.',note:'整趟最重要的一句：叫店員、問路、借過、道歉都先說這句。'},
+ {cat:'greeting',zh:'謝謝您',ja:'ありがとうございます。',kana:'ありがとうございます。',romaji:'Arigatou gozaimasu.',note:'比「ありがとう」更禮貌，對陌生人與店員一律用這句。'},
+ {cat:'greeting',zh:'我是台灣人，我不太會說日文',ja:'私は台湾人です。日本語があまり話せません。',kana:'わたしは たいわんじんです。にほんごが あまり はなせません。',romaji:'Watashi wa Taiwan-jin desu. Nihongo ga amari hanasemasen.',note:'先講這句，對方通常會自動放慢速度、改用簡單說法。'},
+ {cat:'greeting',zh:'請您說慢一點好嗎？',ja:'ゆっくり話していただけますか？',kana:'ゆっくり はなして いただけますか？',romaji:'Yukkuri hanashite itadakemasu ka?',note:'聽不懂時不要硬猜，用這句請對方放慢。'},
+ {cat:'greeting',zh:'請問您會說中文或英文嗎？',ja:'中国語か英語を話せますか？',kana:'ちゅうごくごか えいごを はなせますか？',romaji:'Chuugokugo ka eigo wo hanasemasu ka?',note:'大景點與百貨常有會中文的店員，可以先問問看。'},
+ {cat:'greeting',zh:'沒關係，我沒問題',ja:'大丈夫です。',kana:'だいじょうぶです。',romaji:'Daijoubu desu.',note:'對方道歉或確認你是否OK時，回這句就好。'},
+ {cat:'restaurant',zh:'我們○位（進餐廳先報人數）',ja:'○人です。お願いします。',kana:'○にんです。おねがいします。',romaji:'○-nin desu. Onegaishimasu.',note:'○換成人數：2人是「ふたり」、11人是「じゅういちにん」，速查表在下方。'},
+ {cat:'restaurant',zh:'我有預約，名字是○○',ja:'予約しています。名前は○○です。',kana:'よやくしています。なまえは ○○です。',romaji:'Yoyaku shite imasu. Namae wa ○○ desu.',note:'訂位姓名記得用護照英文拼音的念法，店員對照訂位表比較快。'},
+ {cat:'restaurant',zh:'請給我菜單',ja:'メニューを見せてください。',kana:'めにゅーを みせてください。',romaji:'Menyuu wo misete kudasai.'},
+ {cat:'restaurant',zh:'有中文或英文菜單嗎？',ja:'中国語か英語のメニューはありますか？',kana:'ちゅうごくごか えいごの めにゅーは ありますか？',romaji:'Chuugokugo ka eigo no menyuu wa arimasu ka?'},
+ {cat:'restaurant',zh:'請問推薦什麼？',ja:'おすすめは何ですか？',kana:'おすすめは なんですか？',romaji:'Osusume wa nan desu ka?',note:'不知道點什麼時問這句，店員通常會指當店招牌。'},
+ {cat:'restaurant',zh:'我要這個，一份就好（指著菜單）',ja:'これを一つお願いします。',kana:'これを ひとつ おねがいします。',romaji:'Kore wo hitotsu onegaishimasu.',note:'指著菜單圖片說這句最穩，不用背菜名。'},
+ {cat:'restaurant',zh:'請給我水',ja:'お水をください。',kana:'おみずを ください。',romaji:'Omizu wo kudasai.',note:'日本餐廳多半主動給冰水，需要續杯時用這句。'},
+ {cat:'restaurant',zh:'可以少辣一點嗎？',ja:'辛さを控えめにしていただけますか？',kana:'からさを ひかえめに していただけますか？',romaji:'Karasa wo hikaeme ni shite itadakemasu ka?'},
+ {cat:'restaurant',zh:'結帳，謝謝',ja:'お会計をお願いします。',kana:'おかいけいを おねがいします。',romaji:'Okaikei wo onegaishimasu.',note:'有些店是到櫃檯結帳，說這句店員會指引你。'},
+ {cat:'restaurant',zh:'很好吃，謝謝招待',ja:'とても美味しかったです。ごちそうさまでした。',kana:'とても おいしかったです。ごちそうさまでした。',romaji:'Totemo oishikatta desu. Gochisousama deshita.',note:'離開餐廳時說，店員通常會很開心地回應。'},
+ {cat:'allergy',zh:'我對○○過敏',ja:'私は○○のアレルギーがあります。',kana:'わたしは ○○の あれるぎーが あります。',romaji:'Watashi wa ○○ no arerugii ga arimasu.',note:'○○可換：えび（蝦）／ピーナッツ（花生）／牛乳（牛奶）／卵（蛋）／小麦（小麥）。過敏是大事，點餐前先講。'},
+ {cat:'allergy',zh:'這道菜裡面有○○嗎？',ja:'この料理に○○は入っていますか？',kana:'この りょうりに ○○は はいって いますか？',romaji:'Kono ryouri ni ○○ wa haitte imasu ka?'},
+ {cat:'allergy',zh:'可以不要放○○嗎？',ja:'○○を抜いてください。',kana:'○○を ぬいて ください。',romaji:'○○ wo nuite kudasai.',note:'例如不要蔥：ねぎを抜いてください。'},
+ {cat:'allergy',zh:'我是素食者，不能吃肉',ja:'私はベジタリアンです。お肉は食べられません。',kana:'わたしは べじたりあんです。おにくは たべられません。',romaji:'Watashi wa bejitarian desu. Oniku wa taberaremasen.',note:'日本高湯常含魚介，嚴格素食可再補一句問高湯。'},
+ {cat:'allergy',zh:'我不能吃豬肉／牛肉',ja:'豚肉と牛肉は食べられません。',kana:'ぶたにくと ぎゅうにくは たべられません。',romaji:'Butaniku to gyuuniku wa taberaremasen.'},
+ {cat:'allergy',zh:'有不辣的料理嗎？',ja:'辛くない料理はありますか？',kana:'からくない りょうりは ありますか？',romaji:'Karakunai ryouri wa arimasu ka?'},
+ {cat:'allergy',zh:'可以做成無麩質的嗎？',ja:'グルテンフリーにできますか？',kana:'ぐるてんふりーに できますか？',romaji:'Guruten furii ni dekimasu ka?'},
+ {cat:'transport',zh:'這班車有到○○嗎？',ja:'この電車は○○に行きますか？',kana:'この でんしゃは ○○に いきますか？',romaji:'Kono densha wa ○○ ni ikimasu ka?',note:'上車前在月台先問站務員，最保險。'},
+ {cat:'transport',zh:'去○○要在哪一站下車？',ja:'○○へ行くには、どの駅で降りればいいですか？',kana:'○○へ いくには、どの えきで おりれば いいですか？',romaji:'○○ e iku ni wa, dono eki de orireba ii desu ka?'},
+ {cat:'transport',zh:'去○○的月台是幾號？',ja:'○○行きのホームは何番ですか？',kana:'○○ゆきの ほーむは なんばんですか？',romaji:'○○ yuki no hoomu wa nanban desu ka?'},
+ {cat:'transport',zh:'這班是特急／快速嗎？',ja:'これは特急ですか？快速ですか？',kana:'これは とっきゅうですか？かいそくですか？',romaji:'Kore wa tokkyuu desu ka? Kaisoku desu ka?'},
+ {cat:'transport',zh:'車票在哪裡買？',ja:'切符はどこで買えますか？',kana:'きっぷは どこで かえますか？',romaji:'Kippu wa doko de kaemasu ka?'},
+ {cat:'transport',zh:'末班車是幾點？',ja:'終電は何時ですか？',kana:'しゅうでんは なんじですか？',romaji:'Shuuden wa nanji desu ka?',note:'深夜夜遊前先確認，才不會被困在天神回不了博多。'},
+ {cat:'transport',zh:'我想去博多站，要搭哪條線？',ja:'博多駅に行きたいです。何線に乗ればいいですか？',kana:'はかたえきに いきたいです。なにせんに のれば いいですか？',romaji:'Hakata eki ni ikitai desu. Nanisen ni noreba ii desu ka?'},
+ {cat:'transport',zh:'計程車：請載我到這個地址',ja:'この住所までお願いします。',kana:'この じゅうしょまで おねがいします。',romaji:'Kono juusho made onegaishimasu.',note:'把飯店地址畫面一起指給司機看，地址在總覽頁有。'},
+ {cat:'transport',zh:'計程車：請在這裡停車',ja:'ここで止めてください。',kana:'ここで とめて ください。',romaji:'Koko de tomete kudasai.'},
+ {cat:'direction',zh:'不好意思，○○在哪裡？',ja:'すみません、○○はどこですか？',kana:'すみません、○○は どこですか？',romaji:'Sumimasen, ○○ wa doko desu ka?',note:'問路萬用句，○○換成站名、店名、景點名。'},
+ {cat:'direction',zh:'廁所在哪裡？',ja:'お手洗いはどこですか？',kana:'おてあらいは どこですか？',romaji:'Otearai wa doko desu ka?'},
+ {cat:'direction',zh:'從這裡走路去會很遠嗎？',ja:'ここから歩いて遠いですか？',kana:'ここから あるいて とおいですか？',romaji:'Koko kara aruite tooi desu ka?'},
+ {cat:'direction',zh:'可以在地圖上指給我看嗎？',ja:'地図で教えていただけますか？',kana:'ちずで おしえて いただけますか？',romaji:'Chizu de oshiete itadakemasu ka?',note:'邊說邊打開手機地圖遞過去，對方通常會直接幫你點。'},
+ {cat:'direction',zh:'附近有便利商店／藥局嗎？',ja:'近くにコンビニか薬局はありますか？',kana:'ちかくに こんびにか やっきょくは ありますか？',romaji:'Chikaku ni konbini ka yakkyoku wa arimasu ka?'},
+ {cat:'direction',zh:'我迷路了',ja:'道に迷いました。',kana:'みちに まよいました。',romaji:'Michi ni mayoimashita.',note:'接著再用「○○はどこですか？」問目的地。'},
+ {cat:'direction',zh:'直走就到了嗎？',ja:'まっすぐ行けばいいですか？',kana:'まっすぐ いけば いいですか？',romaji:'Massugu ikeba ii desu ka?'},
+ {cat:'shopping',zh:'我可以試穿嗎？',ja:'試着してもいいですか？',kana:'しちゃくしても いいですか？',romaji:'Shichaku shite mo ii desu ka?',note:'拿著衣服對店員說這句，店員會帶你去試衣間。'},
+ {cat:'shopping',zh:'有 M 號／其他尺寸嗎？',ja:'Mサイズか、他のサイズはありますか？',kana:'えむさいずか、ほかの さいずは ありますか？',romaji:'Emu saizu ka, hoka no saizu wa arimasu ka?'},
+ {cat:'shopping',zh:'有其他顏色嗎？',ja:'他の色はありますか？',kana:'ほかの いろは ありますか？',romaji:'Hoka no iro wa arimasu ka?'},
+ {cat:'shopping',zh:'試衣間在哪裡？',ja:'試着室はどこですか？',kana:'しちゃくしつは どこですか？',romaji:'Shichakushitsu wa doko desu ka?'},
+ {cat:'shopping',zh:'可以請您幫我搭配衣服嗎？',ja:'コーディネートを手伝っていただけますか？',kana:'こーでぃねーとを てつだって いただけますか？',romaji:'Koodineeto wo tetsudatte itadakemasu ka?',note:'這句是穿搭求助的核心句。日本服飾店店員多半很樂意幫忙搭配，還會主動拿其他單品來試。'},
+ {cat:'shopping',zh:'有適合搭配這件的褲子／裙子／外套嗎？',ja:'これに合うボトムスかアウターはありますか？',kana:'これに あう ぼとむすか あうたーは ありますか？',romaji:'Kore ni au botomusu ka autaa wa arimasu ka?',note:'拿著想買的上衣說這句，請店員配下身或外套。'},
+ {cat:'shopping',zh:'我在找約會／上班／休閒穿的衣服',ja:'デート用と仕事用、カジュアルな服を探しています。',kana:'でーとようと しごとよう、かじゅあるな ふくを さがしています。',romaji:'Deeto you to shigoto you, kajuaru na fuku wo sagashite imasu.',note:'先講用途，店員搭配會更準，只要其中一種用途時刪掉其他部分即可。'},
+ {cat:'shopping',zh:'這件穿在我身上好看嗎？',ja:'これは私に似合いますか？',kana:'これは わたしに にあいますか？',romaji:'Kore wa watashi ni niaimasu ka?',note:'試穿出來後問店員，順便請他建議其他顏色。'},
+ {cat:'shopping',zh:'有再便宜一點的嗎？／有折扣嗎？',ja:'もう少し安いものはありますか？割引はありますか？',kana:'もうすこし やすい ものは ありますか？わりびきは ありますか？',romaji:'Mou sukoshi yasui mono wa arimasu ka? Waribiki wa arimasu ka?',note:'日本一般店面不太議價，這句是問有沒有平價替代款或折扣活動，不是殺價。'},
+ {cat:'shopping',zh:'我先考慮一下，謝謝',ja:'少し考えます。ありがとうございます。',kana:'すこし かんがえます。ありがとうございます。',romaji:'Sukoshi kangaemasu. Arigatou gozaimasu.',note:'不想買時用這句婉拒，禮貌又不尷尬。'},
+ {cat:'shopping',zh:'我要買這個',ja:'これを買います。お願いします。',kana:'これを かいます。おねがいします。',romaji:'Kore wo kaimasu. Onegaishimasu.'},
+ {cat:'shopping',zh:'可以幫我包裝成禮物嗎？',ja:'プレゼント用に包んでいただけますか？',kana:'ぷれぜんとように つつんで いただけますか？',romaji:'Purezento you ni tsutsunde itadakemasu ka?'},
+ {cat:'hotel',zh:'我要辦理入住，名字是○○',ja:'チェックインをお願いします。名前は○○です。',kana:'ちぇっくいんを おねがいします。なまえは ○○です。',romaji:'Chekkuin wo onegaishimasu. Namae wa ○○ desu.',note:'本團飯店是無人櫃檯公寓式，入住代碼問題也可以用這句開頭再指手機畫面。'},
+ {cat:'hotel',zh:'早餐是幾點到幾點？',ja:'朝食は何時から何時までですか？',kana:'ちょうしょくは なんじから なんじまでですか？',romaji:'Choushoku wa nanji kara nanji made desu ka?'},
+ {cat:'hotel',zh:'可以寄放行李嗎？',ja:'荷物を預かっていただけますか？',kana:'にもつを あずかって いただけますか？',romaji:'Nimotsu wo azukatte itadakemasu ka?',note:'退房後還要逛街時很好用，先問清楚最晚領回時間。'},
+ {cat:'hotel',zh:'房間 Wi-Fi 密碼是什麼？',ja:'部屋のWi-Fiのパスワードは何ですか？',kana:'へやの わいふぁいの ぱすわーどは なんですか？',romaji:'Heya no Wi-Fi no pasuwaado wa nan desu ka?'},
+ {cat:'hotel',zh:'可以多給我一條毛巾嗎？',ja:'タオルをもう一枚いただけますか？',kana:'たおるを もう いちまい いただけますか？',romaji:'Taoru wo mou ichimai itadakemasu ka?'},
+ {cat:'hotel',zh:'冷氣／熱水好像不能用了',ja:'エアコンとお湯が使えません。',kana:'えあこんと おゆが つかえません。',romaji:'Eakon to oyu ga tsukaemasen.',note:'只要其中一項壞掉，刪掉另一項再說即可。'},
+ {cat:'hotel',zh:'退房是幾點？可以延後退房嗎？',ja:'チェックアウトは何時ですか？レイトチェックアウトはできますか？',kana:'ちぇっくあうとは なんじですか？れいとちぇっくあうとは できますか？',romaji:'Chekku auto wa nanji desu ka? Reito chekku auto wa dekimasu ka?'},
+ {cat:'payment',zh:'可以刷卡嗎？',ja:'クレジットカードは使えますか？',kana:'くれじっとかーどは つかえますか？',romaji:'Kurejitto kaado wa tsukaemasu ka?',note:'屋台與小店常只收現金，點餐前先問可省尷尬。'},
+ {cat:'payment',zh:'請一起結帳／請分開結帳',ja:'一緒にお願いします。／別々にお願いします。',kana:'いっしょに おねがいします。／べつべつに おねがいします。',romaji:'Issho ni onegaishimasu. / Betsubetsu ni onegaishimasu.',note:'11人用餐先講清楚一起或分開，店員結帳會順很多。有些店不能分開結，會直接告訴你。'},
+ {cat:'payment',zh:'可以免稅嗎？這是我的護照',ja:'免税はできますか？パスポートです。',kana:'めんぜいは できますか？ぱすぽーとです。',romaji:'Menzei wa dekimasu ka? Pasupooto desu.',note:'2027年是先付後退制，結帳先付含稅價，出境再退，流程見購物優惠券頁。'},
+ {cat:'payment',zh:'請給我收據',ja:'領収書をください。',kana:'りょうしゅうしょを ください。',romaji:'Ryoushuusho wo kudasai.'},
+ {cat:'payment',zh:'可以退貨或換貨嗎？',ja:'返品か交換はできますか？',kana:'へんぴんか こうかんは できますか？',romaji:'Henpin ka koukan wa dekimasu ka?'},
+ {cat:'payment',zh:'不好意思，找的錢好像不對',ja:'すみません、お釣りが違うようです。',kana:'すみません、おつりが ちがうようです。',romaji:'Sumimasen, otsuri ga chigau you desu.',note:'用「ようです（好像）」的說法比較委婉，不會像在指責店員。'},
+ {cat:'photo',zh:'這裡可以拍照嗎？',ja:'ここで写真を撮ってもいいですか？',kana:'ここで しゃしんを とっても いいですか？',romaji:'Koko de shashin wo totte mo ii desu ka?',note:'神社、美術館、店內先問再拍，有些地方禁止攝影。'},
+ {cat:'photo',zh:'可以請您幫我們拍照嗎？',ja:'写真を撮っていただけますか？',kana:'しゃしんを とって いただけますか？',romaji:'Shashin wo totte itadakemasu ka?',note:'邊說邊把手機遞過去，對方通常會幫忙連拍好幾張。'},
+ {cat:'photo',zh:'可以跟您合照一張嗎？',ja:'一緒に写真を撮っていただけますか？',kana:'いっしょに しゃしんを とって いただけますか？',romaji:'Issho ni shashin wo totte itadakemasu ka?',note:'女僕咖啡廳等場合要用店家的付費合照服務，不能私下拍，規則見連鎖店頁。'},
+ {cat:'photo',zh:'再拍一張，謝謝',ja:'もう一枚お願いします。',kana:'もう いちまい おねがいします。',romaji:'Mou ichimai onegaishimasu.'},
+ {cat:'photo',zh:'這裡可以錄影嗎？',ja:'ここで動画を撮ってもいいですか？',kana:'ここで どうがを とっても いいですか？',romaji:'Koko de douga wo totte mo ii desu ka?'},
+ {cat:'emergency',zh:'請幫幫我！',ja:'助けてください！',kana:'たすけて ください！',romaji:'Tasukete kudasai!',note:'緊急時大聲說這句，周圍的人會立刻過來協助。'},
+ {cat:'emergency',zh:'請幫我叫救護車',ja:'救急車を呼んでください。',kana:'きゅうきゅうしゃを よんで ください。',romaji:'Kyuukyuusha wo yonde kudasai.',note:'日本救護車電話119，火災也是119；警察是110。'},
+ {cat:'emergency',zh:'請幫我叫警察',ja:'警察を呼んでください。',kana:'けいさつを よんで ください。',romaji:'Keisatsu wo yonde kudasai.'},
+ {cat:'emergency',zh:'我身體不舒服',ja:'気分が悪いです。',kana:'きぶんが わるいです。',romaji:'Kibun ga warui desu.',note:'搭車、排隊時不舒服先講這句，站務員會帶你去休息。'},
+ {cat:'emergency',zh:'我受傷了',ja:'けがをしました。',kana:'けがを しました。',romaji:'Kega wo shimashita.'},
+ {cat:'emergency',zh:'附近有醫院或藥局嗎？',ja:'近くに病院か薬局はありますか？',kana:'ちかくに びょういんか やっきょくは ありますか？',romaji:'Chikaku ni byouin ka yakkyoku wa arimasu ka?'},
+ {cat:'emergency',zh:'我的護照／錢包不見了',ja:'パスポートと財布をなくしました。',kana:'ぱすぽーとと さいふを なくしました。',romaji:'Pasupooto to saifu wo nakushimashita.',note:'先去最近的交番（派出所）報遺失，搭車掉東西也要問車站遺失物中心。只掉一樣時刪掉另一樣再說。'},
+ {cat:'emergency',zh:'我想聯絡台灣的辦事處',ja:'台湾の事務所に連絡したいです。',kana:'たいわんの じむしょに れんらくしたいです。',romaji:'Taiwan no jimusho ni renraku shitai desu.',note:'福岡有台北駐福岡經濟文化辦事處，護照遺失時要聯絡他們。'}
+];
+var JPLABEL={greeting:'打招呼・禮貌',restaurant:'點餐・餐廳',allergy:'過敏・飲食禁忌',transport:'交通詢問',direction:'問路・找地點',shopping:'購物・穿搭搭配',hotel:'住宿・飯店',payment:'付款・退稅',photo:'拍照・合照',emergency:'緊急・求助'};
+function jpCard(p,idx){
+  return '<article class="card jp-card" data-jcat="'+p.cat+'"><div class="jp-zh"><span>'+p.zh+'</span><span class="scene">'+JPLABEL[p.cat]+'</span></div>'
+   +'<div class="jp-ja">'+p.ja+'</div>'
+   +'<div class="jp-kana">'+p.kana+'</div>'
+   +'<div class="jp-romaji">'+p.romaji+'</div>'
+   +(p.note?'<div class="jp-note">'+p.note+'</div>':'')
+   +'<div class="jp-actions"><button type="button" class="copy-btn" data-copy-idx="'+idx+'" data-copy-kind="ja">複製日文</button>'
+   +'<button type="button" class="copy-btn" data-copy-idx="'+idx+'" data-copy-kind="romaji">複製羅馬拼音</button></div>'
+   +'</article>';
+}
+/* 日文卡一鍵複製：優先用 Clipboard API，被沙盒擋住時改用暫時 textarea */
+function copyTextFallback(text,done){
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    document.execCommand('copy');document.body.removeChild(ta);done();
+  }catch(e){}
+}
+document.getElementById('jpCards').addEventListener('click',function(e){
+  var btn=e.target.closest?e.target.closest('.copy-btn'):null;
+  if(!btn)return;
+  var p=PHRASES[parseInt(btn.dataset.copyIdx,10)];if(!p)return;
+  var text=btn.dataset.copyKind==='ja'?p.ja:p.romaji;
+  var original=btn.textContent;
+  function done(){btn.textContent='已複製';btn.classList.add('copied');setTimeout(function(){btn.textContent=original;btn.classList.remove('copied');},1600);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){copyTextFallback(text,done);});}
+  else{copyTextFallback(text,done);}
+});
+document.getElementById('jpCards').innerHTML=PHRASES.map(jpCard).join('');
+function applyJpFilter(f){
+  var shown=0;
+  document.querySelectorAll('#jpCards .card').forEach(function(card){
+    var ok=(f==='all'||card.dataset.jcat===f);
+    card.classList.toggle('hidden',!ok); if(ok)shown++;
+  });
+  document.getElementById('jpCount').textContent=(f==='all'?'全部共 ':'此情境共 ')+shown+' 句（全部禮貌語氣，可直接照著念或指給對方看）';
+  document.getElementById('jpEmpty').classList.toggle('hidden',shown>0);
+}
+document.querySelectorAll('.jp-chip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    document.querySelectorAll('.jp-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    ch.setAttribute('aria-pressed','true');
+    applyJpFilter(ch.dataset.j);
+  });
+});
+applyJpFilter('all');
+
 /* ---------- render helpers ---------- */
 var CATLABEL={shopping:'購物',anime:'ANIME・聖地',nature:'自然',history:'歷史',shrine:'神社',view:'夜景展望',food:'美食'};
 function ytSearch(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q+' shorts');}
@@ -257,7 +433,73 @@ function foodCard(f){
    +'<div class="links"><a class="btn sm ghost" target="_blank" rel="noopener" href="'+gDir(f.n+' 福岡')+'">Google 路線</a>'
    +'<a class="btn sm ghost" target="_blank" rel="noopener" href="https://tabelog.com/search/?q='+encodeURIComponent(f.n.replace(/（.*?）/g,''))+'">Tabelog 查店</a></div></article>';
 }
+/* ---------- 咖啡廳（2026-12-11 查證：官方店鋪頁與 Tabelog；營業時間出發前請再確認） ---------- */
+FOODS.push(
+ {n:'REC COFFEE 博多マルイ店',cat:'cafe',cats:['cafe','cafe_specialty'],area:'博多站・博多マルイ 6F',mins:6,score:'3.14',d:'福岡精品咖啡代表：創辦人岩瀬由和是日本咖啡師冠軍二連霸、2016 年世界咖啡師大賽第 2 名。博多マルイ店有 50 席、窗邊能看博多站前廣場，在連鎖商場裡算寬敞，11 人可分桌。地址：博多區博多駅中央街 9-1 博多マルイ 6F，營業 10:00–21:00。同品牌天神南店（渡辺通 5-1-19）8:00–22:00、週五六至 23:00，逛天神時順路。',must:'單品手沖、招牌硬派布丁、巴斯克起司蛋糕',t:'JR 博多站博多口步行約 1 分，商場直結'},
+ {n:'REC COFFEE 薬院駅前店（深夜咖啡）',cat:'cafe',cats:['cafe','cafe_specialty','cafe_kissaten'],area:'藥院・白金',mins:18,d:'REC COFFEE 的深夜據點：中央區白金 1-1-26。週一至四 8:00–24:00、週五 8:00–凌晨 1:00、週六 10:00–凌晨 1:00、週日與祝日 10:00–24:00。早上 8 點就開、深夜還喝得到世界級手沖，是這頁少數早鳥與夜貓都適用的一家。',must:'手沖單品、深夜的一杯拿鐵',t:'地鐵藥院站步行約 2 分'},
+ {n:'豆香洞コーヒー（世界烘焙冠軍）',cat:'cafe',cats:['cafe','cafe_specialty'],area:'大野城・白木原',mins:40,d:'2013 年世界咖啡烘焙大賽冠軍後藤直紀的店，主打「每天喝也不膩」的乾淨風味。大野城市白木原 3-3-1，目前以咖啡豆販售與外帶為主（約 10:00–18:00，週三休、週四僅賣豆；營業型態變動較大，出發前務必再確認）。豆子也是很好的伴手禮，適合跟太宰府排同一條線順路去。',must:'豆香洞 Blend 咖啡豆、當日外帶手沖',t:'西鐵白木原站步行約 2 分；博多出發先地鐵到天神轉西鐵，或搭 JR 到大野城站再步行'},
+ {n:'FILTER SUPPLY（手沖專門）',cat:'cafe',cats:['cafe','cafe_specialty'],area:'高砂（藥院南）',mins:18,d:'只賣手沖的自家烘焙專門店，2026 年 10 月搬到中央區高砂 2-12-33 石井大樓 1F。座位只有吧台與長椅少量席位，是給 1–3 人安靜喝一杯的店，不適合整團塞進去。營業 10:00–19:00，週四休。',must:'淺焙單品手沖配自家製最中、瓶裝咖啡豆',t:'西鐵平尾站步行約 9 分／藥院站步行約 16 分'},
+ {n:'Stereo Coffee',cat:'cafe',cats:['cafe','cafe_specialty'],area:'渡辺通',mins:14,score:'3.38',d:'音樂與藝廊結合的咖啡店：中央區渡辺通 3-8-3，1 樓是咖啡、2 樓是藝廊與快閃空間。營業：週一至四 10:00–19:00、週五至 20:00、週六 9:00–20:00、週日 9:00–19:00。離天神近，逛街中途休息或躲雨都剛好。',must:'手沖與季節特調、順遊 2 樓展覽',t:'地鐵渡辺通站步行約 3 分'},
+ {n:'NO COFFEE 平尾本店',cat:'cafe',cats:['cafe','cafe_specialty'],area:'平尾',mins:22,score:'3.25',d:'從福岡紅到海外的生活風格咖啡品牌，聯名周邊很有名。平尾本店：中央區平尾 3-17-12，平日 10:30–17:30、六日祝 10:00–18:00、不定休（營業日以官方 IG 公告為準）。店面不大，以外帶與買周邊為主。',must:'竹炭黑拿鐵、聯名周邊與服飾',t:'藥院站／藥院大通站步行約 8 分'},
+ {n:'manu coffee マヌコーヒー',cat:'cafe',cats:['cafe','cafe_specialty','cafe_kissaten'],area:'大名・藥院',mins:16,score:'3.41',d:'福岡在地老牌自家烘焙連鎖，黃色招牌很好認。大名店（大名 1-1-3，48 席）與春吉店營業 9:00–24:00，是深夜還開著的咖啡；烘焙所附設的クジラ店（白金 1-18-28，約 50 席）9:00–19:00。座位多、氣氛輕鬆，分組休息很適合。',must:'自家烘焙手沖、拿鐵',t:'大名店：西鐵福岡（天神）站步行約 5 分；クジラ店：藥院站步行約 2 分'},
+ {n:"Tully's Coffee 福岡",cat:'cafe',cats:['cafe','cafe_chain'],area:'博多・天神（多家分店）',mins:3,d:'已查證福岡有多家分店（官方店鋪頁）：離飯店最近的是 Canal City 博多店（住吉 1-2-25，8:00–21:00），就在飯店旁；博多マルイ店（博多駅中央街 9-1 的 1F）7:00–23:00，早出晚歸最方便；另有西鐵福岡天神站店（天神 2-11-3，8:00–21:00）與 &TEA 博多站 MING 店（9:00–21:00）。',must:'本日咖啡、季節限定拿鐵',t:'Canal City 店飯店步行約 3 分；博多マルイ店 JR 博多站直結'},
+ {n:'Starbucks 星巴克 福岡',cat:'cafe',cats:['cafe','cafe_chain'],area:'博多・天神・太宰府',mins:8,d:'福岡分店很多，挑三家有特色的：太宰府天滿宮表參道店（太宰府市宰府 3-2-43，8:00–20:00）是隈研吾設計的木組建築，本身就是景點；JRJP 博多大樓店有 Reserve 吧台、空間寬敞，適合分組休息；大濠公園店 7:00–21:00，可搭配晨間散步。',must:'太宰府店木組建築、Reserve 手沖',t:'太宰府店：西鐵太宰府站步行約 4 分；JRJP 店：博多站直結'},
+ {n:'Komeda 珈琲店 コメダ',cat:'cafe',cats:['cafe','cafe_chain','cafe_kissaten'],area:'博多站周邊',mins:8,d:'名古屋發祥的老牌連鎖喫茶，以「點飲料送早餐吐司」聞名：11:00 前點飲料就附烤吐司。博多巴士總站店（博多巴士轉運站 3F）7:00–23:00；博多 Riverain 店（下川端町 3-1 的 B2F）7:00–21:00、共 94 席，沙發座寬敞，是 11 人分組吃早餐或休息最穩的選擇。',must:'早餐時段點飲料送吐司、冰與火（シロノワール）',t:'博多站步行約 3 分（巴士總站店）；Riverain 店地鐵中洲川端站直結'},
+ {n:'カフェ ブラジレイロ（福岡最古喫茶）',cat:'cafe',cats:['cafe','cafe_kissaten'],area:'博多・店屋町',mins:12,d:'1934 年創業、福岡現存最古老的喫茶店，自家烘焙咖啡配懷舊洋食。博多區店屋町 1-20，營業 10:00–19:00（最後點餐 18:30），週日與國定假日休——注意這趟 2/21（日）與 2/23（祝日）都吃不到。共 52 席，想體驗老派喫茶文化選這家。',must:'每日限量 15 份的橄欖球形炸肉排（要先預約）、自家烘焙咖啡',t:'地鐵吳服町站步行約 2–3 分'}
+);
 document.getElementById('foodCards').innerHTML=FOODS.map(foodCard).join('');
+
+/* ---------- 一日遊・旅行團（2026-12-11 查證 Klook／KKday 商品頁；價格以下訂頁為準） ---------- */
+var TOURLABEL={takachiho:'高千穗＋阿蘇',yufuin:'由布院＋別府',dazaifu:'太宰府＋柳川',kumamoto:'熊本＋阿蘇・黑川',nagasaki:'長崎',kitakyushu:'北九州・門司港',itoshima:'糸島',charter:'包車'};
+var TOURS=[
+ {n:'高千穗峽＋阿蘇・草千里一日遊（2/22 全員已訂）',route:'takachiho',area:'福岡出發・宮崎／熊本',price:'NT$1,456 起／人',platform:'Klook',d:'這就是 2/22 全員固定行程的那一團，不用再訂。阿蘇中嶽、草千里與高千穗峽一次串完，是整趟最經典的山線。Klook 頁面目前公告：阿蘇火山口因事故暫停開放時改往上色見熊野座神社，出發前請再看訂單頁公告。',stops:'阿蘇山／上色見熊野座神社（約 30 分）→ 草千里（約 1 小時，午餐）→ 高千穗峽（約 1 小時）',meet:'07:50 集合、08:00 出發：羅森 福岡東方飯店前（博多站筑紫口）；約 18:00 回博多站筑紫口',lang:'中文／英語導遊',transport:'含遊船選項：有「含遊船拼船／獨享」與「不含遊船」方案，遊船約 ¥4,100–5,100／艘依方案；不含列車',guarantee:'1 人成行、立即確認',cancel:'出發前 24 小時前可免費取消（依訂單方案）',fit:'第一次去高千穗、想一天看火山＋草原＋峽谷的人',unfit:'嚴重暈車、行動不便（峽谷階梯多）的人請先評估',group11:'全員已訂：請主揪統一保管訂單，07:40 前全員到集合點；易暈車者坐前排並先吃暈車藥',links:[{label:'Klook 訂單／行程頁（已訂這團）',url:'https://www.klook.com/zh-TW/activity/141664-mt-aso-kusasenrigahama-takachiho-gorge-takachiho-river-boat-ride-tour/?dd_referrer='}]},
+ {n:'高千穗峽・天岩戶・上色見一日遊（KKday 神話線）',route:'takachiho',area:'福岡出發・宮崎／熊本',price:'NT$1,432–2,863／人',platform:'KKday',d:'KKday 同路線的對照版，重點放在神話：上色見熊野座神社、高千穗峽、高千穗神社。注意 KKday 頁面公告：自 2026/11/30 起因土砂崩塌，天岩戶神社・天安河原暫改高千穗神社，恢復前以下訂頁公告為準。與已訂的 Klook 團路線重疊，只作備案，不要重複訂。',stops:'上色見熊野座神社（約 50 分）→ 高千穗峽（約 2 小時，含午餐）→ 高千穗神社（約 50 分，原天岩戶替代）',meet:'07:50 集合、08:00 出發：JR 博多站筑紫口 Oriental Hotel 一樓 LAWSON 前；約 18:00 回博多站筑紫口',lang:'中文／英文／日文導覽（領隊中文＋日文）',transport:'不含遊船：高千穗遊船需自行預約且停留時間內不一定來得及，商品頁明示不建議加購；不含列車',guarantee:'最少 6 人成團，未成團於出發前 4 天 Email 通知',cancel:'出發前 4 天前免費取消；2–3 天前收 50%；0–1 天不可取消',fit:'想多看神社神話、Klook 滿團時的備案',unfit:'一定要划高千穗船的人（這團不含船且時間緊）',group11:'11 人已超過成團門檻，分開訂也容易成團，但想同車請一筆訂單訂滿',links:[{label:'KKday 高千穗團（商品 32511）',url:'https://www.kkday.com/zh-tw/product/32511-kyushu-chinese-guided-day-tour-from-fukuoka-takachiho-gorge-kamishikimi-kumanoimasu-shrine-amanoiwato-shrine?cid=4353'}]},
+ {n:'高千穗天照鐵道＋上色見一日遊（KKday 鐵道版）',route:'takachiho',area:'福岡出發・宮崎／熊本',price:'NT$2,846／人',platform:'KKday',d:'想搭高千穗天照鐵道 Grand Super Kart 的人選這團：從舊鐵橋上俯瞰峽谷，個人很難訂。含田樂午餐與上色見熊野座神社，行程比經典版更長（約 11.5 小時）。',stops:'高千穗天照鐵道（約 30 分）→ 高千穗峽・荒立神社 → 高森田樂午餐 → 上色見熊野座神社',meet:'博多出發（集合時間與地點以下訂頁與行前通知為準，請提前 10 分鐘到）',lang:'英文／日文／韓文／中文導覽（商品頁註明當日可能僅日語導覽，下訂前先向客服確認）',transport:'含列車：高千穗天照鐵道 Super Kart 已含；不含高千穗遊船（停留長但商品頁註明無法登船）',guarantee:'最少 20 人成團，未成團於出發前 10 天 Email 通知',cancel:'出發前 11 天前可免費取消（依商品頁）',fit:'鐵道迷、想拍鐵橋峽谷、能接受長天行程的人',unfit:'怕高（鐵橋高約 105 公尺）、想划船的人',group11:'20 人才成團，11 人單獨訂不保證成團，要有被取消的備案；雨天鐵道停駛改鐵道紀念館並部分退款',links:[{label:'KKday 天照鐵道團（商品 284498）',url:'https://www.kkday.com/zh-tw/product/284498?srsltid=AY6E96022ZjVetH3DW9CviuNKl2bTtj5YAU4D-MOtyy2qp2sFvy--oQG'}]},
+ {n:'由布院之森列車＋湯布院＋別府地獄一日遊（Klook）',route:'yufuin',area:'福岡出發・大分',price:'NT$1,456 起／人',platform:'Klook',d:'由布院人氣第一團，有 A／B 兩線：A 線含由布院之森列車體驗＋海地獄，B 線走別府六大美景。湯布院停留約 2 小時 20 分，時間算充足。選線時先看清楚有沒有含列車，不要訂錯。',stops:'如意輪寺（青蛙寺，約 40 分）→ 由布岳登山口（車覽）→ 湯布院小鎮・湯之坪街道（約 2 小時 20 分）→ 金鱗湖（約 20 分）→ 海地獄（約 30 分）→ 灶地獄（約 30 分）',meet:'08:30 集合：羅森 福岡東方飯店前，找 JRT 導遊旗，提前 10 分鐘到；約 18:30 回同一地點',lang:'中文／英語導遊，另有粵語導遊方案（B 線）',transport:'含列車選項：A 線含由布院之森列車體驗；含海地獄＋灶地獄門票（各 ¥500）；不含遊船',guarantee:'1 人成行、立即確認',cancel:'出發前 24 小時前可免費取消',fit:'鐵道迷、第一次去由布院＋別府想一次打卡的人',unfit:'想在由布院慢慢泡湯住一晚的人（一日遊停留有限）',group11:'列車座位先到先得，11 人請一筆訂單並備註連坐需求，但不保證連坐',links:[{label:'Klook 由布院之森團（活動 95611）',url:'https://www.klook.com/zh-TW/activity/95611-beppu-onsen-yufuin-one-day-tour-fukuoka/?clickId=2800561268&spm=SearchResult.SearchResult_LIST'}]},
+ {n:'太宰府・別府纜車・由布院一日遊（KKday）',route:'yufuin',area:'福岡出發・大分／福岡',price:'NT$1,465–3,402／人',platform:'KKday',d:'KKday 版走法不同：先太宰府，再別府空中纜車登鶴見岳，最後由布院。回程可選巴士，或加選由布院之森列車自行回博多（導遊不陪搭，會交票並指路）。另可加選和服／浴衣在由布院散步。',stops:'太宰府天滿宮 → 別府空中纜車（自費，停駛改海地獄）→ 由布院湯之坪街道＋金鱗湖（約 2 小時）',meet:'博多站出發（集合時間以下訂頁為準，約早上出發、行程約 9 小時）',lang:'中文／英文／日文導覽（依方案）',transport:'列車為加選：回程由布院之森 15:56 或 17:17 班次，座位有限不保證連坐；纜車票自費；不含遊船',guarantee:'散客拼團，訂購後 1 天內確認（成團人數以下訂頁為準）',cancel:'出發前 4 天前可免費取消',fit:'想同天加太宰府、想搭纜車看別府灣的人',unfit:'不想自費項目太多的人（纜車、門票多為自費，先算總價）',group11:'選列車回程方案時 11 人座位更難連坐，介意者選巴士回程方案',links:[{label:'KKday 由布院別府團（商品 248949）',url:'https://www.kkday.com/zh-tw/product/248949-fukuoka-dazaifu-yufuin-tour-japan?cid=7725&ud1=EM&ud2=brand&ud3=sa&ud4=tw&ud5=20734349279'},{label:'KKday 另一由布院團（商品 21862）',url:'https://www.kkday.com/zh-tw/product/21862-kyushu-day-tour-in-oita-beppu-ropeway-kama-jigoku-yufuin-town-dazaifu-tenmangu-shrine?cid=16758'}]},
+ {n:'太宰府＋柳川：西鐵暢遊套票（自己去最划算）',route:'dazaifu',area:'天神出發・福岡近郊',price:'NT$785／人',platform:'KKday 票券',d:'這不是跟團，是自助套票，也是本頁最推薦的太宰府玩法：西鐵往返車票＋柳川遊船＋梅枝餅兌換券三合一，比分開買便宜，時間自己決定。套票自使用日起 2 日內有效，也能拆成兩天慢慢玩。',stops:'西鐵天神／藥院 → 太宰府天滿宮（表參道、梅枝餅）⇄ 西鐵柳川 → 柳川遊船（約 60–70 分）＋鰻魚蒸籠飯',meet:'無集合：到西鐵福岡（天神）站事務室／三越口或藥院站中央閘口兌換實體票後自行出發',lang:'無導遊（自助）；車站與遊船處有中文指引',transport:'含遊船：柳川遊船券已含（限柳川觀光開發的船）；含西鐵觀光列車「旅人」「水都」免加價免預約（班次有限）',guarantee:'非跟團，無成團問題；即買即用，電子憑證寄 Email',cancel:'電子票券，開票後 30 日內須兌換；取消規則以下訂頁為準',fit:'所有人，尤其想省錢、想自己控制停留時間的人',unfit:'完全不想查電車時刻、需要有人全程帶的人（改選包車）',group11:'11 人各買各的即可，約好同一班西鐵在天神站集合；進出站走人工閘門出示套票，僅能在太宰府、西鐵柳川站中途下車',links:[{label:'KKday 太宰府柳川套票（商品 21437）',url:'https://www.kkday.com/zh-tw/product/21437-japan-kyushu-tickets-dazaifu-yanagawa-tour-package?cid=2290'}]},
+ {n:'熊本城＋阿蘇＋南阿蘇鐵道一日遊（Klook）',route:'kumamoto',area:'福岡出發・熊本',price:'NT$1,436 起／人',platform:'Klook',d:'一天同時拿下熊本城與阿蘇的團：搭南阿蘇鐵道看山麓田園，再去草千里，最後熊本城。阿蘇火山口目前關閉時改延長草千里時間，以下訂頁公告為準。車程長（單程約 2.5 小時）要有心理準備。',stops:'南阿蘇鐵道（立野→白川水源站）→ 阿蘇火山／草千里 → 熊本城',meet:'福岡出發，集合地點與時間依行前一天 16:00–22:00 寄送的 Email 為準，請提前到',lang:'中文／英語／日語／韓語（依方案分車）',transport:'含列車：南阿蘇鐵道已含；不含遊船；熊本城等門票依方案（下訂前看費用包含）',guarantee:'湊團導覽（成團人數以下訂頁為準）',cancel:'依方案，遲到不退款；免費取消期限以下訂頁為準',fit:'想一次收集熊本城＋阿蘇、喜歡特色列車的人',unfit:'怕長車程的人；只想專心玩熊本市區的人（改搭新幹線自助）',group11:'選中文／英語方案那一車，11 人一筆訂單並備註同車；帶頸枕與乾糧',links:[{label:'Klook 熊本阿蘇團（活動 155566）',url:'https://www.klook.com/zh-TW/activity/155566-popular-choice-fukuoka-or-kumamoto-boarding-kyushu-kumamoto-aso-o/'}]},
+ {n:'阿蘇＋黑川溫泉／熊本城二選一日遊（KKday）',route:'kumamoto',area:'福岡出發・熊本',price:'NT$1,432–2,045／人',platform:'KKday',d:'KKday 專屬團，一次給兩種結尾：A 方案去熊本城，B 方案去黑川溫泉散策。兩案都有南阿蘇鐵道、阿蘇火山與草千里。想泡溫泉街氣氛選 B，想看名城選 A，下訂時別選錯方案。',stops:'南阿蘇鐵道 → 阿蘇火山・草千里 → A：熊本城／B：黑川溫泉（自由散策，泡湯自費）',meet:'博多站出發，行程約 10 小時（集合時間以下訂頁與行前通知為準）',lang:'中文／英文／日文／韓文導覽',transport:'含列車：南阿蘇鐵道已含；黑川泡湯費自理；不含遊船',guarantee:'1 人成團（商品頁標示）',cancel:'出發前 4 天前可免費取消',fit:'想去黑川溫泉但不想住一晚、或想 A／B 二選一的人',unfit:'呼吸道疾病者不適合近阿蘇火山口（商品頁明示）；黑川只散策不過癮想住一晚的人',group11:'11 人請全團選同一方案（A 或 B），不要一半 A 一半 B，會被拆車',links:[{label:'KKday 阿蘇黑川／熊本城團（商品 175701）',url:'https://www.kkday.com/zh-tw/product/175701-kyushu-day-tour-aso-nakadake-volcano-kusasenri-kumamoto-castle-kurokawa-onsen-hakata-japan'}]},
+ {n:'長崎一日遊：哥拉巴園＋中華街＋稻佐山（Klook／KKday 比較）',route:'nagasaki',area:'福岡出發・長崎',price:'KKday NT$3,072 起／人；Klook 以下訂頁為準',platform:'Klook／KKday',d:'長崎一天來回很拚，兩家走法完全不同：Klook 是白天團（07:50–17:30）走哥拉巴園＋新地中華街＋路面電車，但導遊只有英語／韓語；KKday 是午后團（13:00–22:20）走原爆資料館＋和平公園＋稻佐山夜景，中文導覽、含纜車。不懂英文又想看夜景選 KKday，想白天逛完早回選 Klook。',stops:'Klook：哥拉巴園→大浦天主堂一帶→新地中華街→眼鏡橋／和平公園（電車自助段）；KKday：原爆資料館→和平公園→哥拉巴園・大浦天主堂→稻佐山夜景',meet:'Klook 07:50 出發（集合以下訂頁為準）；KKday 12:50 集合、13:00 出發：JR 博多站筑紫口 LAWSON 前，約 22:20 回博多站',lang:'Klook：英語／韓語（無中文）；KKday：中文／日文',transport:'含電車／纜車：Klook 含哥拉巴園門票＋路面電車一日券，原爆資料館門票另計；KKday 含原爆資料館門票＋稻佐山往返纜車；兩者皆不含遊船（軍艦島船需另訂）',guarantee:'Klook：1 人成團；KKday：最少 6 人成團',cancel:'Klook：24 小時前免費取消；KKday：11 天前免費取消，之後依天數收手續費',fit:'想一天看長崎精華＋夜景、能接受晚回的人（KKday）',unfit:'隔天早起、怕晚回的人；只會中文又選 Klook 的人（導遊無中文）',group11:'KKday 團 22:20 才回博多，當天不要排晚餐聚餐；11 人一筆訂單並確認中文導覽車次',links:[{label:'Klook 長崎白天團（活動 231128）',url:'https://www.klook.com/zh-TW/activity/231128-nagasaki-glover-garden-shinchi-chinatown-day-trip-with-tram-ride/?aid=1054'},{label:'KKday 長崎夜景團（商品 152195）',url:'https://www.kkday.com/zh-tw/product/152195-nagasaki-tour-saga-yutoku-inari-shrine-fukuoka-japan'}]},
+ {n:'北九州一日遊：唐戶市場＋門司港＋皿倉山夜景（Klook）',route:'kitakyushu',area:'福岡出發・北九州／下關',price:'NT$1,444 起／人',platform:'Klook',d:'晚出發、看夜景收尾的北九州團：唐戶市場吃海鮮、門司港懷舊區散步、元乃隅神社紅鳥居，最後上皿倉山看「百億夜景」。二月是冬令時間 10:00 出發、約 22:00 回。KKday 目前未查到同路線確切商品頁，請在 KKday 站內搜尋關鍵字「北九州 門司港 唐戶市場」再比價，不要用來路不明的連結。',stops:'關門大橋（車覽）→ 唐戶市場（約 1 小時，休業改門司港）→ 門司港懷舊區 → 元乃隅神社（約 1 小時）→ 皿倉山（約 1.5 小時）',meet:'冬季（10/1–4/30）10:00 出發：羅森 福岡東方飯店前；夏季 12:00 出發；約 22:00 回程',lang:'中文／英語導遊',transport:'含渡輪體驗感的海峽行程但以專車為主；皿倉山纜車 ¥1,230 不含需自費，停運改赤間神宮或小倉城；不含列車',guarantee:'出團 1–49 人、立即確認',cancel:'出發前 24 小時前可免費取消',fit:'想吃唐戶海鮮＋看夜景、週末去唐戶最熱鬧的人（本團 2/21 日、2/23 祝最適合）',unfit:'怕晚回、隔天 07:50 要集合的人（不要排在 2/21 晚）',group11:'唐戶市場攤位賣完就收，11 人先吃再逛；皿倉山上餐廳座位少，趕車者先下山',links:[{label:'Klook 北九州團（活動 158362）',url:'https://www.klook.com/zh-TW/activity/158362-kyushu-tour-fukuoka-to-shimonoseki-day-trip-motonosumi-shrine-kok/?clickId=d3436353c2&spm=Activity.YouMayAlsoLike::::Activity_LIST'}]},
+ {n:'糸島一日遊：白絲瀑布＋二見浦＋森林咖啡（KKday／Klook）',route:'itoshima',area:'福岡出發・糸島',price:'KKday HK$436 起／人；Klook NT$1,440 起／人',platform:'KKday／Klook',d:'糸島景點分散、巴士班次少，跟團是最省事的去法。KKday 固定線走白絲瀑布、森林咖啡、燒海鮮午餐、花鹽布丁與二見浦，冬季還有限定草莓吃到飽線（團費已含採莓）。Klook 線則把雷山千如寺、宮地嶽神社與柳川遊船選項包進來，想順便搶宮地嶽光之道的人可考慮。',stops:'KKday：白絲瀑布→森林咖啡→濱燒海鮮午餐→又一鹽花鹽布丁／UOVO→櫻井二見浦夫婦岩→椰子樹鞦韆；Klook：雷山千如寺＋糸島海岸（方案不同）',meet:'KKday 08:50 集合、09:00 出發：LAWSON 福岡東方飯店店，約 19:00 回博多站筑紫口；Klook 以下訂頁為準',lang:'KKday：廣東話／普通話／英語；Klook：中文／英語',transport:'不含遊船／列車（全程專車）；KKday 午餐、咖啡、甜點自費，冬季草莓線採莓已含',guarantee:'KKday：最少 7 人成團，頁面標示每日出團；Klook：湊團（以下訂頁為準）',cancel:'KKday：出發前 2 天前免費取消；Klook：以下訂頁為準',fit:'不想自駕又想一天跑完糸島山與海的人、二月想採甘王草莓的人',unfit:'想在糸島慢慢待咖啡廳、自己決定停留時間的人（改包車）',group11:'11 人已達成團門檻；海鮮過敏者下訂先備註，糸島午餐以海鮮為主',links:[{label:'KKday 糸島團（商品 285427）',url:'https://www.kkday.com/zh-hk/product/285427'},{label:'Klook 糸島＋柳川團（活動 160366）',url:'https://www.klook.com/zh-TW/activity/160366-yanagawa-and-itoshima-scenic-day-tour/'}]},
+ {n:'福岡包車一日遊 10 小時（11 人分攤首選）',route:'charter',area:'福岡市內接送・九州自訂',price:'Klook NT$12,925 起／台；KKday NT$18,224 起／台',platform:'Klook／KKday 包車',d:'不想被拼團綁住就包一台車：14 座海獅剛好坐 11 人（KKday 車型註明 14 座建議 11 人），10 小時、300 公里內自訂路線，飯店接送。適合把糸島、太宰府＋柳川、或熊本客製成一條線。司機不下車陪逛、不是導遊，這點先講清楚。',stops:'自訂，範例：飯店→太宰府→柳川→回飯店；或飯店→糸島牡蠣小屋→二見浦夕陽→回飯店（下訂後給客服確認路線）',meet:'飯店門口接送，出發時間自訂（多為 08:00–10:00 出發，服務至 20:00–22:00 前）',lang:'司機中文／日文（Klook 可選中文、英文、日語司機，依供應商安排）',transport:'不含門票／遊船／列車票（全部自理）；含車資、油費、過路費、停車費依方案，超時費另計（約 ¥5,000–10,000／小時）',guarantee:'私人團，無成團問題；訂單約 24 小時內確認',cancel:'KKday：出發前 4 天前免費取消；Klook：7 天前免費取消的包車方案亦有，依所選商品頁為準',fit:'11 人整團、長輩多、想自己決定停留與集合時間的人',unfit:'想要導遊全程講解的人（包車只有司機，需講解改跟團）',group11:'下訂填實際 11 人與行李數，超載司機可拒載不退；先全團講好路線與每站時間，超時費全團分攤',links:[{label:'Klook 九州包車（活動 215220）',url:'https://www.klook.com/zh-TW/activity/215220-kyushu-full-day-private-custom-travel-experience/'},{label:'KKday 福岡包車（商品 144560）',url:'https://www.kkday.com/zh-tw/product/144560'}]}
+];
+function tourCard(t){
+  var links=t.links.map(function(l){return '<a class="btn sm" target="_blank" rel="noopener" href="'+l.url+'">'+l.label+'</a>';}).join('');
+  return '<article class="card" data-troute="'+t.route+'"><div class="head"><h3>'+t.n+'</h3><span class="area">'+t.area+'</span></div>'
+   +'<div><span class="tag">'+TOURLABEL[t.route]+'</span><span class="tag '+(t.platform.indexOf('KKday')>=0&&t.platform.indexOf('Klook')<0?'kkday':'klook')+'">'+t.platform+'</span>'+(t.n.indexOf('已訂')>=0?'<span class="tag rose">全員已訂</span>':'')+'</div>'
+   +'<div class="tour-price">'+t.price+' <small>參考價・以下訂頁為準</small></div>'
+   +'<p class="desc">'+t.d+'</p>'
+   +'<div class="tour-facts">'
+   +'<div class="tf"><b>路線・停留點：</b>'+t.stops+'</div>'
+   +'<div class="tf"><b>集合點・時間：</b>'+t.meet+'</div>'
+   +'<div class="tf"><b>導遊語言：</b>'+t.lang+'</div>'
+   +'<div class="tf"><b>遊船／列車：</b>'+t.transport+'</div>'
+   +'<div class="tf"><b>成團・取消：</b>'+t.guarantee+'；'+t.cancel+'</div>'
+   +'<div class="tf"><b>適合：</b>'+t.fit+'<br><b>不適合：</b>'+t.unfit+'</div>'
+   +'<div class="tf"><b>11 人注意：</b>'+t.group11+'</div>'
+   +'</div>'
+   +'<div class="links">'+links+'</div></article>';
+}
+document.getElementById('tourCards').innerHTML=TOURS.map(tourCard).join('');
+function applyTourFilter(f){
+  var shown=0;
+  document.querySelectorAll('#tourCards .card').forEach(function(card){
+    var ok=(f==='all'||card.dataset.troute===f);
+    card.classList.toggle('hidden',!ok); if(ok)shown++;
+  });
+  document.getElementById('tourCount').textContent=(f==='all'?'全部共 ':'此路線共 ')+shown+' 團（價格為 2026/12/11 查證參考價，以下訂頁為準）';
+  document.getElementById('tourEmpty').classList.toggle('hidden',shown>0);
+}
+document.querySelectorAll('.tour-chip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    document.querySelectorAll('.tour-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    ch.setAttribute('aria-pressed','true');
+    applyTourFilter(ch.dataset.t);
+  });
+});
+applyTourFilter('all');
 /* chains render + filter */
 var CHAINLABEL={foodchain:'連鎖餐飲',konbini:'超商',market:'超市・折扣',dept:'百貨・商場',life:'電器・生活',anime:'ANIME・IP',maid:'女僕咖啡廳',limited:'期間限定'};
 function chainCard(c){
@@ -328,7 +570,25 @@ var ACTS=[
  {n:'福岡市科學館（六本松）',cat:'rainy',area:'六本松',mins:22,d:'互動科學展品與天象儀，展示室和天象儀各 ¥510，大人也能玩半天。六本松一帶有蔦屋書店與咖啡店可接著逛。',must:'天象儀場次先查時刻表，熱門節目先劃位',tip:'休館日多為週二，2/23 祝日行程先查官網'},
  {n:'Marine World 海之中道 水族館',cat:'rainy',area:'海之中道',mins:40,d:'九州海洋生物為主的大型水族館，海豚秀與沙丁魚風暴是招牌；與海之中道公園同區，雨勢不大時可連排。',must:'先查表演時刻表安排入館時間',tip:'從博多站搭 JR 香椎線直達海ノ中道站'}
 ];
-var FUNLABEL={karaoke:'Karaoke',sento:'錢湯・大眾湯',live:'Live・音樂祭',market:'市集・市場',cinema:'電影院',night:'深夜夜遊',rainy:'雨天備案'};
+/* ---------- 晨間・早起（mbakery 麵包店／mwalk 散步路跑／mfood 早市早餐） ---------- */
+ACTS.push(
+ {n:'AMAM DACOTAN 六本松本店',cat:'mbakery',area:'六本松（福岡麵包排隊天花板）',mins:25,d:'福岡最有名的排隊麵包店本店，惣菜麵包與明太子法國是招牌，麵包種類多到像麵包博物館。約早上 7:00 開店（以官方公告為準），開店前就有人龍，假日更誇張。',must:'建議開店前 20–30 分鐘到（週末與祝日提早 30–45 分）；熱門的明太子法國、招牌惣菜麵包常在中午前後賣完，下午只剩零星品項',tip:'地鐵七隈線六本松站步行約 5 分；內用區小，多數人外帶去大濠公園吃，兩邊順路'},
+ {n:'DACOMECCA 博多店',cat:'mbakery',area:'博多站前（AMAM DACOTAN 姊妹品牌）',mins:7,d:'離飯店與博多站最近的名店選項，不用早起搭車就能排到。炭烤蔬菜與粗腸熱狗麵包是招牌，早上約 7:00 開門（出發前請再確認），趕行程的日子也能先買好帶著走。',must:'平日開店後 30 分鐘內人較少；週末建議開店前 10–15 分鐘到，熱門品項中午前陸續賣完',tip:'博多站博多口步行約 5 分；買完可直接搭車或回飯店，動線最省時'},
+ {n:'Pain Stock パンストック 天神店',cat:'mbakery',area:'天神中央公園內',mins:15,d:'福岡麵包代表名店，天神店就開在中央公園裡，買完可以在公園長椅直接開吃。招牌明太子法國外酥內 Q，是許多人心中的福岡第一名。約早上 8:00 開店（出發前請再確認）。',must:'建議開店前 15 分鐘到；明太子法國出爐就被掃貨，常在中午到下午 2 點左右賣完，想買整條請早',tip:'地鐵天神站步行約 8 分；箱崎本店（約早上 8:00 開店）品項更齊，排本店的人要有排 30 分鐘以上的心理準備'},
+ {n:'I’m donut? 福岡店',cat:'mbakery',area:'天神南',mins:16,d:'生甜甜圈熱潮的原點品牌，口感濕潤像法式吐司，原味、開心果與福岡感的明太子口味都值得試。約早上 9:00 開店（出發前請再確認），不算太早起也排得到。',must:'平日下午人較少，但熱門口味可能先賣完；想吃齊口味請開店後 1 小時內到，週末先抓排隊 20–30 分',tip:'地鐵天神南站步行約 3 分；甜甜圈不耐放，買了當天吃完，適合當晨間散步的獎勵'},
+ {n:'THE FULL FULL HAKATA',cat:'mbakery',area:'櫛田神社前（離飯店最近的排隊店）',mins:7,d:'離飯店只要幾分鐘的百名店麵包店，每天現烤 50 次以上，現烤明太子法國出爐時整間店都是香氣。約早上 9:00 開店（出發前請再確認），適合排在櫛田神社清晨散步之後。',must:'開店前 10 分鐘到幾乎不用等太久；現烤明太子法國整條約 ¥500，熱門時段一出爐就賣完，看到剛出爐先拿',tip:'地鐵櫛田神社前站步行約 3 分；買完步行回飯店只要約 5 分鐘，麵包還是熱的'},
+ {n:'大濠公園環池一圈',cat:'mwalk',area:'中央區（福岡晨間運動中心）',mins:20,d:'福岡人晨跑與散步的第一名場地：環池步道一圈約 2 公里，全程平坦舖裝、沿途有距離標示，清晨有大量在地跑者與散步的人，氣氛很好。池邊可順遊福岡市美術館外觀與星巴克。',must:'距離約 2 公里：散步約 30 分鐘、慢跑約 12–18 分鐘；適合散步也適合路跑，新手友善',tip:'路面：平坦舖裝步道，雨後局部微滑；廁所：園內多處；補水：自動販賣機與公園旁 Starbucks；地鐵大濠公園站出站即達'},
+ {n:'舞鶴公園・福岡城跡',cat:'mwalk',area:'中央區（大濠公園旁）',mins:22,d:'和大濠公園相鄰的歷史散步區：沿著護城河與石牆上到天守台，可以俯瞰福岡市區與大濠公園，清晨人少、視野最好。可以跟大濠公園環池接成一條 3–4 公里的晨間路線。',must:'園內繞行約 1.5–2.5 公里、40–60 分鐘；以散步為主，部分石階與坡道不適合路跑',tip:'路面：石板、石階與緩坡混合，穿好走的鞋；廁所：園內有公廁；補水：園內販賣機較少，先在大濠公園側買好水'},
+ {n:'櫛田神社清晨散步＋博多舊市街',cat:'mwalk',area:'博多舊市街（飯店步行圈）',mins:6,d:'離飯店最近的晨間散步：清晨的櫛田神社幾乎沒有遊客，可以安靜參拜、看巨大的飾り山笠，再沿著博多舊市街散步到川端通商店街，商店街有屋頂、不怕小雨。',must:'全程約 1–1.5 公里、30 分鐘內；純散步路線，節奏慢，適合出發日或集合日前的輕量活動',tip:'路面：平坦好走；廁所：神社境內與商店街有公廁；補水：沿路超商與販賣機多；散步完順路去 FULL FULL 或 FUK COFFEE 吃早餐'},
+ {n:'那珂川沿岸（住吉—中洲）',cat:'mwalk',area:'那珂川河畔（飯店出門即達）',mins:5,d:'從飯店旁的住吉沿那珂川往中洲方向的河畔步道，清晨可以看河面晨光與中洲的倒影，折返點彈性、不用搭車，是時間最短的晨間運動選項。',must:'來回約 2–3 公里：散步約 35–45 分鐘、路跑約 15–25 分鐘；平坦直線，適合路跑配速練習',tip:'路面：舖裝河畔步道，橋下與路口要停等紅燈；廁所：沿路較少，先在飯店解決；補水：中洲一帶超商密集'},
+ {n:'百道濱海濱（ももち浜）',cat:'mwalk',area:'百道・福岡塔下',mins:30,d:'沿著博多灣的人工海灘步道，清晨看海平面日出、遠眺能古島與福岡塔，海風大但景色是市區第一名。可以跟福岡塔、百道一帶的飯店早餐行程排在一起。',must:'海濱步道單程約 1.5 公里，來回約 3 公里、散步約 50 分鐘；適合散步與輕鬆慢跑',tip:'路面：舖裝步道與沙灘交界，跑步走舖裝段；廁所：海濱公園內有公廁；補水：公園販賣機與附近超商；清晨海風冷，保暖要比市區多一級'},
+ {n:'海之中道海濱公園晨間散策',cat:'mwalk',area:'東區・海之中道',mins:40,d:'超大型國營公園的晨間版本：花田、草原與海景步道，園區大到可以走上半天。注意開園時間約早上 9:30（季節不同，出發前請再確認），它比較像「早一點出門的上午行程」，不是早餐前的運動。',must:'園內步道 3 公里以上，可依體力縮短；以散步為主，適合排在自由日的上午，不要排 2/22',tip:'路面：舖裝與草地混合；廁所與補水點園內多處；JR 香椎線海ノ中道站出站即達，從博多約 30 分'},
+ {n:'柳橋連合市場早餐',cat:'mfood',area:'中央區春吉',mins:14,d:'「博多的台所」早市早餐：市場約早上 8:00 起各店陸續開門（各店不一），食堂的海鮮丼、在地人排隊的早餐定食、現炸練物都能當早餐，拱廊有頂，下小雨也能逛。',must:'建議 8:30–10:00 到，食材最新鮮、熱門食堂還不用排太久；先吃早餐再慢慢逛市場',tip:'週日與祝日公休——2/21、2/23 去不了，排 2/20、2/24、2/25 早上；地鐵渡邊通站步行約 4 分'},
+ {n:'FUK COFFEE 祇園店',cat:'mfood',area:'祇園（離飯店最近的早開咖啡）',mins:8,d:'機場主題的人氣咖啡店，祇園店離飯店最近，約早上 8:00 開門（出發前請再確認）。招牌是冰淇淋布丁配拿鐵，當早餐甜點份量剛好，也是排隊麵包店之外的輕量選項。',must:'開店後 30 分鐘內人最少；假日上午會開始排隊，想內用請早',tip:'地鐵櫛田神社前站步行約 1 分；可以跟櫛田神社清晨散步排在同一條路線'},
+ {n:'大地のうどん 博多站地下（早開烏龍麵）',cat:'mfood',area:'博多站地下',mins:6,d:'想吃熱的鹹早餐時的答案：博多站地下早上約 7:00 就開門的烏龍麵（出發前請再確認），招牌是比臉大的牛蒡天婦羅，湯頭清甜，出餐快，吃完直接搭車開始一天行程。',must:'招牌肉ごぼう天うどん；早上通勤時段在地人多，但翻桌快，不用久等',tip:'博多站地下街直結；適合長程日出發前快速吃飽'},
+ {n:'超商晨間補給（飯店周邊）',cat:'mfood',area:'住吉・博多站周邊',mins:3,d:'最穩定的備案：7-Eleven、LAWSON、FamilyMart 清晨就補滿飯糰、熱咖啡、三明治與優格，集合日（尤其 2/22）或下雨天不想出門排隊時，前一晚先買好、早上在飯店吃完就出發。',must:'推薦組合：鮭魚或明太子飯糰＋熱咖啡＋優格；2/22 集合日請前一晚買好，不要早上臨時找',tip:'三家超商的強項比較在「連鎖店・生活購物」分頁；飯店步行 3 分鐘內就有超商'}
+);
+var FUNLABEL={karaoke:'Karaoke',sento:'錢湯・大眾湯',live:'Live・音樂祭',market:'市集・市場',cinema:'電影院',night:'深夜夜遊',rainy:'雨天備案',mbakery:'晨間麵包',mwalk:'晨間散步・路跑',mfood:'晨間美食・早市'};
 function funCard(c){
   return '<article class="card" data-gcat="'+c.cat+'"><div class="head"><h3>'+c.n+'</h3><span class="area">'+c.area+'</span></div>'
    +'<div><span class="tag">'+FUNLABEL[c.cat]+'</span>'+(c.limited?'<span class="tag rose">'+c.limited+'</span>':'')+'</div>'
@@ -349,6 +609,9 @@ renderFunCategory('sento','sentoCards','sentoCount');
 renderFunCategory('live','liveCards','liveCount');
 renderFunCategory('market','marketCards','marketCount');
 renderFunCategory('cinema','cinemaCards','cinemaCount');
+renderFunCategory('mbakery','mbakeryCards','mbakeryCount');
+renderFunCategory('mwalk','mwalkCards','mwalkCount');
+renderFunCategory('mfood','mfoodCards','mfoodCount');
 document.getElementById('nightCards').innerHTML=ACTS.filter(function(c){return c.cat==='night';}).map(funCard).join('');
 document.getElementById('nightCount').textContent='共 '+ACTS.filter(function(c){return c.cat==='night';}).length+' 個深夜去處';
 document.getElementById('rainyCards').innerHTML=ACTS.filter(function(c){return c.cat==='rainy';}).map(funCard).join('');
@@ -502,11 +765,11 @@ document.getElementById('prefAllBtn').addEventListener('click',function(){select
   var clearBtn=document.getElementById('siteSearchClear');
   var wrap=document.getElementById('siteSearch');
   if(!input||!box)return;
-  var PAGE_LABELS={home:'總覽・每日安排',map:'九州地圖探索',food:'美食（Tabelog）',spots:'景點篩選',pass:'交通票券',sim:'上網 eSIM／SIM 卡',coupon:'購物優惠券',chains:'連鎖店・生活購物',limited:'期間限定',fun:'娛樂總覽',karaoke:'Karaoke',sento:'錢湯・大眾湯',live:'音樂・Live House',market:'市集・市場',cinema:'電影院',night:'深夜夜遊',rainy:'雨天備案',omiyage:'伴手禮'};
+  var PAGE_LABELS={home:'總覽・每日安排',map:'九州地圖探索',food:'美食（Tabelog）',spots:'景點篩選',tours:'一日遊・旅行團',pass:'交通票券',sim:'上網 eSIM／SIM 卡',coupon:'購物優惠券',chains:'連鎖店・生活購物',limited:'期間限定',fun:'娛樂總覽',karaoke:'Karaoke',sento:'錢湯・大眾湯',live:'音樂・Live House',market:'市集・市場',cinema:'電影院',night:'深夜夜遊',morning:'晨間・早起',rainy:'雨天備案',omiyage:'伴手禮',japanese:'實用旅行日文'};
   function sNorm(s){return String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/'/g,'').replace(/[・·]/g,' ').replace(/\s+/g,' ').trim();}
   function snippet(s,n){s=String(s||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n)+'…':s;}
   /* 中英日同義詞：打 coffee 也找得到「咖啡」、打 sukia 也找得到「すき家」 */
-  var SYN=[['coffee','咖啡','cafe','カフェ','喫茶'],['ramen','拉麵','ラーメン','らーめん'],['sukiya','すき家'],['matsuya','松屋'],['yoshinoya','吉野家'],['chiikawa','吉伊卡哇','ちいかわ'],['pokemon','寶可夢','ポケモン','皮卡丘'],['animate','安利美特','アニメイト'],['karaoke','卡拉ok','カラオケ','ktv','唱歌'],['sento','錢湯','銭湯','大眾湯','泡湯'],['onsen','溫泉','温泉','大眾湯'],['esim','sim卡','上網','網卡'],['daiso','大創','ダイソー'],['yodobashi','ヨドバシ'],['biccamera','ビックカメラ'],['donki','唐吉訶德','ドンキ','donquijote'],['maid','女僕','メイド'],['live','演唱會','livehouse','音樂祭'],['market','市集','市場','マルシェ'],['cinema','電影院','電影','映画'],['museum','美術館','博物館','展覽']];
+  var SYN=[['coffee','咖啡','cafe','カフェ','喫茶'],['ramen','拉麵','ラーメン','らーめん'],['sukiya','すき家'],['matsuya','松屋'],['yoshinoya','吉野家'],['chiikawa','吉伊卡哇','ちいかわ'],['pokemon','寶可夢','ポケモン','皮卡丘'],['animate','安利美特','アニメイト'],['karaoke','卡拉ok','カラオケ','ktv','唱歌'],['sento','錢湯','銭湯','大眾湯','泡湯'],['onsen','溫泉','温泉','大眾湯'],['esim','sim卡','上網','網卡'],['daiso','大創','ダイソー'],['yodobashi','ヨドバシ'],['biccamera','ビックカメラ'],['donki','唐吉訶德','ドンキ','donquijote'],['maid','女僕','メイド'],['live','演唱會','livehouse','音樂祭'],['market','市集','市場','マルシェ'],['cinema','電影院','電影','映画'],['museum','美術館','博物館','展覽'],['japanese','日文','日本語','日語'],['sumimasen','すみません','不好意思'],['allerg','過敏','アレルギー'],['shichaku','試穿','試着','試衣'],['morning','晨間','早起','早餐','朝食','モーニング','早朝'],['bakery','麵包','パン','ベーカリー'],['run','路跑','散步','跑步','ランニング','さんぽ'],['tour','一日遊','旅行團','跟團','ツアー','日歸'],['klook','客路'],['kkday'],['takachiho','高千穗','高千穂'],['yufuin','由布院','湯布院'],['charter','包車','包車一日遊']];
   function expansions(term){
     var out=[term];
     SYN.forEach(function(g){if(g.indexOf(term)>=0){g.forEach(function(x){if(out.indexOf(x)<0)out.push(x);});}});
@@ -517,14 +780,16 @@ document.getElementById('prefAllBtn').addEventListener('click',function(){select
   function addEntry(title,page,snip,extra,targetTitle){
     title=String(title||'').trim();if(!title)return;
     var key=page+'|'+sNorm(title);if(seen[key])return;seen[key]=1;
-    INDEX.push({title:title,page:page,snip:snippet(snip,110),hay:sNorm(title+' '+(extra||'')+' '+snip),targetTitle:targetTitle||title});
+    INDEX.push({title:title,page:page,snip:snippet(snip,110),hay:sNorm(title+' '+(extra||'')+' '+String(snip||'')),targetTitle:targetTitle||title});
   }
   SPOTS.forEach(function(s){addEntry(s.n,'spots',s.d,s.pref+' '+s.area+' '+(s.cats||[]).join(' ')+' '+s.t);});
-  FOODS.forEach(function(f){addEntry(f.n,'food',f.d,f.area+' '+(f.must||'')+' '+f.t);});
+  if(typeof TOURS!=='undefined'){TOURS.forEach(function(t){addEntry(t.n,'tours',t.d,t.area+' '+(TOURLABEL[t.route]||'')+' '+t.platform+' Klook KKday 一日遊 旅行團 跟團 tour '+t.price+' '+t.stops+' '+t.meet);});}
+  FOODS.forEach(function(f){addEntry(f.n,'food',f.d,f.area+' '+(f.must||'')+' '+f.t+((f.cats&&f.cats.indexOf('cafe')>=0)?' 咖啡 咖啡廳 cafe coffee コーヒー カフェ 喫茶':''));});
   CHAINS.forEach(function(c){addEntry(c.n,c.cat==='limited'?'limited':'chains',c.d,c.area+' '+(CHAINLABEL[c.cat]||'')+' '+(c.must||'')+' '+(c.tip||''));});
-  var ACT_PAGE={karaoke:'karaoke',sento:'sento',live:'live',market:'market',cinema:'cinema',night:'night',rainy:'rainy'};ACTS.forEach(function(c){addEntry(c.n,ACT_PAGE[c.cat]||'fun',c.d,c.area+' '+(FUNLABEL[c.cat]||'')+' '+(c.must||'')+' '+(c.tip||''));});
+  var ACT_PAGE={karaoke:'karaoke',sento:'sento',live:'live',market:'market',cinema:'cinema',night:'night',rainy:'rainy',mbakery:'morning',mwalk:'morning',mfood:'morning'};ACTS.forEach(function(c){addEntry(c.n,ACT_PAGE[c.cat]||'fun',c.d,c.area+' '+(FUNLABEL[c.cat]||'')+' '+(c.must||'')+' '+(c.tip||''));});
   OMIYAGE.forEach(function(o){addEntry(o.n,'omiyage',o.d,o.price+' '+o.where+' '+(o.must||''));});
   COUPONS.forEach(function(c){addEntry(c.n,'coupon',c.d,c.big);});
+  if(typeof PHRASES!=='undefined'){PHRASES.forEach(function(p){addEntry(p.zh,'japanese',p.ja+' '+p.kana+' '+p.romaji,(JPLABEL[p.cat]||'')+' 日文 日本語 '+(p.note||''),p.zh);});}
   document.querySelectorAll('.page').forEach(function(pg){
     var page=pg.id.replace('page-','');
     pg.querySelectorAll('section.block').forEach(function(sec){
@@ -542,9 +807,7 @@ document.getElementById('prefAllBtn').addEventListener('click',function(){select
     addEntry(b.textContent,'home',d.textContent,'每日安排 行程',b.textContent);
   });
   /* 站外已知查詢：站內還沒收錄成卡片、但使用者常查的連鎖品牌 */
-  var KNOWN_EXT=[
-    {keys:['tully','タリーズ'],title:"Tully's Coffee",desc:'站內尚未收錄成推薦卡片。福岡有 Tully’s Coffee 分店，點此直接用 Google Maps 查看博多・天神一帶的分店、營業時間與路線。'}
-  ];
+  var KNOWN_EXT=[];
   function search(q){
     var qn=sNorm(q);if(!qn)return{list:[],ext:[]};
     var terms=qn.split(' ').filter(function(x){return x;});
@@ -576,6 +839,8 @@ document.getElementById('prefAllBtn').addEventListener('click',function(){select
       if(page==='chains'){document.querySelectorAll('.chain-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.h==='all'?'true':'false');});applyChainFilter('all');}
       if(page==='omiyage'){document.querySelectorAll('.omi-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.o==='all'?'true':'false');});document.querySelectorAll('#omiCards .card').forEach(function(c){c.classList.remove('hidden');});}
       if(page==='spots'){activeCats.clear();document.querySelectorAll('#catFilters .chip').forEach(function(x){x.setAttribute('aria-pressed','false');});document.getElementById('prefSelect').value='all';document.getElementById('timeSelect').value='999';document.getElementById('spotSearch').value='';renderSpots();}
+      if(page==='japanese'){document.querySelectorAll('.jp-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.j==='all'?'true':'false');});if(typeof applyJpFilter==='function')applyJpFilter('all');}
+      if(page==='tours'){document.querySelectorAll('.tour-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.t==='all'?'true':'false');});if(typeof applyTourFilter==='function')applyTourFilter('all');}
     }catch(err){}
   }
   function headingOf(el){

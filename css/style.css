@@ -180,3 +180,161 @@ ul.tight{margin:.3rem 0;padding-left:1.25rem}
 ul.tight li{margin:.22rem 0}
 footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-size:.83rem;color:var(--ink2)}
 .hidden{display:none !important}
+/* 實用旅行日文 */
+.jp-intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.jp-tip{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.jp-tip b{color:var(--sage-d)}
+.jp-card{gap:7px}
+.jp-zh{font-size:.92rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.jp-zh .scene{flex:0 0 auto;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sage-bg);color:var(--sage-d);white-space:nowrap}
+.jp-ja{font-size:1.28rem;font-weight:700;line-height:1.55;letter-spacing:.01em;color:var(--ink)}
+.jp-kana{font-size:.98rem;line-height:1.6;color:var(--sage-d);background:var(--sage-soft);border-radius:10px;padding:7px 10px}
+.jp-kana::before{content:"平假名 ";font-size:.72rem;font-weight:700;letter-spacing:.06em;opacity:.75}
+.jp-romaji{font-size:.92rem;line-height:1.55;color:var(--ink2);padding:0 2px}
+.jp-romaji::before{content:"羅馬拼音 ";font-size:.72rem;font-weight:700;letter-spacing:.05em;color:var(--clay)}
+.jp-note{font-size:.83rem;color:var(--ink2);border-top:1px dashed var(--line);padding-top:7px;margin-top:2px}
+.jp-num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:10px}
+.jp-num{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.jp-num .n{font-size:1.15rem;font-weight:800}
+.jp-num .k{font-size:.88rem;color:var(--sage-d);font-weight:700}
+.jp-num .r{font-size:.78rem;color:var(--ink2)}
+/* 一日遊・旅行團 */
+.tour-facts{display:grid;gap:6px;margin-top:2px}
+.tour-facts .tf{background:var(--card2);border-radius:10px;padding:7px 10px;font-size:.86rem;line-height:1.55}
+.tour-facts .tf b{color:var(--sage-d)}
+.tour-price{font-size:1.02rem;font-weight:800;color:var(--clay)}
+.tour-price small{font-weight:400;color:var(--ink2);font-size:.78rem}
+.tag.klook{background:#e8f0e6;color:#2f6b2a;font-weight:700}
+.tag.kkday{background:#fff1d6;color:#7a5a12;font-weight:700}
+
+/* ============================================================
+   手機優先最佳化（2026-12-11）
+   目標：11 人在福岡旅行途中用手機單手查、點、照著走。
+   保持原設計：米白底、鼠尾草綠、源泉圓體、無深色模式覆寫。
+   ============================================================ */
+:root{--bottom-padding:20px;--tap:44px}
+html,body{overflow-x:clip}
+body{-webkit-text-size-adjust:100%}
+img,svg,video,iframe{max-width:100%}
+html{scroll-padding-top:112px}
+:focus-visible{outline:3px solid var(--sage-d);outline-offset:2px;border-radius:6px}
+
+/* 觸控目標：主要操作一律至少 44px */
+.gtab,.tab,.chip{min-height:var(--tap);display:inline-flex;align-items:center;justify-content:center}
+.btn{min-height:var(--tap);justify-content:center}
+.btn.sm{min-height:2.75rem;padding:8px 14px}
+.search-item{min-height:48px;justify-content:center}
+.social-links a{display:inline-flex;align-items:center;min-height:36px;padding:4px 11px}
+
+/* 表格外層（JS 會把每張表包進 .table-scroll 並加上 .table-hint） */
+.table-scroll{max-width:100%}
+.table-hint{display:none}
+
+/* 回到頂部：固定右下大按鈕，避開手機底部瀏覽器列 */
+#backTop{position:fixed;right:14px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);z-index:80;min-height:48px;padding:10px 18px;border:none;border-radius:999px;background:var(--sage-d);color:#fff;font-family:var(--font-title);font-weight:700;font-size:.92rem;letter-spacing:.03em;box-shadow:0 6px 18px rgba(60,70,50,.28);cursor:pointer;opacity:1;pointer-events:auto}
+#backTop.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){#backTop{transition:none}}
+
+/* 日文卡：複製按鈕 */
+.jp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.copy-btn{flex:1 1 130px;min-height:var(--tap);border:1px solid var(--sage);background:var(--sage-soft);color:var(--sage-d);border-radius:10px;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;padding:8px 10px}
+.copy-btn:active{background:var(--sage-bg)}
+.copy-btn.copied{background:var(--sage-d);color:#fff;border-color:var(--sage-d)}
+
+/* ---------- 平板與手機：地圖上下排列、觸控區放大 ---------- */
+@media(max-width:860px){
+  #mapEl{height:380px}
+  .kyushu-svg-wrap{max-width:520px}
+  .pref-g path{stroke-width:2.4}
+  .place-list-panel{padding:14px}
+}
+@media(max-width:700px){
+  html{scroll-padding-top:104px}
+  .wrap{padding:0 12px 56px}
+  .tabbar-in{padding:0 10px}
+  .top-in{padding:12px 12px 10px;gap:8px}
+  h1{font-size:1.22rem}
+  h2{font-size:1.12rem}
+  .meta-row{font-size:.84rem;gap:4px 10px}
+
+  /* 全站檢索：標題下方整列、好點、結果全寬不超出螢幕 */
+  .site-search{flex:1 1 100%;width:100%;margin-top:4px}
+  .site-search label{font-size:.82rem;margin-left:2px}
+  .search-box{padding:4px 4px 4px 14px}
+  .site-search input[type="search"]{font-size:16px;padding:10px 2px;min-height:44px}
+  .search-clear{width:40px;height:40px;min-height:40px}
+  .search-results{left:0;right:0;width:auto;max-width:100%;max-height:62vh;border-radius:12px}
+  .search-item{padding:11px 12px}
+  .search-item-title{font-size:.95rem}
+  .search-item-snip{font-size:.85rem}
+
+  /* 導覽：間距拉開、橫滑時靠 JS 把目前選中的捲進畫面 */
+  nav.groups{gap:6px;padding:8px 2px 0;scroll-padding:0 12px}
+  nav.tabs{gap:6px;padding:6px 2px 10px;scroll-padding:0 12px}
+  .gtab{padding:10px 16px;font-size:.95rem}
+  .tab{padding:10px 16px;font-size:.95rem}
+
+  /* 卡片一律單欄、內文不小於可讀大小 */
+  .cards,.coupon-grid,.fixed-grid,.jp-intro-grid,.img-grid{grid-template-columns:1fr}
+  .card{padding:16px}
+  .card .desc{font-size:.95rem;line-height:1.7}
+  .card .head{flex-wrap:wrap}
+  .card .area{white-space:normal}
+  .small{font-size:.88rem}
+  .trans,.must{font-size:.9rem}
+  .hero-img{height:auto;aspect-ratio:16/10}
+  .img-grid .hero-img{height:auto}
+  .day{grid-template-columns:56px 1fr;gap:10px;padding:13px 13px}
+  .day .d .num{font-size:1.15rem}
+
+  /* 篩選與表單：自動換行、整列好點、輸入字級 16px 防 iOS 自動放大 */
+  .filters{gap:8px}
+  .chip{padding:10px 16px;font-size:.93rem}
+  select,.site-search input[type="search"],input[type="search"]{font-size:16px}
+  select{min-height:44px}
+  #page-spots label.small{flex:1 1 44%;display:flex;flex-direction:column;gap:4px;font-size:.88rem}
+  #page-spots label.small select{width:100%}
+  #spotSearch{flex:1 1 100%;min-height:44px;width:100%}
+  .calc label{min-height:48px;font-size:.95rem;padding:11px 6px}
+  .calc input[type="checkbox"]{width:24px;height:24px}
+
+  /* 卡片內常用操作：路線／訂位／官方連結改成整列大按鈕 */
+  .card .links{gap:8px}
+  .card .links .btn,.card .links button.btn{flex:1 1 150px;text-align:center}
+  .fcard .btn{width:100%;text-align:center}
+  .social-links{gap:7px}
+  .social-links a{min-height:40px;padding:6px 13px;font-size:.83rem}
+
+  /* 表格 → 堆疊卡片：欄位名由 JS 寫入 data-label，逐列變一張卡 */
+  .table-hint{display:block;font-size:.82rem;color:var(--ink2);margin:0 0 8px}
+  .table-scroll{overflow:visible}
+  .table-scroll table,.table-scroll tbody{display:block;width:100%;background:transparent;border-radius:0;overflow:visible}
+  .table-scroll tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:0 0 10px;box-shadow:var(--shadow)}
+  .table-scroll tr.head-row{display:none}
+  .table-scroll td{display:block;border-bottom:none;padding:4px 0;font-size:.93rem;line-height:1.6}
+  .table-scroll td::before{content:attr(data-label);display:block;font-size:.74rem;font-weight:700;letter-spacing:.05em;color:var(--sage-d);margin-bottom:1px}
+  .table-scroll td:first-child{font-size:1rem}
+  .table-scroll td[colspan]::before{content:""}
+
+  /* 九州地圖：上下排列、地圖放大好點、清單框內捲動 */
+  .kyushu-box{padding:12px}
+  .kyushu-svg-wrap{max-width:100%}
+  #placeList{max-height:48vh}
+  #mapEl{height:340px}
+  .pin{width:30px;height:30px;font-size:.85rem}
+
+  /* 實用旅行日文：分行清楚、字級放大、篩選自動換行 */
+  .jp-ja{font-size:1.32rem;line-height:1.6}
+  .jp-kana{font-size:1rem;line-height:1.65}
+  .jp-romaji{font-size:.95rem;line-height:1.6}
+  .jp-zh{font-size:.95rem}
+  .jp-num-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+  footer{font-size:.85rem}
+}
+@media(max-width:380px){
+  .wrap{padding:0 10px 52px}
+  .gtab{padding:10px 13px}
+  .tab{padding:10px 13px}
+  .card{padding:14px}
+  #mapEl{height:300px}
+}
