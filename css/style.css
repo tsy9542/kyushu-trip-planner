@@ -1,0 +1,165 @@
+
+/* ========== 變數與配色 ==========
+   米白底 #faf7f0、鼠尾草綠點綴；已鎖定淺色模式（color-scheme: light），
+   不會因系統深色模式變成深綠底。字體全站使用源泉圓體。 */
+:root{
+  color-scheme: light;
+  --bg:#faf7f0; --bg2:#f3eee1; --card:#fffdf8; --card2:#f6f1e6;
+  --ink:#3d443e; --ink2:#737a6f; --line:#ddd6c2;
+  --sage:#8fa58c; --sage-d:#5f7d5c; --sage-bg:#dde6d8; --sage-soft:#eef2e8;
+  --blue:#8ba3b4; --blue-bg:#dde7ec; --rose:#c2a49c; --rose-bg:#eee0da;
+  --clay:#b08d6f; --clay-bg:#eadfd2; --lilac:#a79fc0; --lilac-bg:#e4e1ee;
+  --gold:#a98f4e; --warn-bg:#f5ead0; --warn-ink:#6d5a26;
+  --radius:16px; --shadow:0 2px 10px rgba(90,85,60,.07);
+  --font-title:"GenSenRoundedTW","GenSenRounded TW","GenSenRounded","PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  --font-body:"GenSenRoundedTW","GenSenRounded TW","GenSenRounded","PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+}
+/* ---------- 基礎排版 ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+html,body,button,input,select,textarea,svg text,.maplibregl-map,.maplibregl-ctrl,.maplibregl-popup,.maplibregl-ctrl-attrib{font-family:var(--font-body)}
+a{color:var(--sage-d)}
+button,[role="button"],select,summary{ min-height:2.25rem }
+h1{font-size:1.35rem;margin:0;font-weight:700;letter-spacing:.02em;font-family:var(--font-title)}
+h2{font-size:1.18rem;margin:0 0 .6rem;font-family:var(--font-title);font-weight:700;letter-spacing:.02em}
+h3{font-size:1.02rem;margin:0 0 .35rem;font-family:var(--font-title);font-weight:700;letter-spacing:.01em}
+p{margin:.3rem 0}
+.small{font-size:.86rem;color:var(--ink2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+
+/* ---------- 標頭與導覽列 ----------
+   標題列會隨頁面捲走；只有細導覽列（.tabbar）黏在頂部，
+   向下捲動時自動隱藏、向上捲動時再出現（見 js/app.js）。 */
+/* header — 米白底配鼠尾草綠；標題與資訊列會隨頁面捲走，不再整段黏在頂部遮住內容 */
+header.top{background:var(--card)}
+/* 只有這條細導覽列黏在頂部：高度固定約 54px，向下捲動時自動隱藏、向上捲動時再出現 */
+.tabbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:3px solid var(--sage);box-shadow:0 2px 10px rgba(90,85,60,.08);transition:transform .28s ease}
+.tabbar.nav-hidden{transform:translateY(-110%)}
+.tabbar-in{max-width:1120px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){.tabbar{transition:none}html{scroll-behavior:auto}}
+/* ---------- 篩選與標籤 ---------- */
+.filter-group{margin:14px 0 4px}
+.filter-group .fg-label{font-size:.82rem;font-weight:700;color:var(--sage-d);letter-spacing:.04em;margin-bottom:2px;font-family:var(--font-title)}
+.filter-group .fg-label span{font-weight:400;color:var(--ink2)}
+.must{background:var(--sage-soft);border-radius:10px;padding:7px 11px;font-size:.86rem}
+.must b{color:var(--sage-d)}
+.social-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.social-links a{font-size:.78rem;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--ink)!important;text-decoration:none}
+.social-links a:hover{border-color:var(--sage-d)}
+.tag.niche{background:var(--lilac-bg);font-weight:700}
+.food-count{font-size:.86rem;color:var(--ink2);margin:6px 0 0}
+.top-in{max-width:1120px;margin:0 auto;padding:12px 16px 10px}
+.meta-row{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.86rem;color:var(--ink2);margin-top:2px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid transparent;background:transparent;color:var(--ink2);font-size:.95rem;padding:8px 14px;border-radius:999px;cursor:pointer;font-family:inherit}
+.tab[aria-selected="true"]{background:var(--sage-bg);color:var(--ink);border-color:var(--sage);font-weight:600}
+main{padding-top:18px}
+.page{display:none}
+.page.active{display:block}
+
+/* ---------- 固定資訊卡片 ---------- */
+/* fixed info */
+.fixed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.fcard .k{font-size:.8rem;color:var(--ink2)}
+.fcard .v{font-weight:700;font-size:1rem;font-family:var(--font-title);letter-spacing:.02em}
+.tag{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;background:var(--sage-bg);color:var(--ink);margin:2px 4px 2px 0}
+.tag.blue{background:var(--blue-bg)} .tag.rose{background:var(--rose-bg)} .tag.clay{background:var(--clay-bg)} .tag.lilac{background:var(--lilac-bg)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--sage-d);color:#fff !important;border:none;border-radius:10px;padding:8px 14px;font-size:.9rem;text-decoration:none;cursor:pointer;font-family:inherit;min-height:2.25rem}
+.btn.ghost{background:var(--card2);color:var(--ink) !important;border:1px solid var(--line)}
+.btn.sm{padding:5px 10px;font-size:.83rem;min-height:2rem}
+.note{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:10px 14px;font-size:.88rem;margin:12px 0}
+.oknote{background:var(--sage-bg);border-radius:12px;padding:10px 14px;font-size:.88rem;margin:12px 0}
+
+/* ---------- 行程（每日安排） ---------- */
+/* itinerary */
+.day{display:grid;grid-template-columns:92px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.day .d{text-align:center}
+.day .d .num{font-size:1.3rem;font-weight:800}
+.day .d .wk{font-size:.82rem;color:var(--ink2)}
+.day.fixed-day{border-color:var(--sage);background:linear-gradient(0deg,var(--sage-bg),var(--sage-bg)) padding-box,var(--card)}
+@media(max-width:640px){.tabbar-in{padding:0 8px}nav.tabs{flex-wrap:nowrap;overflow-x:auto}.tab{flex:0 0 auto;padding:7px 12px;font-size:.9rem}}
+@media(max-width:520px){.day{grid-template-columns:64px 1fr}}
+
+/* ---------- 九州地圖與並排版面 ----------
+   縣市地圖與地點清單左右並排（手機版上下堆疊），
+   推薦地點互動地圖放在這個並排區塊下方。 */
+/* kyushu real-shape map — prefecture map + place list side by side, recommended map below */
+.map-layout{display:grid;grid-template-columns:minmax(300px,460px) minmax(0,1fr);gap:16px;align-items:stretch}
+.place-list-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0;min-height:0}
+.place-list-panel h3{margin-bottom:.15rem}
+#placeList{overflow-y:auto;overscroll-behavior:contain;min-height:0;max-height:560px;flex:1 1 auto;padding-right:4px;scrollbar-width:thin}
+#placeList .day:last-child{margin-bottom:2px}
+@media(max-width:860px){
+  .map-layout{grid-template-columns:1fr}
+  #placeList{max-height:520px;flex:none}
+}
+/* kyushu real-shape map */
+.kyushu-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.kyushu-svg-wrap{max-width:460px;margin:4px auto}
+.kyushu-svg{width:100%;height:auto;display:block}
+.pref-g{cursor:pointer;outline:none}
+.pref-g path{fill:var(--sage-soft);stroke:var(--sage-d);stroke-width:1.6;stroke-linejoin:round;transition:fill .15s}
+.pref-g:nth-child(odd) path{fill:var(--card2)}
+.pref-g:hover path,.pref-g:focus-visible path{fill:var(--sage-bg)}
+.pref-g[aria-pressed="true"] path{fill:var(--sage)}
+.pref-g text{fill:var(--ink);pointer-events:none}
+.pref-g .pn{font-size:17px;font-weight:700;letter-spacing:.06em;font-family:var(--font-title)}
+.pref-g .pc{font-size:9.5px;fill:var(--ink2)}
+.pref-g[aria-pressed="true"] text{fill:#fff}
+.pref-g[aria-pressed="true"] .pc{fill:#e9f0e4}
+.sea-label{font-size:10px;fill:var(--blue);letter-spacing:.35em;opacity:.75}
+.hakata-badge{pointer-events:none}
+@media(max-width:520px){.pref-g .pn{font-size:16px}.pref-g .pc{font-size:9px}}
+
+/* ---------- 互動地圖 ---------- */
+/* map */
+#mapEl{height:440px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+#mapFallback{display:none}
+#mapFallback img{width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--line)}
+.map-selected{outline:2.5px solid var(--sage-d);outline-offset:2px}
+.pin{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--sage-d);color:#fff;font-size:.8rem;font-weight:700;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer}
+.pin--on{background:var(--clay);transform:scale(1.2)}
+
+/* ---------- 篩選與卡片 ---------- */
+/* filters + cards */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:.88rem;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--sage-d);color:#fff;border-color:var(--sage-d);font-weight:600}
+select,input[type="search"]{font-family:inherit;font-size:.92rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px}
+.card .head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card .area{font-size:.78rem;color:var(--ink2);white-space:nowrap}
+.card .desc{font-size:.9rem}
+.trans{background:var(--card2);border-radius:10px;padding:8px 11px;font-size:.85rem}
+.trans b{color:var(--sage-d)}
+.card .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.badge100{display:inline-block;background:var(--gold);color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px}
+.score{font-weight:800;color:var(--clay)}
+.hero-img{width:100%;height:210px;object-fit:cover;border-radius:var(--radius);display:block}
+figure{margin:0}
+figcaption{font-size:.78rem;color:var(--ink2);padding-top:4px}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.img-grid .hero-img{height:170px}
+
+/* ---------- 票券與優惠券 ---------- */
+/* passes / coupons */
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card2);font-size:.85rem}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.calc label{display:flex;gap:9px;align-items:center;padding:9px 6px;border-bottom:1px dashed var(--line);cursor:pointer;font-size:.93rem;min-height:2.5rem}
+.calc input[type="checkbox"]{width:20px;height:20px;accent-color:var(--sage-d);flex:0 0 auto}
+.calc .result{font-size:1.02rem;font-weight:700;margin-top:10px}
+.coupon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.coupon{border-radius:var(--radius);padding:16px;border:1.5px dashed var(--clay);background:var(--card);box-shadow:var(--shadow)}
+.coupon .big{font-size:1.45rem;font-weight:800;color:var(--clay)}
+/* ---------- 其他區塊與頁尾 ---------- */
+section.block{margin:26px 0}
+ul.tight{margin:.3rem 0;padding-left:1.25rem}
+ul.tight li{margin:.22rem 0}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-size:.83rem;color:var(--ink2)}
+.hidden{display:none !important}

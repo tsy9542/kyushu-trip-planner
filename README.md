@@ -46,6 +46,11 @@ itineraries are intentionally not included.
 - **Souvenirs / 伴手禮** — 13 recommended souvenirs with the best place to buy
   each one (airport duty-free is usually cheapest, Hakata Station has the
   widest selection).
+- **Chain stores & limited-time / 連鎖店・期間限定** — Chain restaurants
+  (Matsuya, Sukiya, Saizeriya), convenience stores (7-Eleven, Lawson,
+  FamilyMart), cheap supermarkets (LOPIA and others), department stores,
+  ANIME / IP shops (Animate, Chiikawa and other collabs), maid cafes, and
+  limited-time events and local specialties.
 - **eSIM / SIM / 上網** — eSIM vs. physical SIM comparison for a 6-day trip,
   with data plans, approximate prices, where to buy, QR-code activation,
   airport pickup, and how to check whether your phone supports eSIM.
@@ -70,13 +75,40 @@ Open `index.html` in a browser. No build step and no server is required.
 ## Files / 檔案
 
 ```text
-index.html   The whole website in one file (images inlined)
-README.md    This file
+index.html            Clean HTML only — page structure and static text,
+                      references css/ and js/ below, no inline <style> or
+                      <script> blocks (except the empty favicon link)
+css/
+  style.css           All authored CSS, with section comments in Chinese
+                      (variables & colours, header & tabbar, map, cards,
+                      filters, passes / coupons)
+  maplibre.css        MapLibre vendor CSS, extracted unchanged — do not edit
+js/
+  app.js              Main programme: tab switching, slim sticky tabbar
+                      hide-on-scroll, food / spot / souvenir / chain-store
+                      filters and cards, pass calculator, prefecture-map
+                      selection (selectPref) and map init (initMap).
+                      Data arrays: SPOTS, FOODS, COUPONS, CHAINS, OMIYAGE
+  map-helpers.js      Map helpers, extracted unchanged: mountMap /
+                      mountPlaceListMap (interactive map + list linking),
+                      Google Maps links, static-map URL builder
+  maplibre.js         MapLibre / HatchMaps library (minified vendor code),
+                      extracted unchanged — do not edit
+assets/
+  takachiho.jpg       Takachiho Gorge
+  dazaifu.jpg         Dazaifu Tenmangu
+  itoshima.jpg        Itoshima (Sakurai Futamigaura)
+  kyushu-map-static.png  Static map of recommended places in Kyushu
+README.md             This file
 ```
 
-`index.html` is an exported, self-contained build. To change content, edit the
-source site and re-export it as `index.html`; do not hand-edit the exported
-file for large changes.
+Load order: `js/maplibre.js` → `js/map-helpers.js` → `js/app.js`.
+To change content, edit the data arrays in `js/app.js` (spots, food,
+coupons, chains, souvenirs) or the text in `index.html`; the site needs no
+build step. The split was generated from a single-file export by extracting
+the inline `<style>`, inline `<script>`, vendor CSS/JS bundles and base64
+images byte-for-byte into the files above, so the split files are the
+readable source — there is no separate hidden original.
 
 ## Sources and notes / 資料來源與提醒
 
