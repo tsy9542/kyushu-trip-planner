@@ -235,11 +235,19 @@ html{scroll-padding-top:112px}
 #backTop.show{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){#backTop{transition:none}}
 
-/* 日文卡：複製按鈕 */
+/* 日文卡：朗讀＋複製按鈕 */
 .jp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.speak-btn{flex:1 1 100%;min-height:var(--tap);border:1px solid var(--sage-d);background:var(--sage-d);color:#fff;border-radius:10px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;padding:10px 12px;letter-spacing:.03em}
+.speak-btn:active{background:var(--sage);border-color:var(--sage)}
+.speak-btn.speaking{background:var(--clay);border-color:var(--clay);color:#fff}
+.speak-btn.speaking::after{content:" — 點按停止";font-weight:400;font-size:.86rem}
 .copy-btn{flex:1 1 130px;min-height:var(--tap);border:1px solid var(--sage);background:var(--sage-soft);color:var(--sage-d);border-radius:10px;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;padding:8px 10px}
 .copy-btn:active{background:var(--sage-bg)}
 .copy-btn.copied{background:var(--sage-d);color:#fff;border-color:var(--sage-d)}
+.jp-card.is-speaking{border-color:var(--clay);box-shadow:0 0 0 2px var(--clay-bg),var(--shadow)}
+.jp-voice-hint{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:10px 14px;font-size:.88rem;margin:12px 0}
+.jp-speak-note{background:var(--sage-soft);border-radius:12px;padding:10px 14px;font-size:.88rem;margin:12px 0}
+.jp-speak-note b{color:var(--sage-d)}
 
 /* ---------- 平板與手機：地圖上下排列、觸控區放大 ---------- */
 @media(max-width:860px){

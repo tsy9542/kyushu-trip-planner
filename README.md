@@ -105,7 +105,9 @@ on the site, search results also link out to Google Maps and Google.
     phrases across 10 situations (greetings, ordering, allergies, transport,
     directions, shopping and outfit help, hotel, payment, photos, emergencies).
     Every phrase shows the Chinese meaning, Japanese text, hiragana reading
-    and romaji, with a one-tap copy button for the Japanese and the romaji.
+    and romaji, with a one-tap copy button for the Japanese and the romaji,
+    plus a "朗讀" button that reads the sentence aloud with the browser's
+    built-in Japanese voice (Web Speech API, ja-JP, 0.9x speed).
 
 Every food and spot entry includes transport from Hakata and a Google Maps
 route link.

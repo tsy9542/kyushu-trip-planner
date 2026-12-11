@@ -354,7 +354,8 @@ function jpCard(p,idx){
    +'<div class="jp-kana">'+p.kana+'</div>'
    +'<div class="jp-romaji">'+p.romaji+'</div>'
    +(p.note?'<div class="jp-note">'+p.note+'</div>':'')
-   +'<div class="jp-actions"><button type="button" class="copy-btn" data-copy-idx="'+idx+'" data-copy-kind="ja">複製日文</button>'
+   +'<div class="jp-actions"><button type="button" class="speak-btn" data-speak-idx="'+idx+'" aria-pressed="false" aria-label="朗讀這句日文">朗讀</button>'
+   +'<button type="button" class="copy-btn" data-copy-idx="'+idx+'" data-copy-kind="ja">複製日文</button>'
    +'<button type="button" class="copy-btn" data-copy-idx="'+idx+'" data-copy-kind="romaji">複製羅馬拼音</button></div>'
    +'</article>';
 }
@@ -367,7 +368,63 @@ function copyTextFallback(text,done){
     document.execCommand('copy');document.body.removeChild(ta);done();
   }catch(e){}
 }
+/* 日文朗讀：Web Speech API，ja-JP、語速 0.9、優先日文語音；點別句先停、點同句可停止 */
+var jpSpeakingIdx=-1;
+function jpVoices(){try{return window.speechSynthesis?window.speechSynthesis.getVoices()||[]:[];}catch(e){return[];}}
+function jpJapaneseVoice(){
+  var vs=jpVoices();
+  for(var i=0;i<vs.length;i++){var l=(vs[i].lang||'').replace('_','-').toLowerCase();if(l==='ja-jp'||l.indexOf('ja')===0)return vs[i];}
+  for(var j=0;j<vs.length;j++){if(/japan|japanese|ja-jp/i.test(vs[j].name||''))return vs[j];}
+  return null;
+}
+function jpRefreshVoiceHint(){
+  var hint=document.getElementById('jpVoiceHint');var noHint=document.getElementById('jpNoSpeechHint');
+  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
+    if(noHint)noHint.classList.remove('hidden');if(hint)hint.classList.add('hidden');return;
+  }
+  var vs=jpVoices();
+  if(!vs.length)return;
+  if(hint)hint.classList.toggle('hidden',!!jpJapaneseVoice());
+}
+function jpClearSpeaking(){
+  jpSpeakingIdx=-1;
+  document.querySelectorAll('#jpCards .speak-btn.speaking').forEach(function(b){b.classList.remove('speaking');b.setAttribute('aria-pressed','false');b.textContent='朗讀';});
+  document.querySelectorAll('#jpCards .jp-card.is-speaking').forEach(function(c){c.classList.remove('is-speaking');});
+}
+function jpStopSpeaking(){
+  try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
+  jpClearSpeaking();
+}
+function jpSpeak(idx,btn){
+  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
+    var noHint=document.getElementById('jpNoSpeechHint');if(noHint){noHint.classList.remove('hidden');noHint.scrollIntoView({block:'center',behavior:'smooth'});}
+    return;
+  }
+  if(jpSpeakingIdx===idx){jpStopSpeaking();return;}
+  jpStopSpeaking();
+  var p=PHRASES[idx];if(!p)return;
+  jpRefreshVoiceHint();
+  var utter=new SpeechSynthesisUtterance(p.ja);
+  utter.lang='ja-JP';utter.rate=0.9;utter.pitch=1;
+  var v=jpJapaneseVoice();if(v)utter.voice=v;
+  jpSpeakingIdx=idx;
+  btn.classList.add('speaking');btn.setAttribute('aria-pressed','true');btn.textContent='朗讀中';
+  var card=btn.closest?btn.closest('.jp-card'):null;if(card)card.classList.add('is-speaking');
+  utter.onend=function(){if(jpSpeakingIdx===idx)jpClearSpeaking();};
+  utter.onerror=function(){if(jpSpeakingIdx===idx)jpClearSpeaking();};
+  try{window.speechSynthesis.speak(utter);}catch(e){jpClearSpeaking();}
+}
+if('speechSynthesis' in window){
+  jpRefreshVoiceHint();
+  try{window.speechSynthesis.onvoiceschanged=function(){jpRefreshVoiceHint();};}catch(e){}
+  setTimeout(jpRefreshVoiceHint,600);setTimeout(jpRefreshVoiceHint,1800);
+}else{
+  var _noHint=document.getElementById('jpNoSpeechHint');if(_noHint)_noHint.classList.remove('hidden');
+}
+window.addEventListener('pagehide',function(){try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}});
 document.getElementById('jpCards').addEventListener('click',function(e){
+  var speakBtn=e.target.closest?e.target.closest('.speak-btn'):null;
+  if(speakBtn){jpSpeak(parseInt(speakBtn.dataset.speakIdx,10),speakBtn);return;}
   var btn=e.target.closest?e.target.closest('.copy-btn'):null;
   if(!btn)return;
   var p=PHRASES[parseInt(btn.dataset.copyIdx,10)];if(!p)return;
@@ -379,12 +436,13 @@ document.getElementById('jpCards').addEventListener('click',function(e){
 });
 document.getElementById('jpCards').innerHTML=PHRASES.map(jpCard).join('');
 function applyJpFilter(f){
+  if(typeof jpStopSpeaking==='function')jpStopSpeaking();
   var shown=0;
   document.querySelectorAll('#jpCards .card').forEach(function(card){
     var ok=(f==='all'||card.dataset.jcat===f);
     card.classList.toggle('hidden',!ok); if(ok)shown++;
   });
-  document.getElementById('jpCount').textContent=(f==='all'?'全部共 ':'此情境共 ')+shown+' 句（全部禮貌語氣，可直接照著念或指給對方看）';
+  document.getElementById('jpCount').textContent=(f==='all'?'全部共 ':'此情境共 ')+shown+' 句（全部禮貌語氣，可點朗讀聽發音、照著念或指給對方看）';
   document.getElementById('jpEmpty').classList.toggle('hidden',shown>0);
 }
 document.querySelectorAll('.jp-chip').forEach(function(ch){
