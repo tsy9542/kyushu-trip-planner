@@ -30,24 +30,45 @@ a result opens that page and highlights the card. For anything not listed
 on the site, search results also link out to Google Maps and Google.
 
 - **總覽 (Overview)** — Daily plan for 2027-02-20 – 2027-02-25, fixed events, hotel information.
+  Reminders added on the day rows: 2/20 is the opening day of the Detective
+  Conan 30th Anniversary Exhibition at JR Hakata City, 2/21 is the
+  Kitakyushu Marathon (don't plan Kokura that weekend), and 2/25 is the
+  Dazaifu Plum Blossom Festival (a once-in-25-years Shikinen Taisai year).
 - **探索・美食 (Explore & food)**
   - **九州地圖 / Kyushu map** — A real-shape SVG map of the seven Kyushu prefectures
     (Fukuoka, Saga, Nagasaki, Kumamoto, Oita, Miyazaki, Kagoshima). Click a prefecture
     to filter recommendations. Hakata is marked as the base.
     The prefecture map and the spot list are side by side on desktop and stack
     on mobile. The interactive location map is below that block.
-  - **景點 / Spots** — 48 spots across Fukuoka city, Itoshima, Kumamoto, Nagasaki,
+  - **景點 / Spots** — 52 spots across Fukuoka city, Itoshima, Kumamoto, Nagasaki,
     Miyazaki and more, including 16 lesser-known spots. Filter by shopping,
     ANIME pilgrimage, nature, history, shrine visits, night views, prefecture,
-    and travel time from Hakata.
+    and travel time from Hakata. Added 2026-12-11: 南蔵院 (giant reclining
+    Buddha), 篠栗九大の森 (metasequoia by the water), 志賀島 (Shikanoshima),
+    博多寺町・博多千年門 (old temple town), 福岡市動植物園 (zoo & botanical
+    garden), 清流公園南端エリア・Canal Base (opened 2027-01-09, with
+    Mr.Gentleman, ballaholic FUKUOKA and BRICKSTAND HAKATA) and
+    西日本シティビル (the new Hakata Station-front building, opened
+    2026-07-21) as a "new Hakata" walk.
   - **美食 / Food** — Tabelog-first recommendations with Tabelog scores and
     Hyakumeiten (百名店) marks where applicable. Categories include ramen and
     other local food, desserts (matcha, pudding, cake, bread, pancakes, ice
     cream, drinks, crepes), izakaya, and bars. Each entry lists the shop's
-    signature / most-recommended items. There is also a **咖啡廳 / Cafes**
-    filter group (12 cafes: specialty shops such as REC COFFEE, 豆香洞,
+    signature / most-recommended items. Added 2026-12-11: Shake Shack 博多店
+    (Kyushu debut, 2026-07-21, in the same building as Blue Bottle Hakata),
+    明治公園 GABBI and Land Bageri, 麵屋兼虎 天神本店, 一蘭 太宰府參道店
+    (limited "pass" ramen in a pentagonal bowl), 博多水炊き とり田 and
+    博多華味鳥 (mizutaki hot pot), 元祖博多めんたい重, 博多一雙, and
+    博多シーフード うお田 (mentaiko tamagoyaki salmon-roe don).
+    There is also a **咖啡廳 / Cafes**
+    filter group (23 cafes in total: the original 12 — specialty shops such
+    as REC COFFEE, 豆香洞,
     FILTER SUPPLY and FUK COFFEE, plus chains Tully's Coffee, Starbucks
-    and Komeda, and kissaten such as Brasileiro). Two more filter groups
+    and Komeda, and kissaten such as Brasileiro — plus Blue Bottle Coffee
+    福岡天神カフェ (Kyushu No. 1, 2024-02-09, inside Kego Shrine) and
+    博多カフェ (Kyushu No. 2, 2026-07-21, Hakata Station front; cashless
+    only), both with verified reference prices: drip from ¥594 / ¥630,
+    latte from ¥690). Two more filter groups
     were added on 2026-12-11: **動物咖啡廳 / Animal cafes** (9 shops —
     cat cafes Keurig Daimyo / MOCHA Tenjin-Daimyo / Keurig Tenjin LOFT,
     dog cafes Samoyed Park / moffle / Bichon Frise Island / ANELLA CAFE,
@@ -77,9 +98,23 @@ on the site, search results also link out to Google Maps and Google.
     Bic Camera, Matsumoto Kiyoshi, Yodobashi Camera and other drugstores /
     electronics stores. Tax-refund notes follow the post-November 2026
     pay-first, refund-later system.
-  - **伴手禮 / Souvenirs** — 13 recommended souvenirs with the best place to buy
-    each one (airport duty-free is usually cheapest, Hakata Station has the
-    widest selection).
+  - **伴手禮 / Souvenirs** — 24 recommended souvenirs (the original 13 plus
+    11 added 2026-12-11) with the best place to buy each one (airport
+    duty-free is usually cheapest, Hakata Station has the widest selection).
+    Two new filter groups: **福岡必買特色** (Fukuoka-only flavours such as
+    博多の女, 甘王 strawberry sandwiches, mentaiko snacks and gift sets,
+    梅枝餅 and 一蘭 ramen gift boxes) and **神社御守・緣起物** (omamori
+    from Dazaifu Tenmangu, Kamado Shrine and Kushida Shrine; shrine
+    offices are the only place to get them, not the airport). Every
+    omamori card has a "適合誰 / 產業・身分推薦" line, and an
+    "依身分挑御守" filter with 8 identities (graduate students / exam
+    takers, tech workers / office workers, business owners / sales,
+    couples / people looking for love, 推し活 / idol fans, frequent
+    travellers / drivers, elders / family health, parents buying for
+    exam takers). The 推し活 section explains the three wishes separately
+    (ticket lottery, 神席 / good seats, the idol's success) and lists
+    famous non-Fukuoka shrines (Fukutoku, Minaka Inari, Koami, Kurumazaki,
+    Kawazu Raigu) as a note that they can't be bought on this trip.
 - **娛樂・夜遊・雨天 (Fun, nightlife & rainy days)** — 9 pages. The fun
   filters used to sit at the bottom of one long page, so the category
   chips were only reachable after scrolling past the karaoke price table;
@@ -90,15 +125,26 @@ on the site, search results also link out to Google Maps and Google.
     Jankara), with a price and membership comparison for overseas visitors.
   - **錢湯・大眾湯 / Public baths** — 6 baths, with each bath's closing
     days marked on its card.
-  - **音樂・Live / Live music** — 4 items: the concerts already announced
-    for 2027-02-20 – 2027-02-25, plus a Tenjin live-house walk.
-  - **市集・市場 / Markets** — 4 markets, with closing-day reminders.
+  - **音樂・Live / Live music** — The concerts already announced
+    for 2027-02-20 – 2027-02-25, plus a Tenjin live-house walk. Added
+    2026-12-11: 2/24 有村竜太朗 at INSA (same night as the Akariya group
+    dinner — check the dinner meeting time first).
+  - **市集・市場 / Markets** — 11 places in three groups (local markets
+    open daily: 柳橋連合市場, 唐戶市場, 旦過市場; weekend flea markets:
+    舞鶴公園 Fukuoka City Market, 2/21 CULTUNE, 唐人町, 天神步行者天國;
+    shrine flea markets: 筥崎宮風之市場, 護國神社, 門司港, 雜餉隈),
+    each with address, hours, transport, admission and 11-person notes,
+    plus a "2/20–2/25 剛好碰得到" local-events table (柳川雛祭, 宮地嶽
+    光之道, 長崎燈會, 2/21 CULTUNE, 2/25 太宰府梅花祭, 糸島牡蠣小屋,
+    舞鶴公園梅園). Dates not yet announced are marked "出發前再確認主辦公告".
   - **電影院 / Cinemas** — 4 cinemas, with IMAX / 4DX notes.
   - **深夜夜遊 / Late-night** — Yatai food stalls, night views, night cruises
     and open-top buses, plus a late-opening-hours quick reference.
   - **雨天備案 / Rainy-day plans** — Museums, galleries, exhibitions and the
     aquarium, with a "which day to go" table so visits don't collide with
-    closing days.
+    closing days. Added 2026-12-11: 名偵探柯南 動畫 30 週年展 福岡會場
+    (2027-02-20 – 03-22 at JR Hakata City 9F; opens on arrival day 2/20,
+    advance ¥2,000 / same-day ¥2,200, 2/20–2/21 by timed reservation).
   - **晨間・早起 / Early mornings** — The counterpart to late-night plans:
     5 queue-worthy bakeries, 6 morning walk / run routes (Ohori Park loop,
     Maizuru Park, Kushida Shrine at dawn and more) and 4 morning-market
@@ -160,7 +206,8 @@ js/
                       single-column cards, tables that stack into cards on
                       phones, lazy-loaded images, copy buttons on the
                       Japanese phrases page.
-                      Data arrays: SPOTS, FOODS, COUPONS, CHAINS, OMIYAGE,
+                      Data arrays: SPOTS (52 spots), FOODS, COUPONS, CHAINS, OMIYAGE
+                      (25 entries: 24 souvenirs + 1 推し活 shrine note card),
                       ACTS (fun / night / rainy / morning cards share one
                       array; renderFunCategory renders each fun category into
                       its own page: karaoke, sento, live, market, cinema,
