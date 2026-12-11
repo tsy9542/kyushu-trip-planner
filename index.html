@@ -52,7 +52,7 @@ header.top{background:var(--card);border-bottom:3px solid var(--sage);position:s
 .food-count{font-size:.86rem;color:var(--ink2);margin:6px 0 0}
 .top-in{max-width:1120px;margin:0 auto;padding:12px 16px 0}
 .meta-row{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.86rem;color:var(--ink2);margin-top:2px}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:10px 0 0;scrollbar-width:none}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;border:1px solid transparent;background:transparent;color:var(--ink2);font-size:.95rem;padding:8px 14px;border-radius:999px;cursor:pointer;font-family:inherit}
 .tab[aria-selected="true"]{background:var(--sage-bg);color:var(--ink);border-color:var(--sage);font-weight:600}
@@ -162,7 +162,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
   <div class="top-in">
     <h1>福岡旅行規劃工具</h1>
     <div class="meta-row">
-      <span>📅 2027/2/20（六）– 2/25（四）</span><span>👥 11 人團體</span><span>🏨 住宿基地：博多 Grand Prime HAKATA HOTEL</span><span>🚄 每天從博多出發</span>
+      <span>2027/2/20（六）– 2/25（四）</span><span>11 人團體</span><span>住宿基地：博多 Grand Prime HAKATA HOTEL</span><span>每天從博多出發</span>
     </div>
     <nav class="tabs" role="tablist" aria-label="分頁">
       <button class="tab" role="tab" aria-selected="true" data-page="home">總覽・每日安排</button>
@@ -210,13 +210,13 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
     <div class="day"><div class="d"><div class="num">2/21</div><div class="wk">週日</div></div>
       <div><b>未定（自由分組）</b><p class="small">建議選項：①太宰府＋柳川（西鐵一日）②糸島一日（牡蠣小屋＋二見浦夕陽）③門司港＋小倉（JR 一日）。週日唐戶市場有週末海鮮攤，想去門司港的人這天最適合。用「景點篩選」分頁依喜好分組。</p></div></div>
     <div class="day fixed-day"><div class="d"><div class="num">2/22</div><div class="wk">週一</div></div>
-      <div><b>✅ 全員固定：Klook 阿蘇・草千里・高千穗峽一日遊</b>
+      <div><b>全員固定：Klook 阿蘇・草千里・高千穗峽一日遊</b>
       <p class="small">07:50 在「羅森 福岡東方飯店」前集合（出發 08:00，請提前 10 分到）、約 18:00 回到博多站筑紫口，車程長、山路多，易暈車者請備暈車藥。行程含阿蘇／草千里、高千穗峽（遊船依所選方案，約 ¥4,100–5,100／艘需留意方案內容）。<b>注意：Klook 頁面目前公告阿蘇火山口因故暫停開放時，會改往上色見熊野座神社，出發前請再看一次訂單頁公告。</b></p>
       <a class="btn sm" target="_blank" rel="noopener" href="https://www.klook.com/zh-TW/activity/141664-mt-aso-kusasenrigahama-takachiho-gorge-takachiho-river-boat-ride-tour/?dd_referrer=">Klook 訂單／行程頁</a></div></div>
     <div class="day"><div class="d"><div class="num">2/23</div><div class="wk">週二・祝日</div></div>
       <div><b>未定（自由分組）— 日本國定假日（天皇誕生日）</b><p class="small">這天是日本連假等級的人潮日：熱門餐廳務必預約、景點提早出門。建議排長程日：熊本城、長崎或由布院擇一（要買 JR Pass 的人，把長程集中在 2/23–2/25 連續三天最划算，見「交通票券」）。</p></div></div>
     <div class="day fixed-day"><div class="d"><div class="num">2/24</div><div class="wk">週三</div></div>
-      <div><b>✅ 全員固定：晚餐聚餐 Akariya</b>
+      <div><b>全員固定：晚餐聚餐 Akariya</b>
       <p class="small">地點在博多區（近住吉・美野島一帶），從飯店步行／短程計程車可達，11 人大桌請務必提前訂位並確認包廂或併桌方式。白天自由活動，建議排市區或太宰府等近程，傍晚回飯店集合再一起過去，不要這天跑長崎、熊本。</p>
       <a class="btn sm" target="_blank" rel="noopener" href="https://google.com/maps/place/Akariya/@33.5783571,130.4016057,16z/data=!4m6!3m5!1s0x354191b0490c38fd:0xc574a3388b838557!8m2!3d33.5783571!4d130.4057504!16s%2Fg%2F11b6x74hdc!18m1!1e1?entry=tts">Akariya 地圖位置</a>
       <a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E5%8D%9A%E5%A4%9A%E9%A7%85+%E7%A6%8F%E5%B2%A1&destination=Akariya+%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA&travelmode=transit">博多出發路線</a></div></div>
@@ -292,7 +292,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
       </svg>
       </div>
       <div style="text-align:center;margin-top:6px">
-        <button class="chip" id="prefAllBtn" aria-pressed="true">🗾 全部顯示（清除篩選）</button>
+        <button class="chip" id="prefAllBtn" aria-pressed="true">全部顯示（清除篩選）</button>
       </div>
       <p class="small" id="prefInfo">目前顯示：全部縣市。從博多出發，福岡縣內多在 1 小時內；熊本約 40 分（新幹線）、長崎約 2 小時、由布院約 2 小時、高千穗建議參加一日遊團。</p>
     </div>
@@ -322,39 +322,39 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
     <h2>美食推薦（以 Tabelog 為準）</h2>
     <p class="small">金色徽章＝經查證入選 Tabelog 百名店（拉麵／麵包／甜點／咖啡／BAR 等 WEST 百名店，含 2025–2026 最新名單）；分數為 Tabelog 評分，出發前請再點 Tabelog 連結確認最新分數、公休與訂位。每張卡都有「網友激推」招牌品項，以及 Dcard／YouTube／IG・Threads 心得搜尋連結，點開就能看最新食記與短影音。11 人用餐請先訂位或分桌。</p>
     <div style="display:flex;flex-wrap:wrap;gap:6px">
-      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://award.tabelog.com/hyakumeiten/ramen_west/2025/">🏆 拉麵 WEST 百名店 2025</a>
-      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://tabelog.com/sweets/fukuoka/A4001/rank/">🍰 福岡甜點 Tabelog 排行</a>
-      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://tabelog.com/izakaya/fukuoka/rank/">🍶 福岡居酒屋 Tabelog 排行</a>
-      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://tabelog.com/bar/fukuoka/A4001/A400102/rank/">🍸 中洲 BAR Tabelog 排行</a>
-      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.dcard.tw/@a1988lice/post/260117017">📝 Dcard：福岡美食 13 家真實心得</a>
+      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://award.tabelog.com/hyakumeiten/ramen_west/2025/">拉麵 WEST 百名店 2025</a>
+      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://tabelog.com/sweets/fukuoka/A4001/rank/">福岡甜點 Tabelog 排行</a>
+      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://tabelog.com/izakaya/fukuoka/rank/">福岡居酒屋 Tabelog 排行</a>
+      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://tabelog.com/bar/fukuoka/A4001/A400102/rank/">中洲 BAR Tabelog 排行</a>
+      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.dcard.tw/@a1988lice/post/260117017">Dcard：福岡美食 13 家真實心得</a>
     </div>
 
     <div class="filter-group">
       <div class="fg-label">① 鹹食・正餐 <span>— 拉麵、鍋物、燒肉、海鮮、博多名物</span></div>
       <div class="filters" style="margin:4px 0 0">
         <button class="chip food-chip" data-f="all" aria-pressed="true">全部顯示</button>
-        <button class="chip food-chip" data-f="ramen" aria-pressed="false">🍜 拉麵・沾麵・烏龍麵</button>
-        <button class="chip food-chip" data-f="nabe" aria-pressed="false">🍲 鍋物 もつ鍋・水炊き</button>
-        <button class="chip food-chip" data-f="yakiniku" aria-pressed="false">🥩 燒肉・和牛・牛舌</button>
-        <button class="chip food-chip" data-f="seafood" aria-pressed="false">🐟 海鮮・壽司・明太子料理</button>
-        <button class="chip food-chip" data-f="local" aria-pressed="false">🥟 博多小吃・定食・天婦羅</button>
+        <button class="chip food-chip" data-f="ramen" aria-pressed="false">拉麵・沾麵・烏龍麵</button>
+        <button class="chip food-chip" data-f="nabe" aria-pressed="false">鍋物 もつ鍋・水炊き</button>
+        <button class="chip food-chip" data-f="yakiniku" aria-pressed="false">燒肉・和牛・牛舌</button>
+        <button class="chip food-chip" data-f="seafood" aria-pressed="false">海鮮・壽司・明太子料理</button>
+        <button class="chip food-chip" data-f="local" aria-pressed="false">博多小吃・定食・天婦羅</button>
       </div>
     </div>
     <div class="filter-group">
       <div class="fg-label">② 甜點專區 <span>— 這次新增，依甜點種類細分</span></div>
       <div class="filters" style="margin:4px 0 0">
-        <button class="chip food-chip" data-f="dessert_matcha" aria-pressed="false">🍵 抹茶・日本茶</button>
-        <button class="chip food-chip" data-f="dessert_pudding_cake" aria-pressed="false">🍮 布丁・蛋糕・巴菲</button>
-        <button class="chip food-chip" data-f="dessert_bread_pancake" aria-pressed="false">🥐 麵包・鬆餅・甜甜圈</button>
-        <button class="chip food-chip" data-f="dessert_ice" aria-pressed="false">🍦 冰淇淋・飲品・可麗餅・刨冰</button>
+        <button class="chip food-chip" data-f="dessert_matcha" aria-pressed="false">抹茶・日本茶</button>
+        <button class="chip food-chip" data-f="dessert_pudding_cake" aria-pressed="false">布丁・蛋糕・巴菲</button>
+        <button class="chip food-chip" data-f="dessert_bread_pancake" aria-pressed="false">麵包・鬆餅・甜甜圈</button>
+        <button class="chip food-chip" data-f="dessert_ice" aria-pressed="false">冰淇淋・飲品・可麗餅・刨冰</button>
       </div>
     </div>
     <div class="filter-group">
       <div class="fg-label">③ 夜生活・地區 <span>— 居酒屋、酒吧、近郊美食</span></div>
       <div class="filters" style="margin:4px 0 0">
-        <button class="chip food-chip" data-f="izakaya" aria-pressed="false">🏮 居酒屋・燒鳥</button>
-        <button class="chip food-chip" data-f="bar" aria-pressed="false">🍸 酒吧 BAR・屋台BAR</button>
-        <button class="chip food-chip" data-f="area" aria-pressed="false">🚃 近郊・他縣美食</button>
+        <button class="chip food-chip" data-f="izakaya" aria-pressed="false">居酒屋・燒鳥</button>
+        <button class="chip food-chip" data-f="bar" aria-pressed="false">酒吧 BAR・屋台BAR</button>
+        <button class="chip food-chip" data-f="area" aria-pressed="false">近郊・他縣美食</button>
       </div>
     </div>
     <p class="food-count" id="foodCount"></p>
@@ -369,14 +369,14 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
     <h2>景點篩選</h2>
     <p class="small">依興趣點選（可複選），再搭配縣市篩選。紫色「小眾」標籤是在地人與二訪旅人推薦的私房景點，人少、不用跟觀光團擠；每張卡都附交通、Google 路線，以及 Dcard／YouTube 心得搜尋連結。特別提醒：<b>宮地嶽神社「光之道」一年只出現 2 次，其中一次就在 2 月下旬——剛好撞上這趟旅程，是這次最值得搶的期間限定景色。</b></p>
     <div class="filters" id="catFilters">
-      <button class="chip" data-c="niche" aria-pressed="false">🔮 小眾私房景點</button>
-      <button class="chip" data-c="shopping" aria-pressed="false">🛍 購物逛街</button>
-      <button class="chip" data-c="anime" aria-pressed="false">🎌 ANIME・聖地巡禮</button>
-      <button class="chip" data-c="nature" aria-pressed="false">🌿 自然景觀</button>
-      <button class="chip" data-c="history" aria-pressed="false">🏯 歷史古蹟</button>
-      <button class="chip" data-c="shrine" aria-pressed="false">⛩ 神社參訪</button>
-      <button class="chip" data-c="view" aria-pressed="false">🌆 夜景・展望</button>
-      <button class="chip" data-c="food" aria-pressed="false">🍜 吃貨行程</button>
+      <button class="chip" data-c="niche" aria-pressed="false">小眾私房景點</button>
+      <button class="chip" data-c="shopping" aria-pressed="false">購物逛街</button>
+      <button class="chip" data-c="anime" aria-pressed="false">ANIME・聖地巡禮</button>
+      <button class="chip" data-c="nature" aria-pressed="false">自然景觀</button>
+      <button class="chip" data-c="history" aria-pressed="false">歷史古蹟</button>
+      <button class="chip" data-c="shrine" aria-pressed="false">神社參訪</button>
+      <button class="chip" data-c="view" aria-pressed="false">夜景・展望</button>
+      <button class="chip" data-c="food" aria-pressed="false">吃貨行程</button>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px">
       <label class="small">縣市：
@@ -397,14 +397,14 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
   <section class="block">
     <h2>分組行程範例（自由日直接套用）</h2>
     <div class="cards">
-      <div class="card"><h3>🛍 購物組一日</h3><p class="desc">博多站 AMU PLAZA・阪急 → 地鐵到天神（地下街、PARCO、大丸）→ 下午 LaLaport 福岡看 1:1 ν 鋼彈 → 晚上 Canal City。全部地鐵＋巴士可達，不用買任何 Pass。</p></div>
-      <div class="card"><h3>⛩ 神社歷史組一日</h3><p class="desc">櫛田神社・東長寺（博多舊市街）→ 西鐵去太宰府天滿宮＋九州國立博物館 → 回市區逛博多町家ふるさと館。車資便宜，步調慢。</p></div>
-      <div class="card"><h3>🌿 自然組一日（糸島）</h3><p class="desc">JR 筑肥線到筑前前原 → 轉昭和巴士：牡蠣小屋午餐（冬季限定）→ 芥屋大門或棕櫚海灘咖啡 → 櫻井二見浦看夕陽。巴士班次少，先查回程末班車；人多可考慮包車／租車分攤。</p></div>
-      <div class="card"><h3>🎌 ANIME聖地組一日</h3><p class="desc">LaLaport ν 鋼彈＋Gundam Park → 天神 PARCO・博多站ANIME樓層挖寶 → 若排在 2/22 團體遊，上色見熊野座神社是《螢火之森》《夏目友人帳》氛圍聖地。進階：門司港是多部作品取景地，可與懷舊區排同一天。</p></div>
-      <div class="card"><h3>🏯 長程組一日（擇一）</h3><p class="desc">熊本城＋城彩苑（新幹線 40 分）／長崎哥拉巴園＋和平公園＋稻佐山夜景（特急接西九州新幹線約 2 小時）／由布院金鱗湖＋湯之坪街道（特急由布院之森約 2 小時，需劃位）。三選一，別貪心排兩地。</p></div>
-      <div class="card"><h3>🚶 太宰府＋柳川一日（西鐵）</h3><p class="desc">天神搭西鐵特急約 30 分到太宰府（表參道吃梅枝餅）→ 西鐵約 25 分轉柳川遊船（約 70 分）＋鰻魚蒸籠飯 → 回天神。JR Pass 用不到這條線，買西鐵套票或單買即可。</p></div>
-      <div class="card"><h3>🔮 小眾私房組半日（期間限定）</h3><p class="desc">JR 到篠栗：南藏院臥佛 → 九大之森水邊杉（同區連遊）→ 下午轉福間：宮地嶽神社等「光之道」夕陽（2 月下旬限定，下午先領整理券）。這組是這趟最不撞行程的路線。</p></div>
-      <div class="card"><h3>🍰 甜點＋伴手禮組半日</h3><p class="desc">藥院 16 区＋Prince of the Fruit → 天神：I’m donut?、伊都きんぐ、たばねのし可麗餅 → 回博多站 MING・DEITOS 一次買齊伴手禮（比價結論見「伴手禮」分頁）。</p></div>
+      <div class="card"><h3>購物組一日</h3><p class="desc">博多站 AMU PLAZA・阪急 → 地鐵到天神（地下街、PARCO、大丸）→ 下午 LaLaport 福岡看 1:1 ν 鋼彈 → 晚上 Canal City。全部地鐵＋巴士可達，不用買任何 Pass。</p></div>
+      <div class="card"><h3>神社歷史組一日</h3><p class="desc">櫛田神社・東長寺（博多舊市街）→ 西鐵去太宰府天滿宮＋九州國立博物館 → 回市區逛博多町家ふるさと館。車資便宜，步調慢。</p></div>
+      <div class="card"><h3>自然組一日（糸島）</h3><p class="desc">JR 筑肥線到筑前前原 → 轉昭和巴士：牡蠣小屋午餐（冬季限定）→ 芥屋大門或棕櫚海灘咖啡 → 櫻井二見浦看夕陽。巴士班次少，先查回程末班車；人多可考慮包車／租車分攤。</p></div>
+      <div class="card"><h3>ANIME聖地組一日</h3><p class="desc">LaLaport ν 鋼彈＋Gundam Park → 天神 PARCO・博多站ANIME樓層挖寶 → 若排在 2/22 團體遊，上色見熊野座神社是《螢火之森》《夏目友人帳》氛圍聖地。進階：門司港是多部作品取景地，可與懷舊區排同一天。</p></div>
+      <div class="card"><h3>長程組一日（擇一）</h3><p class="desc">熊本城＋城彩苑（新幹線 40 分）／長崎哥拉巴園＋和平公園＋稻佐山夜景（特急接西九州新幹線約 2 小時）／由布院金鱗湖＋湯之坪街道（特急由布院之森約 2 小時，需劃位）。三選一，別貪心排兩地。</p></div>
+      <div class="card"><h3>太宰府＋柳川一日（西鐵）</h3><p class="desc">天神搭西鐵特急約 30 分到太宰府（表參道吃梅枝餅）→ 西鐵約 25 分轉柳川遊船（約 70 分）＋鰻魚蒸籠飯 → 回天神。JR Pass 用不到這條線，買西鐵套票或單買即可。</p></div>
+      <div class="card"><h3>小眾私房組半日（期間限定）</h3><p class="desc">JR 到篠栗：南藏院臥佛 → 九大之森水邊杉（同區連遊）→ 下午轉福間：宮地嶽神社等「光之道」夕陽（2 月下旬限定，下午先領整理券）。這組是這趟最不撞行程的路線。</p></div>
+      <div class="card"><h3>甜點＋伴手禮組半日</h3><p class="desc">藥院 16 区＋Prince of the Fruit → 天神：I’m donut?、伊都きんぐ、たばねのし可麗餅 → 回博多站 MING・DEITOS 一次買齊伴手禮（比價結論見「伴手禮」分頁）。</p></div>
     </div>
   </section>
 </div>
@@ -491,7 +491,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
   <section class="block" style="margin-top:0">
     <h2>伴手禮推薦：買什麼、在哪買最划算</h2>
     <p class="small">價格為 2026 年查證的含稅參考價（機場免稅店為免稅價），賞味期限以包裝標示為準。先講結論，再看清單。</p>
-    <div class="oknote"><b>💰 哪裡買最便宜？同款禮盒比價結論</b><ul class="tight">
+    <div class="oknote"><b>哪裡買最便宜？同款禮盒比價結論</b><ul class="tight">
       <li><b>最便宜：福岡機場國際線「出境後」免稅店</b> — 2025 年改裝後免稅區擴大，結帳直接是免稅價，同一盒等於先省下 10% 消費稅，不用再走退稅流程。缺點：品項比博多站少、熱門品（博多通饅頭大盒、明太子）晚班機可能缺貨，只適合「補買」不適合「一次買齊」。</li>
       <li><b>最齊全：JR 博多站（首選）</b> — MING 名店街 90+ 間店＋DEITOS「博多銘品藏／みやげもん市場」＋博多阪急 B1，九州名產幾乎全到齊，價格是標準含稅價；2026/11 新制下市區購物改「先付後退」，出境時在機場辦海關確認後退稅，實付成本和機場免稅店接近，但選擇多太多。<b>建議主力在這裡買齊。</b></li>
       <li><b>機場國內線 2F：有機場限定，但不是最便宜</b> — 國內線土產店品項也很齊，還有機場限定口味與冷凍包裝，<b>但價格含稅、不是免稅價</b>；而且它在國內線航廈，從國際線要搭免費接駁巴士約 10 分，趕飛機的人不要賭這段路。</li>
@@ -499,10 +499,10 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
       <li><b>天神百貨地下街：送禮體面、單價最高</b> — 老鋪和菓子與限定包裝最精緻，適合買給重要對象的單盒精品，不適合大量掃貨。</li>
     </ul></div>
     <div style="display:flex;flex-wrap:wrap;gap:6px">
-      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.japantraveltw.com/archives/38194">📋 伴手禮價格・期限・購買位置整理</a>
-      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.bubu-jp.com/archives/55201">📋 福岡必買 10 款實吃心得</a>
-      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://stancylife.com/fukuoka-airport-duty-free/">✈️ 福岡機場免稅店必買・營業時間</a>
-      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.jrhakatacity.com/contents/deitos_miyage/">🏬 JR 博多 City 官方土產清單</a>
+      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.japantraveltw.com/archives/38194">伴手禮價格・期限・購買位置整理</a>
+      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.bubu-jp.com/archives/55201">福岡必買 10 款實吃心得</a>
+      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://stancylife.com/fukuoka-airport-duty-free/">福岡機場免稅店必買・營業時間</a>
+      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.jrhakatacity.com/contents/deitos_miyage/">JR 博多 City 官方土產清單</a>
     </div>
   </section>
 
@@ -517,17 +517,17 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
       <tr><td><b>天神百貨</b><br>岩田屋・大丸 B2</td><td>含稅，偏高</td><td>★★★ 精品和菓子</td><td>送重要對象</td><td>買完要提回飯店，先想好行李空間</td></tr>
       <tr><td><b>超市・唐吉・藥妝</b></td><td><b>散裝零食最便宜</b></td><td>★★ 零食類</td><td>自用、辦公室分食</td><td>多為簡易包裝；唐吉可疊券（見購物券頁）</td></tr>
     </table></div>
-    <div class="note"><b>⚠️ 帶回台灣注意：</b>烘焙點心（通饅頭、小雞饅頭、仙貝、餅乾）最沒問題；<b>新鮮明太子是冷藏魚卵、保鮮期短（約 15 天）又要冷藏，建議改買「やまや明太子罐頭」（常溫可放約 3 年）或明太子仙貝、明太子美乃滋軟管</b>；含肉內臟的製品（如もつ鍋包）屬畜肉製品、不能帶。入境檢疫規定會調整，出發前請再對一次台灣防檢署最新公告，有疑慮就主動走申報櫃檯。</div>
+    <div class="note"><b>帶回台灣注意：</b>烘焙點心（通饅頭、小雞饅頭、仙貝、餅乾）最沒問題；<b>新鮮明太子是冷藏魚卵、保鮮期短（約 15 天）又要冷藏，建議改買「やまや明太子罐頭」（常溫可放約 3 年）或明太子仙貝、明太子美乃滋軟管</b>；含肉內臟的製品（如もつ鍋包）屬畜肉製品、不能帶。入境檢疫規定會調整，出發前請再對一次台灣防檢署最新公告，有疑慮就主動走申報櫃檯。</div>
   </section>
 
   <section class="block">
     <h2>推薦清單（甜 → 鹹 → 在地限定）</h2>
     <div class="filters" id="omiFilters">
       <button class="chip omi-chip" data-o="all" aria-pressed="true">全部</button>
-      <button class="chip omi-chip" data-o="sweet" aria-pressed="false">🍰 甜點禮盒</button>
-      <button class="chip omi-chip" data-o="mentaiko" aria-pressed="false">🌶 明太子系列</button>
-      <button class="chip omi-chip" data-o="snack" aria-pressed="false">🍘 鹹零食・下酒菜</button>
-      <button class="chip omi-chip" data-o="strawberry" aria-pressed="false">🍓 甘王草莓・季節限定</button>
+      <button class="chip omi-chip" data-o="sweet" aria-pressed="false">甜點禮盒</button>
+      <button class="chip omi-chip" data-o="mentaiko" aria-pressed="false">明太子系列</button>
+      <button class="chip omi-chip" data-o="snack" aria-pressed="false">鹹零食・下酒菜</button>
+      <button class="chip omi-chip" data-o="strawberry" aria-pressed="false">甘王草莓・季節限定</button>
     </div>
     <div class="cards" id="omiCards"></div>
   </section>
@@ -548,7 +548,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
   <section class="block" style="margin-top:0">
     <h2>上網怎麼選：eSIM vs 實體 SIM 卡</h2>
     <p class="small">情境：2027/2/20–2/25 共 6 天、11 人、九州自由行（博多基地＋高千穗、太宰府等近郊）。下面價格是 2026 年 11–12 月的查價參考，方案和價格變動很快，下單前請再點進商品頁確認最新金額、天數與降速規則。</p>
-    <div class="oknote"><b>✅ 先講結論（本團建議）</b>
+    <div class="oknote"><b>先講結論（本團建議）</b>
       <ul class="tight">
         <li><b>手機支援 eSIM 的人（多數人）：買 eSIM，每人一張。</b>免換卡、免取卡，出發前掃 QR Code 裝好，落地福岡切換就能用；6 天選「每日 2GB」或「吃到飽」最安心，輕量使用者選總量 10–20GB 即可。</li>
         <li><b>手機不支援 eSIM 的人：買實體 SIM 卡，出發前就在台灣買好。</b>選桃園機場領取或宅配寄送，天數買 7 天或 8 天（蓋得住 6 天行程），不要賭到福岡機場才現場買——比較貴、還要排隊。</li>
@@ -588,31 +588,31 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
     <h2>推薦方案與大概價格</h2>
     <div class="cards">
       <div class="card">
-        <div class="head"><h3>📱 KKday 日本 Softbank 原生 5G eSIM（首選）</h3><span class="area">eSIM</span></div>
+        <div class="head"><h3>KKday 日本 Softbank 原生 5G eSIM（首選）</h3><span class="area">eSIM</span></div>
         <p class="desc">Softbank 原生網路，有吃到飽不降速、每日 1／2／3GB、總量 3–50GB 多種選法，商品頁標示可熱點分享。查價參考（2026/11）：吃到飽 5 天約 NT$294、7 天約 NT$398；每日 1GB 5 天約 NT$79、7 天約 NT$110。本團 6 天：重度選吃到飽、一般選每日 2GB，天數選 6 天或 7 天。</p>
         <p class="small">限制：iPhone 需 XR 以上（且非陸版）；流量以日本時間自然日計算，每日型用完降速至 128kbps；總量型需輸入啟用碼啟用。純數據、無通話簡訊。</p>
         <div class="links"><a class="btn sm" target="_blank" rel="noopener" href="https://www.kkday.com/zh-tw/product/574620">到 KKday 看 eSIM 方案</a></div>
       </div>
       <div class="card">
-        <div class="head"><h3>📱 Klook 日本 eSIM（備選比價）</h3><span class="area">eSIM</span></div>
+        <div class="head"><h3>Klook 日本 eSIM（備選比價）</h3><span class="area">eSIM</span></div>
         <p class="desc">Softbank 5G，每日不限流量型為每日 10GB 高速、超過降至 128kbps。查價參考（2026/11）：5 天約 NT$390、7 天約 NT$517，比 KKday 吃到飽略貴，但 App 操作熟悉的人可以比價後擇一。下單前在 Klook App 搜尋「日本 eSIM」確認 6 天價格。</p>
         <p class="small">同樣是純數據方案、無日本號碼；安裝與計日規則以商品頁為準。</p>
         <div class="links"><a class="btn sm ghost" target="_blank" rel="noopener" href="https://yesnotrip.com/japan/japan-esim/">看 eSIM／漫遊比較與查價出處</a></div>
       </div>
       <div class="card">
-        <div class="head"><h3>💳 KKday 日本實體 SIM 卡（桃園機場領取）</h3><span class="area">實體 SIM</span></div>
+        <div class="head"><h3>KKday 日本實體 SIM 卡（桃園機場領取）</h3><span class="area">實體 SIM</span></div>
         <p class="desc">Docomo／KDDI／Softbank 網路，有吃到飽與總量型，天數 3／5／7／8／10／15 天。查價參考：總量型 NT$222 起、吃到飽 NT$288 起。出發當天在桃園機場櫃檯憑憑證取卡，抵達日本插卡即用。本團 6 天請選 7 天或 8 天方案。</p>
         <p class="small">需至少提前 1 個工作天訂購；雙卡機請插 SIM 1；鎖卡機（電信綁約未解鎖）不能用。</p>
         <div class="links"><a class="btn sm" target="_blank" rel="noopener" href="https://www.kkday.com/zh-tw/product/19991?cid=2003&ud1=161121&ud2=19991-table">到 KKday 看實體卡（機場取）</a></div>
       </div>
       <div class="card">
-        <div class="head"><h3>💳 KKday 日本實體 SIM 卡（台灣寄送）</h3><span class="area">實體 SIM</span></div>
+        <div class="head"><h3>KKday 日本實體 SIM 卡（台灣寄送）</h3><span class="area">實體 SIM</span></div>
         <p class="desc">Docomo／Softbank 原生網路、5–60 天方案，NT$196 起，三合一卡附取卡針，寄送到家、出發前就能先裝好。不支援 eSIM 的手機、或想幫長輩先準備好的人選這個；但寄送要抓工作天，請至少提前兩週下單。</p>
         <p class="small">每日型高速流量用完降速、隔日（日本時間）重置；部分方案的熱點 APN 需依說明書填寫。</p>
         <div class="links"><a class="btn sm" target="_blank" rel="noopener" href="https://www.kkday.com/zh-tw/product/164056">到 KKday 看實體卡（寄送）</a></div>
       </div>
       <div class="card">
-        <div class="head"><h3>🛬 福岡機場現場買（最後備案）</h3><span class="area">實體 SIM／eSIM</span></div>
+        <div class="head"><h3>福岡機場現場買（最後備案）</h3><span class="area">實體 SIM／eSIM</span></div>
         <p class="desc">福岡機場國際線航廈 1F 入境大廳有 Sakura Mobile、NINJA WiFi、Telecom Square 等櫃檯（約 07:00–21:00）。參考價：Sakura Mobile 每日 3GB 約 ¥3,850 起、吃到飽約 ¥4,510 起；Telecom Square 吃到飽 7+1 天約 ¥6,000 起。比在台灣先買貴不少，只建議臨時出狀況（卡壞了、忘了買）時救急。</p>
         <p class="small">山區覆蓋小提醒：2/22 去高千穗、阿蘇等山區，docomo 的覆蓋通常較廣，選方案時可優先考慮走 docomo 網路的卡。</p>
         <div class="links"><a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.sakuramobile.jp/blog/japan-sim/fukuoka-airport-sim-card/">看福岡機場 SIM 櫃檯比較</a></div>
@@ -622,7 +622,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-
 
   <section class="block">
     <h2>出發前先確認：你的手機支援哪一種？</h2>
-    <div class="note"><b>⚠️ 這一步最重要，請每個人出發前自己先做完，不要到機場才發現不能用。</b></div>
+    <div class="note"><b>這一步最重要，請每個人出發前自己先做完，不要到機場才發現不能用。</b></div>
     <ul class="tight">
       <li><b>最快檢查法：</b>打開電話撥號輸入 <b>*#06#</b>，畫面除了 IMEI 之外，如果還有一行 <b>EID</b>（32 位數字），代表手機有 eSIM 硬體；只有 IMEI、沒有 EID，就請直接買實體 SIM 卡。</li>
       <li><b>iPhone：</b>台灣公司貨 iPhone XS／XR 之後的機型都支援 eSIM（KKday 頁面亦標示 iPhone XR 以上）；但<b>中國大陸版 iPhone 是雙實體卡、沒有 eSIM</b>，代購或陸版機請特別注意。再到「設定 → 一般 → 關於本機」確認「電信業者鎖定」顯示<b>無 SIM 卡限制</b>。</li>
@@ -828,7 +828,7 @@ function dcSearch(q){return 'https://www.dcard.tw/search?query='+encodeURICompon
 function igSearch(q){return 'https://www.google.com/search?q='+encodeURIComponent('site:instagram.com OR site:threads.net '+q);}
 function socialRow(name,ref){
   var h='<div class="social-links"><span class="small" style="align-self:center">心得：</span>';
-  if(ref)h+='<a target="_blank" rel="noopener" href="'+ref+'">⭐ 精選文章</a>';
+  if(ref)h+='<a target="_blank" rel="noopener" href="'+ref+'">精選文章</a>';
   h+='<a target="_blank" rel="noopener" href="'+dcSearch(name+' 福岡')+'">Dcard</a>';
   h+='<a target="_blank" rel="noopener" href="'+ytSearch(name+' 福岡')+'">YouTube Shorts</a>';
   h+='<a target="_blank" rel="noopener" href="'+igSearch(name+' 福岡')+'">IG・Threads</a></div>';
@@ -838,22 +838,22 @@ function typeTag(t){return t==='food'?'<span class="tag blue">美食</span>':(t=
 function spotCard(s){
   var cats=s.cats.map(function(c){return '<span class="tag">'+CATLABEL[c]+'</span>'}).join('');
   return '<article class="card"><div class="head"><h3>'+s.n+'</h3><span class="area">'+s.pref+'・'+s.area+'</span></div>'
-   +'<div>'+typeTag(s.type)+(s.niche?'<span class="tag niche">🔮 小眾私房</span>':'')+cats+'</div>'
+   +'<div>'+typeTag(s.type)+(s.niche?'<span class="tag niche">小眾私房</span>':'')+cats+'</div>'
    +'<p class="desc">'+s.d+'</p>'
-   +'<div class="trans">🚆 從博多：'+s.t+'<br>⏱ 約 '+s.mins+' 分</div>'
+   +'<div class="trans">從博多：'+s.t+'<br>約 '+s.mins+' 分</div>'
    +socialRow(s.n.replace(/・.*/,''),s.ref)
    +'<div class="links"><a class="btn sm ghost" target="_blank" rel="noopener" href="'+gDir(s.n+' '+s.pref)+'">Google 路線</a>'
    +'<a class="btn sm ghost" target="_blank" rel="noopener" href="'+gSearch(s.n+' '+s.pref+' 日本')+'">地圖位置</a></div></article>';
 }
 function foodCard(f){
-  var badge=f.b100?'<span class="badge100">🏆 Tabelog '+f.b100+'</span> ':'';
+  var badge=f.b100?'<span class="badge100">Tabelog '+f.b100+'</span> ':'';
   var score=f.score?' <span class="score">Tabelog '+f.score+'</span>':'';
   var cats=(f.cats||[f.cat]).join(',');
   return '<article class="card" data-cats="'+cats+'"><div class="head"><h3>'+f.n+'</h3><span class="area">'+f.area+'</span></div>'
    +'<div>'+badge+score+(f.fixed?'<span class="tag rose">全員固定</span>':'')+'</div>'
    +'<p class="desc">'+f.d+'</p>'
-   +(f.must?'<div class="must">⭐ 網友激推：'+f.must+'</div>':'')
-   +'<div class="trans">🚆 交通：'+f.t+'（博多出發約 '+f.mins+' 分）</div>'
+   +(f.must?'<div class="must">網友激推：'+f.must+'</div>':'')
+   +'<div class="trans">交通：'+f.t+'（博多出發約 '+f.mins+' 分）</div>'
    +socialRow(f.n.replace(/（.*?）/g,''),f.ref)
    +'<div class="links"><a class="btn sm ghost" target="_blank" rel="noopener" href="'+gDir(f.n+' 福岡')+'">Google 路線</a>'
    +'<a class="btn sm ghost" target="_blank" rel="noopener" href="https://tabelog.com/search/?q='+encodeURIComponent(f.n.replace(/（.*?）/g,''))+'">Tabelog 查店</a></div></article>';
@@ -886,8 +886,8 @@ applyFoodFilter('all');
 function omiCard(o){
   return '<article class="card" data-ocat="'+o.cat+'"><div class="head"><h3>'+o.n+'</h3></div>'
    +'<p class="desc">'+o.d+'</p>'
-   +(o.must?'<div class="must">⭐ 挑法：'+o.must+'</div>':'')
-   +'<div class="trans">💴 參考價：<b>'+o.price+'</b><br>🕒 保存：'+o.life+'<br>🛒 哪裡買：'+o.where+'</div>'
+   +(o.must?'<div class="must">挑法：'+o.must+'</div>':'')
+   +'<div class="trans">參考價：<b>'+o.price+'</b><br>保存：'+o.life+'<br>哪裡買：'+o.where+'</div>'
    +socialRow(o.n.replace(/（.*?）/g,''),o.ref)
    +'<div class="links"><a class="btn sm ghost" target="_blank" rel="noopener" href="'+gSearch(o.n+' 福岡')+'">地圖搜尋購買點</a></div></article>';
 }
@@ -953,7 +953,7 @@ function filteredPlaces(){
 function renderPlaceList(){
   var list=filteredPlaces();
   document.getElementById('placeList').innerHTML=list.map(function(s,i){
-    return '<div class="day" data-row="'+i+'" style="cursor:pointer"><div class="d"><div class="num">'+(i+1)+'</div><div class="wk">'+s.pref+'</div></div><div><b>'+s.n+'</b> '+typeTag(s.type)+'<p class="small">'+s.d+'</p><p class="small">🚆 '+s.t+'</p><a class="btn sm ghost" target="_blank" rel="noopener" href="'+gDir(s.n+' '+s.pref)+'" onclick="event.stopPropagation()">Google 路線（博多出發）</a></div></div>';
+    return '<div class="day" data-row="'+i+'" style="cursor:pointer"><div class="d"><div class="num">'+(i+1)+'</div><div class="wk">'+s.pref+'</div></div><div><b>'+s.n+'</b> '+typeTag(s.type)+'<p class="small">'+s.d+'</p><p class="small">'+s.t+'</p><a class="btn sm ghost" target="_blank" rel="noopener" href="'+gDir(s.n+' '+s.pref)+'" onclick="event.stopPropagation()">Google 路線（博多出發）</a></div></div>';
   }).join('')||'<p class="small">此縣市暫無推薦。</p>';
 }
 function showFallback(){
