@@ -21,39 +21,62 @@ itineraries are intentionally not included.
 
 ## What is inside / 網站內容
 
-- **Overview / 總覽** — Daily plan for 2027-02-20 – 2027-02-25, fixed events, hotel information.
-- **Kyushu map / 九州地圖** — A real-shape SVG map of the seven Kyushu prefectures
-  (Fukuoka, Saga, Nagasaki, Kumamoto, Oita, Miyazaki, Kagoshima). Click a prefecture
-  to filter recommendations. Hakata is marked as the base.
-  The prefecture map and the spot list are side by side on desktop and stack
-  on mobile. The interactive location map is below that block.
-- **Spots / 景點** — 48 spots across Fukuoka city, Itoshima, Kumamoto, Nagasaki,
-  Miyazaki and more, including 16 lesser-known spots. Filter by shopping,
-  ANIME pilgrimage, nature, history, shrine visits, night views, prefecture,
-  and travel time from Hakata.
-- **Food / 美食** — Tabelog-first recommendations with Tabelog scores and
-  Hyakumeiten (百名店) marks where applicable. Categories include ramen and
-  other local food, desserts (matcha, pudding, cake, bread, pancakes, ice
-  cream, drinks, crepes), izakaya, and bars. Each entry lists the shop's
-  signature / most-recommended items.
-- **Tickets / 交通票券** — JR Kyushu Rail Pass, SUNQ Pass and other transport
-  passes, with a calculator to check whether a pass is worth it for the
-  places you plan to visit.
-- **Coupons / 購物券** — Discount and tax-free coupons for Don Quijote,
-  Bic Camera, Matsumoto Kiyoshi, Yodobashi Camera and other drugstores /
-  electronics stores. Tax-refund notes follow the post-November 2026
-  pay-first, refund-later system.
-- **Souvenirs / 伴手禮** — 13 recommended souvenirs with the best place to buy
-  each one (airport duty-free is usually cheapest, Hakata Station has the
-  widest selection).
-- **Chain stores & limited-time / 連鎖店・期間限定** — Chain restaurants
-  (Matsuya, Sukiya, Saizeriya), convenience stores (7-Eleven, Lawson,
-  FamilyMart), cheap supermarkets (LOPIA and others), department stores,
-  ANIME / IP shops (Animate, Chiikawa and other collabs), maid cafes, and
-  limited-time events and local specialties.
-- **eSIM / SIM / 上網** — eSIM vs. physical SIM comparison for a 6-day trip,
-  with data plans, approximate prices, where to buy, QR-code activation,
-  airport pickup, and how to check whether your phone supports eSIM.
+The site has 13 pages under 5 top-level groups. The top bar shows the
+5 groups; each group opens its own second row of pages, so the navigation
+stays short even as pages are added. There is also a site-wide search box
+in the header (Ctrl/⌘+K): it searches every page, supports English and
+synonyms (e.g. `coffee` finds 咖啡, `sukia` finds すき家), and jumping to
+a result opens that page and highlights the card. For anything not listed
+on the site, search results also link out to Google Maps and Google.
+
+- **總覽 (Overview)** — Daily plan for 2027-02-20 – 2027-02-25, fixed events, hotel information.
+- **探索・美食 (Explore & food)**
+  - **九州地圖 / Kyushu map** — A real-shape SVG map of the seven Kyushu prefectures
+    (Fukuoka, Saga, Nagasaki, Kumamoto, Oita, Miyazaki, Kagoshima). Click a prefecture
+    to filter recommendations. Hakata is marked as the base.
+    The prefecture map and the spot list are side by side on desktop and stack
+    on mobile. The interactive location map is below that block.
+  - **景點 / Spots** — 48 spots across Fukuoka city, Itoshima, Kumamoto, Nagasaki,
+    Miyazaki and more, including 16 lesser-known spots. Filter by shopping,
+    ANIME pilgrimage, nature, history, shrine visits, night views, prefecture,
+    and travel time from Hakata.
+  - **美食 / Food** — Tabelog-first recommendations with Tabelog scores and
+    Hyakumeiten (百名店) marks where applicable. Categories include ramen and
+    other local food, desserts (matcha, pudding, cake, bread, pancakes, ice
+    cream, drinks, crepes), izakaya, and bars. Each entry lists the shop's
+    signature / most-recommended items.
+- **購物 (Shopping)**
+  - **連鎖店・生活購物 / Chain stores & daily shopping** — Chain restaurants
+    (Matsuya, Sukiya, Saizeriya), convenience stores (7-Eleven, Lawson,
+    FamilyMart), cheap supermarkets (LOPIA and others), department stores,
+    ANIME / IP shops (Animate, Chiikawa and other collabs) and maid cafes.
+  - **期間限定 / Limited-time only** — Only things with a deadline: Fukuoka
+    PARCO's final week (closing 2027-02-28), MAPPA EXPO, seasonal strawberry
+    and plum-blossom items, and weekly convenience-store collab snacks, plus a
+    "limited-time radar" checklist for tracking new drops before departure.
+  - **購物券 / Coupons** — Discount and tax-free coupons for Don Quijote,
+    Bic Camera, Matsumoto Kiyoshi, Yodobashi Camera and other drugstores /
+    electronics stores. Tax-refund notes follow the post-November 2026
+    pay-first, refund-later system.
+  - **伴手禮 / Souvenirs** — 13 recommended souvenirs with the best place to buy
+    each one (airport duty-free is usually cheapest, Hakata Station has the
+    widest selection).
+- **娛樂・夜遊・雨天 (Fun, nightlife & rainy days)**
+  - **娛樂 / Fun** — Karaoke (with a price and membership comparison for
+    overseas visitors), public baths, live houses and concerts, markets and
+    cinemas.
+  - **深夜夜遊 / Late-night** — Yatai food stalls, night views, night cruises
+    and open-top buses, plus a late-opening-hours quick reference.
+  - **雨天備案 / Rainy-day plans** — Museums, galleries, exhibitions and the
+    aquarium, with a "which day to go" table so visits don't collide with
+    closing days.
+- **實用資訊 (Practical info)**
+  - **交通票券 / Tickets** — JR Kyushu Rail Pass, SUNQ Pass and other transport
+    passes, with a calculator to check whether a pass is worth it for the
+    places you plan to visit.
+  - **上網 / eSIM & SIM** — eSIM vs. physical SIM comparison for a 6-day trip,
+    with data plans, approximate prices, where to buy, QR-code activation,
+    airport pickup, and how to check whether your phone supports eSIM.
 
 Every food and spot entry includes transport from Hakata and a Google Maps
 route link.
@@ -84,11 +107,15 @@ css/
                       filters, passes / coupons)
   maplibre.css        MapLibre vendor CSS, extracted unchanged — do not edit
 js/
-  app.js              Main programme: tab switching, slim sticky tabbar
-                      hide-on-scroll, food / spot / souvenir / chain-store
-                      filters and cards, pass calculator, prefecture-map
-                      selection (selectPref) and map init (initMap).
-                      Data arrays: SPOTS, FOODS, COUPONS, CHAINS, OMIYAGE
+  app.js              Main programme: two-level navigation (5 groups, 13 pages),
+                      site-wide search (SYN synonyms + INDEX, Ctrl/⌘+K),
+                      slim sticky tabbar hide-on-scroll, food / spot /
+                      souvenir / chain-store / fun filters and cards, pass
+                      calculator, prefecture-map selection (selectPref) and
+                      map init (initMap).
+                      Data arrays: SPOTS, FOODS, COUPONS, CHAINS, OMIYAGE,
+                      ACTS (fun / night / rainy cards share one array,
+                      filtered by category)
   map-helpers.js      Map helpers, extracted unchanged: mountMap /
                       mountPlaceListMap (interactive map + list linking),
                       Google Maps links, static-map URL builder

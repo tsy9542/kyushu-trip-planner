@@ -1,21 +1,26 @@
-/* ---------- 福岡旅行規劃工具：主程式 ----------
-   由匯出檔解出，程式內容原封不動，只加了檔案說明與各段註解。
-   載入順序：js/maplibre.js → js/map-helpers.js → 本檔。
-   本檔負責：分頁切換、細導覽列捲動隱藏、美食／景點／伴手禮篩選與卡片、
-   票券試算、九州縣市地圖點選（selectPref）與互動地圖初始化（initMap）。
-   地圖本身由 js/map-helpers.js 的 mountPlaceListMap 掛載，
-   清單與地圖圖標的互相定位也在那裡處理。 */
-
 /* ---------- tabs ---------- */
 var tabs=document.querySelectorAll('.tab');
+var gtabs=document.querySelectorAll('.gtab');
+function syncGroup(group){
+  gtabs.forEach(function(g){g.setAttribute('aria-selected',g.dataset.group===group?'true':'false');});
+  tabs.forEach(function(t){t.classList.toggle('hidden-group',t.dataset.group!==group);});
+}
 tabs.forEach(function(t){t.addEventListener('click',function(){
   tabs.forEach(function(x){x.setAttribute('aria-selected','false')});
   t.setAttribute('aria-selected','true');
+  syncGroup(t.dataset.group);
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
   document.getElementById('page-'+t.dataset.page).classList.add('active');
   window.scrollTo({top:0});
   if(t.dataset.page==='map'){initMap();}
 });});
+gtabs.forEach(function(g){g.addEventListener('click',function(){
+  var active=document.querySelector('.tab[aria-selected="true"]');
+  if(active&&active.dataset.group===g.dataset.group){syncGroup(g.dataset.group);return;}
+  var first=document.querySelector('.tab[data-group="'+g.dataset.group+'"]');
+  if(first)first.click();
+});});
+syncGroup('home');
 function goPage(name){document.querySelector('.tab[data-page="'+name+'"]').click();}
 
 /* ---------- slim tab bar: hide on scroll down, show on scroll up ---------- */
@@ -41,8 +46,6 @@ var HAKATA={lat:33.59035,lng:130.42068};
 function gSearch(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
 function gDir(dest){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('博多駅 福岡')+'&destination='+encodeURIComponent(dest)+'&travelmode=transit';}
 
-/* ---------- 資料：景點 ----------
-   48 個景點，含 16 個小眾私房景點；每筆有縣市、分類、車程、座標、交通說明。 */
 var SPOTS=[
  {n:'Canal City 博多',pref:'福岡',area:'博多・住吉',cats:['shopping','anime'],type:'shop',mins:10,lat:33.5897,lng:130.4109,d:'飯店正對面的大型商場，運河水舞秀、拉麵競技場、無印・UNIQLO 齊全，雨天備案首選。',t:'<b>步行</b>：飯店出門即達；博多站步行約 10 分'},
  {n:'博多站 AMU PLAZA・博多阪急',pref:'福岡',area:'博多站',cats:['shopping','anime','food'],type:'shop',mins:5,lat:33.5896,lng:130.4202,d:'車站共構商場：阪急百貨、東急手創、ANIME樓層、博多拉麵街道與伴手禮街都在這，轉車空檔就能逛。',t:'<b>地鐵／JR</b>：博多站直結；飯店步行約 12 分'},
@@ -96,8 +99,6 @@ var SPOTS=[
 /* fix Nagasaki glover coords */
 SPOTS.forEach(function(s){if(s.lat2){s.lat=s.lat2;s.lng=s.lng2;delete s.lat2;delete s.lng2;}});
 
-/* ---------- 資料：美食 ----------
-   拉麵、鍋物、海鮮、燒肉、居酒屋、酒吧、甜點；附 Tabelog 分數／百名店與網友激推品項。 */
 var FOODS=[
  {n:'Akariya（2/24 全員聚餐）',cat:'local',area:'博多區',mins:10,d:'2/24 晚餐聚餐地點，11 人請提前訂位確認大桌／包廂。從飯店步行或短程計程車可達。',t:'飯店出發步行約 15 分／計程車約 5 分',fixed:true},
  {n:'博多一双 博多駅東本店',cat:'ramen',area:'博多站東',mins:8,score:'3.72',b100:'拉麵 WEST 百名店 2025',d:'泡系豚骨的代表，湯頭濃郁帶細緻泡沫，博多站走路可達，自由日午餐首選。',must:'豚骨拉麵＋替玉、餃子',t:'博多站筑紫口步行約 8 分'},
@@ -157,7 +158,6 @@ var FOODS=[
  {n:'おいしい氷屋 天神南店',cat:'dessert_ice',cats:['dessert_ice'],area:'天神南',mins:16,d:'製冰公司直營的綿密刨冰，二月有草莓季口味；吃完拉麵來一碗剛好解膩。',must:'甘王草莓刨冰、抹茶刨冰',t:'西鐵天神站步行約 2 分'}
 ];
 
-/* ---------- 資料：購物優惠券 ---------- */
 var COUPONS=[
  {n:'唐吉訶德（驚安殿堂）',big:'免稅＋5%／7%',d:'含稅滿 ¥11,000 折 5%、滿 ¥33,000 折 7%，再疊加退稅。官方券頁開啟即用、免下載 App，但不可與 majica 優惠併用，且不收截圖。福岡有中洲店、天神店，深夜補貨最方便。',link:'https://watabi.org/articles/japan-discount-coupons-guide',lt:'開啟領券說明頁'},
  {n:'Bic Camera',big:'免稅＋最高 7%',d:'家電・相機・手錶・玩具折 7%，藥品・化妝品・食品・日用品折 5%，日本清酒折 3%（部分品牌除外）。現行券效期至 2027/4/30，博多站旁就有門市。',link:'https://watabi.org/articles/japan-discount-coupons-guide',lt:'開啟領券說明頁'},
@@ -167,8 +167,6 @@ var COUPONS=[
  {n:'百貨公司旅客優待卡',big:'免稅＋約 5%',d:'博多阪急、岩田屋三越、大丸福岡天神等百貨，服務台憑護照可領訪日旅客優待卡（常見 5%），與退稅併用；精品專櫃多半除外，結帳前先出示詢問。',link:'https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E9%98%AA%E6%80%A5',lt:'博多阪急地圖'}
 ];
 
-/* ---------- 資料：連鎖店・期間限定 ----------
-   連鎖店、超商、便宜超市、百貨、ANIME／IP 聯名店、女僕咖啡廳與期間限定活動。 */
 var CHAINS=[
  {n:'松屋 Matsuya',cat:'foodchain',area:'博多站・天神 多家分店',mins:8,d:'牛丼三巨頭之一，定食與早餐最強：味噌湯免費、早餐定食便宜又有菜。食券機有多國語言，半夜多家分店照常營業，是長程日回來後的保底晚餐。',must:'牛めし＋生野菜套餐、早餐的燒魚定食；期間限定的限定丼常在 X 上被討論',tip:'價格：約 ¥500–900／人；食券機先買票再入座'},
  {n:'すき家 Sukiya',cat:'foodchain',area:'博多站・天神 多家分店',mins:8,d:'分店密度最高、品項最花俏的牛丼連鎖：起司牛丼、蔥溫玉牛丼與季節限定丼輪替快，深夜與清晨都有店開著。',must:'起司牛丼、蔥玉牛丼；限定聯名丼出現時先點再說',tip:'價格：約 ¥500–1,000／人；可刷卡與行動支付'},
@@ -205,7 +203,6 @@ var CHAINS=[
  {n:'超商週替限定＋IP 聯名零食',cat:'limited',area:'7-Eleven・LAWSON・FamilyMart 各店',mins:3,d:'最容易漏掉的期間限定其實在超商：每週新品、IP 聯名包裝零食與一番賞常在超商首發，熱門款兩三天就消失。每天回飯店前逛一家，輪流逛三家，成本最低的尋寶行程。',must:'聯名包裝先拍照比價再買；一番賞先看剩餘獎項再抽',tip:'新品多在週二換檔，這趟會遇到 2/23 前後的新檔',limited:'每週換檔'}
 ];
 
-/* ---------- 資料：伴手禮 ---------- */
 var OMIYAGE=[
  {n:'博多通りもん（博多通饅頭）',cat:'sweet',price:'6 個 ¥1,000／12 個 ¥2,000',life:'常溫約 3–4 週',where:'博多站 MING・DEITOS、機場（國內線＆國際線免稅店都有）',d:'明月堂的牛奶白豆沙饅頭，日本人心中「福岡＝通饅頭」的國民伴手禮，濕潤高雅、不甜膩，送長輩最安全。',must:'買 12 個入最划算；機場免稅店是免稅價'},
  {n:'名菓ひよ子（小雞饅頭）',cat:'sweet',price:'5 個 ¥994／10 個 ¥1,620',life:'常溫約 21 天',where:'博多站吉野堂、機場',d:'吉野堂的造型小雞饅頭，黃豆餡香氣足；博多站有 1 號、2 號店不用怕買不到。',must:'經典原味；季節限定口味看到可加買'},
@@ -272,7 +269,9 @@ function chainCard(c){
    +'<div class="links"><a class="btn sm ghost" target="_blank" rel="noopener" href="'+gDir(c.n+' 福岡')+'">Google 路線</a>'
    +'<a class="btn sm ghost" target="_blank" rel="noopener" href="'+gSearch(c.n+' 福岡')+'">地圖位置</a></div></article>';
 }
-document.getElementById('chainCards').innerHTML=CHAINS.map(chainCard).join('');
+document.getElementById('chainCards').innerHTML=CHAINS.filter(function(c){return c.cat!=='limited';}).map(chainCard).join('');
+document.getElementById('limitedCards').innerHTML=CHAINS.filter(function(c){return c.cat==='limited'||c.limited;}).map(chainCard).join('');
+document.getElementById('limitedCount').textContent='共 '+CHAINS.filter(function(c){return c.cat==='limited'||c.limited;}).length+' 項有期限的項目（含常設店的限定商品與特典，檔期以官方公告為準）';
 function applyChainFilter(f){
   var shown=0;
   document.querySelectorAll('#chainCards .card').forEach(function(card){
@@ -290,6 +289,77 @@ document.querySelectorAll('.chain-chip').forEach(function(ch){
   });
 });
 applyChainFilter('all');
+
+/* fun (karaoke / sento / live / market / cinema / night / rainy) render + filter */
+var ACTS=[
+ {n:'JOYSOUND 博多口駅前店',cat:'karaoke',area:'博多站博多口 步行 3 分',mins:6,d:'對海外旅客最友善的一家：官方海外 MEMBER PASS 出示畫面（截圖可）就是會員價，免註冊、免裝 App。營業 11:00–翌 6:00，點歌平板可切繁體中文。',must:'出發前先存好海外 Pass 頁面；中文歌與動畫歌用 JOYSOUND 找最快',tip:'深夜入場與點酒可能驗護照年齡；價格依店鋪價目表'},
+ {n:'カラオケまねきねこ 天神大名店',cat:'karaoke',area:'天神・大名（24 小時）',mins:16,d:'全店會員制的人氣連鎖，同行一位代表用護照就能在櫃檯入會。多數店可自帶食物飲料，買超商炸物進去配歌剛好。',must:'平日晚間 2 小時含飲料約 ¥1,691／人（會員試算）；早晨時段更便宜',tip:'一人一杯 ¥451 起；會員 App 全國通用'},
+ {n:'カラオケ館 天神本店',cat:'karaoke',area:'天神（至翌 6:00，週六至翌 8:00）',mins:16,d:'機種最齊的旗艦級店舖，JOYSOUND 與 DAM 新機任選。App 會員免費註冊，會員價約為一般價的 75 折。',must:'平日白天會員 ¥240／30 分，先裝 App 再進店最划算',tip:'一杯飲料 ¥470 起；First Class 包廂需加價'},
+ {n:'ビッグエコー Big Echo 博多站周邊店',cat:'karaoke',area:'博多站 筑紫口・博多口 多店',mins:6,d:'DAM 直營連鎖，博多站兩側都有分店，臨時起意走路就到。常有動畫與藝人聯名包廂，App 會員可累積點數。',must:'先查當期聯名包廂；會員 ¥360／30 分起（西中洲本店晚間例）',tip:'出發前先裝官方 App 註冊會員'},
+ {n:'ジャンカラ Jankara 天神店',cat:'karaoke',area:'天神（24 小時）',mins:16,d:'軟性飲料喝到飽直接含在室料裡，深夜總價常是五家中最便宜。Web 可先查空室與預約，不用現場碰運氣。',must:'夜間フリータイム會員約 ¥1,490 起，唱整晚選這個',tip:'平日夜間會員 ¥390／30 分、一般 ¥470／30 分（飲料吧含價）'},
+ {n:'鶴亀湯',cat:'sento',area:'博多・住吉（飯店同區）',mins:5,d:'離飯店最近的社區錢湯，就在住吉一帶，走路去泡個湯再回飯店睡覺剛好。老派浴場氛圍，泡完在販賣機買瓶牛奶是標準收尾。',must:'大人 ¥550；15:00–23:30',tip:'週日公休——2/21 去不了，排 2/20、2/22、2/24 晚上；毛巾與盥洗用品自備或現場買',limited:'週日休'},
+ {n:'本庄湯',cat:'sento',area:'天神・今泉',mins:16,d:'天神逛街區裡的人氣錢湯，評價高、在地人愛用，逛完 PARCO 與百貨走過來泡湯，動線很順。',must:'大人 ¥550；16:00–24:00，是市區開最晚的錢湯之一',tip:'週三公休——2/24 去不了；天神日排 2/21 或 2/23 晚上',limited:'週三休'},
+ {n:'大徳湯',cat:'sento',area:'博多・千代',mins:14,d:'博多區的老字號錢湯，有氣泡浴與電氣浴等傳統設備，從博多站搭車一小段就到，觀光客少、氣氛在地。',must:'大人 ¥550；15:00–24:00',tip:'週一公休——2/22 團體遊當晚去不了，改排其他晚上',limited:'週一休'},
+ {n:'みなと温泉 波葉の湯',cat:'sento',area:'Bayside Place 博多',mins:18,d:'博多灣邊的天然溫泉大眾湯，有露天與岩盤浴，是万葉の湯閉館後市區最方便的大型溫浴。看完 Marine Messe 的 Live 走過來剛好。',must:'大人約 ¥1,000–1,150；10:00–23:00（受付至 22:15）',tip:'毛巾等備品齊全可空手去；與平井大演唱會同區可連排'},
+ {n:'博多天然温泉 八百治の湯',cat:'sento',area:'博多站博多口 步行 5 分',mins:7,d:'車站旁旅館附設的天然溫泉，早、午分段營業到 24:00，長程日回博多站後直接泡湯解疲勞，不用再轉車。',must:'平日 ¥1,200／土日祝 ¥1,400（入湯稅另計）；6:30–9:30、12:00–24:00',tip:'最後一天離開前想泡湯選這家最近'},
+ {n:'照葉スパリゾート Teruha Spa Resort',cat:'sento',area:'東區・Island City',mins:30,d:'九州數一數二大的溫浴度假設施：多種浴池、岩盤浴、漫畫與休息區可以待大半天，雨天或放空日的一日型備案。',must:'從博多・天神有接駁或巴士路線，先查官方交通頁',tip:'設施大、人多，週末建議早去；館內餐飲與休息區齊全'},
+ {n:'SIRUP at Zepp Fukuoka（2/20）',cat:'live',area:'唐人町・地行濱',mins:30,d:'抵達日當晚的 R&B／Soul 人氣歌手專場，Zepp 是福岡最具代表性的大型 Live House（約 1,500 人）。',must:'18:00 開演；站席 ¥8,800、2F 指定席 ¥9,900',tip:'已開賣，先在官方管道確認海外購票方式',limited:'2/20 限定'},
+ {n:'平井大 at Marine Messe（2/20–2/21）',cat:'live',area:'博多碼頭',mins:18,d:'連唱兩天的大場館演唱會，夏威夷風格的療癒系現場，情侶與輕鬆派團員會愛。場館旁就是 Bayside，散場可接溫泉或宵夜。',must:'16:00 開演；¥11,000',tip:'一般販售 2026/12/5 起，熱門週六場先搶',limited:'2/20–2/21'},
+ {n:'UNICORN at 福岡 Sunpalace（2/23）',cat:'live',area:'博多碼頭',mins:18,d:'祝日夜晚的老牌樂團專場，Sunpalace 是福岡經典的音樂廳場地，座席場不用站整晚。',must:'18:00 開演；¥9,500',tip:'白天排長程的人注意回程時間，提早回市區',limited:'2/23 限定'},
+ {n:'天神 Live House 巡禮：DRUM LOGOS・BEAT STATION・DRUM Be-1',cat:'live',area:'天神・大名・親不孝通',mins:16,d:'福岡獨立音樂的心臟地帶，三家步行可互相抵達。2/20 有 Billyrrom（LOGOS）、kurayamisaka（BEAT STATION），2/21 有 the band apart（BEAT STATION），小場次會陸續公布。',must:'出發前一週刷各場館月間行程表，挑當晚最想看的一場',tip:'站席入場多另付飲料費約 ¥600；按整理號入場'},
+ {n:'柳橋連合市場',cat:'market',area:'中央區春吉（渡邊通站步行約 4 分）',mins:14,d:'有「博多的台所」之稱的老市場，約 120 公尺的拱廊裡擠滿鮮魚、明太子、漬物與食堂，早上來吃海鮮丼與市場早餐最對味，拱廊有頂、下小雨也能逛。',must:'食堂的海鮮丼、現炸練物、明太子試吃比價',tip:'8:00–18:00（各店不一）；週日與祝日公休，2/21、2/23 去不了，排 2/20 早上或平日',limited:'日祝休'},
+ {n:'唐戶市場（下關）',cat:'market',area:'門司港對岸・下關',mins:80,d:'週末限定的河豚與海鮮攤市集：週五、六有「活きいき馬関街」，週日與祝日攤位最盛。可以現買握壽司與炸物到海邊吃，與門司港排同一天最順。',must:'這趟 2/21（日）或 2/23（祝）去最熱鬧；從門司港搭船 5 分',tip:'熱門攤中午前就賣完，早上先去市場再逛門司港'},
+ {n:'旦過市場（小倉）',cat:'market',area:'北九州・小倉',mins:55,d:'北九州的台所，百年老市場的拱廊商店街，大學丼與在地小吃有名。排小倉城那天順路吃午餐剛好。',must:'市場內小吃邊走邊吃，先查各店公休',tip:'與小倉城、門司港可排同一日北九州線'},
+ {n:'週末市集雷達：護國神社蚤の市・天神一帶 Marche',cat:'market',area:'六本松・天神（依檔期）',mins:20,d:'福岡的週末市集多為不定期檔期制：護國神社蚤の市（古物與手作）、公園與商場前的 Marche 農夫市集都值得碰運氣。出發前查「福岡 蚤の市 2027年2月」「福岡 マルシェ」與各場地官網，有對上日期就排進那天的上午。',must:'蚤の市要帶現金與環保袋，好貨都在開展第一小時',tip:'檔期未公布前先列入雷達，不要為未確認的市集改大行程',limited:'檔期制'},
+ {n:'United Cinemas Canal City 13',cat:'cinema',area:'Canal City 博多 4F（飯店對面）',mins:3,d:'離飯店最近的大型影城，13 廳有 IMAX 雷射、4DX 與 ScreenX，晚上回飯店前看一場晚場最方便。',must:'大片選 IMAX 或 4DX 廳；先在官網查字幕版場次',tip:'一般 ¥2,000；IMAX 加價約 ¥700、4DX 約 ¥1,000 起（以官網為準）'},
+ {n:'T・ジョイ博多',cat:'cinema',area:'JR 博多 City 直結',mins:6,d:'博多站直結的影城，有 Dolby Cinema 廳，動畫電影與話題作的場次多，轉車空檔或雨天躲進來看一場剛好。',must:'動畫劇場版常有入場特典，先查官網公告',tip:'特典數量有限，首週場次先預約劃位'},
+ {n:'TOHO Cinemas 天神・Solaria 館',cat:'cinema',area:'天神 Solaria Plaza 7F',mins:15,d:'天神逛街正中心的影城，逛完百貨直接上樓看電影，晚場結束還接得上宵夜與地鐵。',must:'先查 TOHO 的優惠日（每月 1 日等）與晚場優惠',tip:'日片多為日文字幕或無字幕，看不懂日文先選洋片字幕版'},
+ {n:'kino cinema 天神・KBC Cinema',cat:'cinema',area:'天神・警固一帶',mins:17,d:'迷你戲院路線：藝術片、獨立電影與動畫小品的選片比大型影城更刁，影迷組的私房行程。',must:'出發前查兩館的月間節目表，常有經典重映',tip:'座位少，熱門場次先線上劃位'},
+ {n:'中洲屋台＋那珂川河畔（深夜版）',cat:'night',area:'中洲',mins:12,d:'福岡夜晚的代名詞：約百攤屋台沿那珂川點燈，拉麵、餃子、關東煮配河岸夜景。11 人請分攤到不同攤，吃完沿河散步到春吉橋拍照。',must:'18:00 起陸續開攤到凌晨 1–2 點；先看價目表再入座（市府規定要明碼標價）',tip:'多為現金支付；雨天與強風日可能休息'},
+ {n:'福岡塔夜景',cat:'night',area:'百道濱',mins:30,d:'展望台開到 22:00，234 公尺高空看博多灣與市區燈火，二月有季節點燈。與福岡市博物館、海濱散步排同區。',must:'日落前半小時上塔，一次收夕陽與夜景',tip:'風大日展望台可能調整營業，先查官網'},
+ {n:'那珂川夜間遊船 River Cruise',cat:'night',area:'中洲・天神中央公園旁乘船',mins:14,d:'約 30 分的河上夜遊，從水面看屋台燈火與中洲霓虹，是散步之外的另一種夜景打開方式。',must:'先查當日班次與天候，熱門時段先預約',tip:'冬季河面風大，保暖外套必備'},
+ {n:'福岡 Open Top Bus 夜景路線',cat:'night',area:'市役所前發車',mins:16,d:'約 80 分的敞篷巴士夜景行程，經博多站、Bayside、PayPay 巨蛋到福岡塔，還會上都市高速看夜景，懶人式夜遊。',must:'先在官網預約座位，熱門日容易滿席',tip:'二月夜間風冷，坐上層要穿夠保暖'},
+ {n:'唐吉訶德中洲店＋一蘭本社總本店（深夜補給線）',cat:'night',area:'中洲',mins:12,d:'深夜最後一站：唐吉營業到深夜可補貨掃零食，一蘭總本店在中洲、營業時間長，吃完拉麵走回飯店剛好結束一天。',must:'唐吉先湊折扣門檻再結帳（見購物券分頁）',tip:'深夜時段熱門拉麵仍可能排隊，抓 30 分彈性'},
+ {n:'MAPPA EXPO 15th Anniversary（福岡亞洲美術館）',cat:'rainy',area:'中洲川端・Riverain 7–8F',mins:12,d:'這趟雨天備案的第一名：MAPPA 15 週年大展福岡場（1/30–3/28），鏈鋸人、巨人、咒術的原畫與立體展示，前期展到 3/2。地鐵中洲川端站直通，下雨完全不用撐傘。',must:'一般前賣 ¥2,000（當日 ¥2,200）；週五、六開到 20:00 適合晚場',tip:'週三休館——2/24 不能去；周邊商品區熱門品項先買',limited:'至 3/28',ref:'https://expo.mappa.co.jp/'},
+ {n:'福岡市美術館（大濠公園）',cat:'rainy',area:'大濠公園',mins:20,d:'前川國男設計的經典美術館，收藏展展到 2027/3/31：達利、巴斯奇亞、草間彌生南瓜都在這。雨天在大濠公園散步改成館內慢逛。',must:'常設收藏 ¥200 級的親民票價，特展另計',tip:'週一休館——2/22 去不了'},
+ {n:'福岡市博物館（百道濱）',cat:'rainy',area:'百道濱・福岡塔旁',mins:30,d:'國寶金印「漢委奴國王」常設展示，福岡與東亞交流史一次看懂。可與福岡塔排同一區，雨天晴天都成立。',must:'常設展票價親民，先查特展檔期',tip:'週一休館——2/22 去不了'},
+ {n:'teamLab Forest 福岡',cat:'rainy',area:'BOSS E・ZO FUKUOKA 5F（PayPay 巨蛋旁）',mins:30,d:'全室內的沉浸式數位藝術：捕捉收集的森林要用 App 抓動物，運動森林可以跳與爬，是下雨天最有活力的選項。',must:'先在官網預約入場時段，熱門日當天買不到',tip:'穿好活動的鞋，裙裝玩運動區不方便'},
+ {n:'福岡市科學館（六本松）',cat:'rainy',area:'六本松',mins:22,d:'互動科學展品與天象儀，展示室和天象儀各 ¥510，大人也能玩半天。六本松一帶有蔦屋書店與咖啡店可接著逛。',must:'天象儀場次先查時刻表，熱門節目先劃位',tip:'休館日多為週二，2/23 祝日行程先查官網'},
+ {n:'Marine World 海之中道 水族館',cat:'rainy',area:'海之中道',mins:40,d:'九州海洋生物為主的大型水族館，海豚秀與沙丁魚風暴是招牌；與海之中道公園同區，雨勢不大時可連排。',must:'先查表演時刻表安排入館時間',tip:'從博多站搭 JR 香椎線直達海ノ中道站'}
+];
+var FUNLABEL={karaoke:'Karaoke',sento:'錢湯・大眾湯',live:'Live・音樂祭',market:'市集・市場',cinema:'電影院',night:'深夜夜遊',rainy:'雨天備案'};
+function funCard(c){
+  return '<article class="card" data-gcat="'+c.cat+'"><div class="head"><h3>'+c.n+'</h3><span class="area">'+c.area+'</span></div>'
+   +'<div><span class="tag">'+FUNLABEL[c.cat]+'</span>'+(c.limited?'<span class="tag rose">'+c.limited+'</span>':'')+'</div>'
+   +'<p class="desc">'+c.d+'</p>'
+   +(c.must?'<div class="must">重點：'+c.must+'</div>':'')
+   +(c.tip?'<div class="trans">'+c.tip+'<br>從博多約 '+c.mins+' 分</div>':'<div class="trans">從博多約 '+c.mins+' 分</div>')
+   +socialRow(c.n.replace(/（.*?）/g,'').replace(/ at .*/,'').replace(/：.*/,'').replace(/＋.*/,'').replace(/・.*/,'')||c.n,c.ref)
+   +'<div class="links"><a class="btn sm ghost" target="_blank" rel="noopener" href="'+gDir(c.n+' 福岡')+'">Google 路線</a>'
+   +'<a class="btn sm ghost" target="_blank" rel="noopener" href="'+gSearch(c.n+' 福岡')+'">地圖位置</a></div></article>';
+}
+document.getElementById('funCards').innerHTML=ACTS.filter(function(c){return ['karaoke','sento','live','market','cinema'].indexOf(c.cat)>=0;}).map(funCard).join('');
+document.getElementById('nightCards').innerHTML=ACTS.filter(function(c){return c.cat==='night';}).map(funCard).join('');
+document.getElementById('nightCount').textContent='共 '+ACTS.filter(function(c){return c.cat==='night';}).length+' 個深夜去處';
+document.getElementById('rainyCards').innerHTML=ACTS.filter(function(c){return c.cat==='rainy';}).map(funCard).join('');
+document.getElementById('rainyCount').textContent='共 '+ACTS.filter(function(c){return c.cat==='rainy';}).length+' 個室內備案';
+function applyFunFilter(f){
+  var shown=0;
+  document.querySelectorAll('#funCards .card').forEach(function(card){
+    var ok=(f==='all'||card.dataset.gcat===f);
+    card.classList.toggle('hidden',!ok); if(ok)shown++;
+  });
+  document.getElementById('funCount').textContent=(f==='all'?'全部共 ':'此分類共 ')+shown+' 項';
+  document.getElementById('funEmpty').classList.toggle('hidden',shown>0);
+}
+document.querySelectorAll('.fun-chip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    document.querySelectorAll('.fun-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    ch.setAttribute('aria-pressed','true');
+    applyFunFilter(ch.dataset.g);
+  });
+});
+applyFunFilter('all');
 
 document.getElementById('couponGrid').innerHTML=COUPONS.map(function(c){
   return '<div class="coupon"><h3>'+c.n+'</h3><div class="big">'+c.big+'</div><p class="desc" style="font-size:.9rem">'+c.d+'</p><a class="btn sm" target="_blank" rel="noopener" href="'+c.link+'">'+c.lt+'</a></div>';
@@ -431,3 +501,188 @@ document.querySelectorAll('#kyushuMap .pref-g').forEach(function(g){
   g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPref(g.dataset.pref);}});
 });
 document.getElementById('prefAllBtn').addEventListener('click',function(){selectPref('all');});
+
+/* ---------- 全站檢索（標題右邊區塊）：搜尋所有分頁的卡片與章節，點結果直接跳頁定位 ---------- */
+(function(){
+  var input=document.getElementById('siteSearchInput');
+  var box=document.getElementById('searchResults');
+  var clearBtn=document.getElementById('siteSearchClear');
+  var wrap=document.getElementById('siteSearch');
+  if(!input||!box)return;
+  var PAGE_LABELS={home:'總覽・每日安排',map:'九州地圖探索',food:'美食（Tabelog）',spots:'景點篩選',pass:'交通票券',sim:'上網 eSIM／SIM 卡',coupon:'購物優惠券',chains:'連鎖店・生活購物',limited:'期間限定',fun:'娛樂',night:'深夜夜遊',rainy:'雨天備案',omiyage:'伴手禮'};
+  function sNorm(s){return String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/'/g,'').replace(/[・·]/g,' ').replace(/\s+/g,' ').trim();}
+  function snippet(s,n){s=String(s||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n)+'…':s;}
+  /* 中英日同義詞：打 coffee 也找得到「咖啡」、打 sukia 也找得到「すき家」 */
+  var SYN=[['coffee','咖啡','cafe','カフェ','喫茶'],['ramen','拉麵','ラーメン','らーめん'],['sukiya','すき家'],['matsuya','松屋'],['yoshinoya','吉野家'],['chiikawa','吉伊卡哇','ちいかわ'],['pokemon','寶可夢','ポケモン','皮卡丘'],['animate','安利美特','アニメイト'],['karaoke','卡拉ok','カラオケ','ktv','唱歌'],['sento','錢湯','銭湯','大眾湯','泡湯'],['onsen','溫泉','温泉','大眾湯'],['esim','sim卡','上網','網卡'],['daiso','大創','ダイソー'],['yodobashi','ヨドバシ'],['biccamera','ビックカメラ'],['donki','唐吉訶德','ドンキ','donquijote'],['maid','女僕','メイド'],['live','演唱會','livehouse','音樂祭'],['market','市集','市場','マルシェ'],['cinema','電影院','電影','映画'],['museum','美術館','博物館','展覽']];
+  function expansions(term){
+    var out=[term];
+    SYN.forEach(function(g){if(g.indexOf(term)>=0){g.forEach(function(x){if(out.indexOf(x)<0)out.push(x);});}});
+    return out;
+  }
+  /* ----- 建立索引：資料陣列（卡片）＋ 靜態章節 ----- */
+  var INDEX=[];var seen={};
+  function addEntry(title,page,snip,extra,targetTitle){
+    title=String(title||'').trim();if(!title)return;
+    var key=page+'|'+sNorm(title);if(seen[key])return;seen[key]=1;
+    INDEX.push({title:title,page:page,snip:snippet(snip,110),hay:sNorm(title+' '+(extra||'')+' '+snip),targetTitle:targetTitle||title});
+  }
+  SPOTS.forEach(function(s){addEntry(s.n,'spots',s.d,s.pref+' '+s.area+' '+(s.cats||[]).join(' ')+' '+s.t);});
+  FOODS.forEach(function(f){addEntry(f.n,'food',f.d,f.area+' '+(f.must||'')+' '+f.t);});
+  CHAINS.forEach(function(c){addEntry(c.n,c.cat==='limited'?'limited':'chains',c.d,c.area+' '+(CHAINLABEL[c.cat]||'')+' '+(c.must||'')+' '+(c.tip||''));});
+  ACTS.forEach(function(c){addEntry(c.n,c.cat==='night'?'night':(c.cat==='rainy'?'rainy':'fun'),c.d,c.area+' '+(FUNLABEL[c.cat]||'')+' '+(c.must||'')+' '+(c.tip||''));});
+  OMIYAGE.forEach(function(o){addEntry(o.n,'omiyage',o.d,o.price+' '+o.where+' '+(o.must||''));});
+  COUPONS.forEach(function(c){addEntry(c.n,'coupon',c.d,c.big);});
+  document.querySelectorAll('.page').forEach(function(pg){
+    var page=pg.id.replace('page-','');
+    pg.querySelectorAll('section.block').forEach(function(sec){
+      var h=sec.querySelector('h2');if(!h)return;
+      var firstP=sec.querySelector('p');
+      addEntry(h.textContent,page,firstP?firstP.textContent:sec.textContent,'章節 '+h.textContent,h.textContent);
+    });
+    pg.querySelectorAll('.fcard').forEach(function(fc){
+      var v=fc.querySelector('.v');if(!v)return;
+      addEntry(v.textContent,page,fc.textContent,'',v.textContent);
+    });
+  });
+  document.querySelectorAll('#page-home .day').forEach(function(d){
+    var b=d.querySelector('b');if(!b)return;
+    addEntry(b.textContent,'home',d.textContent,'每日安排 行程',b.textContent);
+  });
+  /* 站外已知查詢：站內還沒收錄成卡片、但使用者常查的連鎖品牌 */
+  var KNOWN_EXT=[
+    {keys:['tully','タリーズ'],title:"Tully's Coffee",desc:'站內尚未收錄成推薦卡片。福岡有 Tully’s Coffee 分店，點此直接用 Google Maps 查看博多・天神一帶的分店、營業時間與路線。'}
+  ];
+  function search(q){
+    var qn=sNorm(q);if(!qn)return{list:[],ext:[]};
+    var terms=qn.split(' ').filter(function(x){return x;});
+    var scored=[];
+    INDEX.forEach(function(e){
+      var score=0,ok=true;
+      terms.forEach(function(term){
+        var exps=expansions(term);var best=0;
+        exps.forEach(function(x){
+          if(sNorm(e.title).indexOf(x)>=0)best=Math.max(best,10);
+          else if(e.hay.indexOf(x)>=0)best=Math.max(best,3);
+        });
+        if(best===0)ok=false;else score+=best;
+      });
+      if(ok)scored.push({e:e,score:score});
+    });
+    scored.sort(function(a,b){return b.score-a.score||a.e.title.length-b.e.title.length;});
+    var ext=[];
+    KNOWN_EXT.forEach(function(k){
+      var hit=k.keys.some(function(key){return qn.indexOf(sNorm(key))>=0;});
+      if(hit)ext.push(k);
+    });
+    return{list:scored.slice(0,12).map(function(x){return x.e;}),ext:ext,total:scored.length};
+  }
+  /* ----- 跳頁＋定位 ----- */
+  function resetFiltersFor(page){
+    try{
+      if(page==='food'){document.querySelectorAll('.food-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f==='all'?'true':'false');});applyFoodFilter('all');}
+      if(page==='chains'){document.querySelectorAll('.chain-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.h==='all'?'true':'false');});applyChainFilter('all');}
+      if(page==='fun'){document.querySelectorAll('.fun-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g==='all'?'true':'false');});applyFunFilter('all');}
+      if(page==='omiyage'){document.querySelectorAll('.omi-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.o==='all'?'true':'false');});document.querySelectorAll('#omiCards .card').forEach(function(c){c.classList.remove('hidden');});}
+      if(page==='spots'){activeCats.clear();document.querySelectorAll('#catFilters .chip').forEach(function(x){x.setAttribute('aria-pressed','false');});document.getElementById('prefSelect').value='all';document.getElementById('timeSelect').value='999';document.getElementById('spotSearch').value='';renderSpots();}
+    }catch(err){}
+  }
+  function headingOf(el){
+    var h=el.querySelector('h3,h2,.v,b');return h?h.textContent:'';
+  }
+  function findTarget(entry){
+    var pg=document.getElementById('page-'+entry.page);if(!pg)return null;
+    var nt=sNorm(entry.targetTitle);if(!nt)return null;
+    var cands=pg.querySelectorAll('.card,.day,.fcard,.coupon,section.block');
+    var fallback=null,bestText=null;
+    for(var i=0;i<cands.length;i++){
+      var el=cands[i];var hn=sNorm(headingOf(el));
+      if(hn&&(hn.indexOf(nt)>=0||nt.indexOf(hn)>=0))return el;
+      if(!fallback&&sNorm(el.textContent).indexOf(nt)>=0)fallback=el;
+      if(sNorm(el.textContent).indexOf(nt)>=0&&(!bestText||el.textContent.length<bestText.textContent.length))bestText=el;
+    }
+    return bestText||fallback||pg.querySelector('section.block');
+  }
+  function jump(entry){
+    closeBox();
+    resetFiltersFor(entry.page);
+    goPage(entry.page);
+    setTimeout(function(){
+      var el=findTarget(entry);
+      if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('search-flash');void el.offsetWidth;el.classList.add('search-flash');setTimeout(function(){el.classList.remove('search-flash');},2500);}
+    },80);
+  }
+  /* ----- 結果下拉 ----- */
+  var currentItems=[];var activeIdx=-1;
+  function closeBox(){box.hidden=true;input.setAttribute('aria-expanded','false');activeIdx=-1;currentItems=[];}
+  function openBox(){box.hidden=false;input.setAttribute('aria-expanded','true');}
+  function makeItem(item,idx){
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='search-item';btn.setAttribute('role','option');btn.id='searchOpt'+idx;
+    var top=document.createElement('span');top.className='search-item-top';
+    var t=document.createElement('span');t.className='search-item-title';t.textContent=item.title;
+    var pg=document.createElement('span');pg.className='search-item-page'+(item.ext?' ext':'');pg.textContent=item.pageLabel;
+    top.appendChild(t);top.appendChild(pg);btn.appendChild(top);
+    if(item.snip){var s=document.createElement('span');s.className='search-item-snip';s.textContent=item.snip;btn.appendChild(s);}
+    btn.addEventListener('click',function(){activate(item);});
+    btn.addEventListener('mousemove',function(){setActive(idx);});
+    return btn;
+  }
+  function setActive(idx){
+    activeIdx=idx;
+    var nodes=box.querySelectorAll('.search-item');
+    nodes.forEach(function(n,i){n.classList.toggle('active',i===idx);});
+    if(idx>=0&&nodes[idx]){input.setAttribute('aria-activedescendant','searchOpt'+idx);nodes[idx].scrollIntoView({block:'nearest'});}
+    else input.removeAttribute('aria-activedescendant');
+  }
+  function activate(item){
+    if(item.url){window.open(item.url,'_blank','noopener');closeBox();return;}
+    if(item.entry)jump(item.entry);
+  }
+  function render(q){
+    var res=search(q);currentItems=[];box.innerHTML='';
+    var qTrim=q.trim();
+    res.ext.forEach(function(k){currentItems.push({title:k.title,snip:k.desc,pageLabel:'站外查詢・Google Maps',url:gSearch("Tully's Coffee 福岡"),ext:true});});
+    res.list.forEach(function(e){currentItems.push({title:e.title,snip:e.snip,pageLabel:PAGE_LABELS[e.page]||e.page,entry:e});});
+    var meta=document.createElement('div');meta.className='search-meta';
+    if(currentItems.length===0){
+      meta.textContent='站內沒有找到「'+qTrim+'」';
+      box.appendChild(meta);
+      var em=document.createElement('div');em.className='search-empty';em.textContent='換個關鍵字試試（例如：拉麵、咖啡、錢湯、超商），或用下面的站外搜尋直接查福岡當地結果。';
+      box.appendChild(em);
+    }else{
+      meta.textContent='找到 '+res.total+' 項站內結果'+(res.ext.length?'，另含站外查詢':'')+'，點一下直接跳過去';
+      box.appendChild(meta);
+      currentItems.forEach(function(item,i){box.appendChild(makeItem(item,i));});
+    }
+    /* 站外搜尋永遠放在最後，查站內沒收錄的店也找得到 */
+    var foot=document.createElement('div');foot.className='search-foot';
+    var footItems=[
+      {title:'在 Google Maps 搜尋「'+qTrim+' 福岡」',snip:'看福岡當地的分店位置、營業時間與路線',pageLabel:'Google Maps',url:gSearch(qTrim+' 福岡'),ext:true},
+      {title:'用 Google 搜尋「'+qTrim+' 福岡」',snip:'看最新文章、官網與活動資訊',pageLabel:'Google',url:'https://www.google.com/search?q='+encodeURIComponent(qTrim+' 福岡'),ext:true}
+    ];
+    var startIdx=currentItems.length;
+    footItems.forEach(function(item,i){currentItems.push(item);foot.appendChild(makeItem(item,startIdx+i));});
+    box.appendChild(foot);
+    openBox();setActive(currentItems.length&&res.list.length||res.ext.length?0:-1);
+  }
+  var debounce=null;
+  input.addEventListener('input',function(){
+    clearBtn.classList.toggle('show',!!input.value);
+    clearTimeout(debounce);
+    if(!input.value.trim()){closeBox();return;}
+    debounce=setTimeout(function(){render(input.value);},120);
+  });
+  input.addEventListener('focus',function(){if(input.value.trim())render(input.value);});
+  input.addEventListener('keydown',function(e){
+    if(box.hidden)return;
+    if(e.key==='ArrowDown'){e.preventDefault();setActive(Math.min(activeIdx+1,currentItems.length-1));}
+    else if(e.key==='ArrowUp'){e.preventDefault();setActive(Math.max(activeIdx-1,0));}
+    else if(e.key==='Enter'){if(activeIdx>=0&&currentItems[activeIdx]){e.preventDefault();activate(currentItems[activeIdx]);}}
+    else if(e.key==='Escape'){closeBox();}
+  });
+  clearBtn.addEventListener('click',function(){input.value='';clearBtn.classList.remove('show');closeBox();input.focus();});
+  document.addEventListener('click',function(e){if(!wrap.contains(e.target))closeBox();});
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus();input.select();}
+  });
+})();

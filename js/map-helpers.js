@@ -1,9 +1,3 @@
-/* ---------- 地圖輔助函式（map helpers） ----------
-   由匯出檔解出，原封不動，只在檔頭加了這段說明。
-   提供的功能：mountMap / mountPlaceListMap（互動地圖與清單連動）、
-   mapsSearchUrl / mapsDirectionsUrl（Google 地圖連結）、buildStaticMapUrl。
-   依賴全域 HatchMaps（js/maplibre.js），載入順序：maplibre.js → 本檔 → app.js。
-   app.js 的 initMap() / selectPref() 會呼叫這裡的 mountPlaceListMap。 */
 var MapHelpers = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;

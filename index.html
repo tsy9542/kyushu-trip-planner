@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light"/>
 <link rel="icon" href="data:,"/>
 <title>福岡旅行規劃工具</title>
-<link rel="stylesheet" href="css/maplibre.css">>
+<link rel="stylesheet" href="css/maplibre.css">
 <link rel="preconnect" href="https://font.emtech.cc" crossorigin>
 <link rel="stylesheet" href="https://font.emtech.cc/css/GenSenRoundedTW/400">
 <link rel="stylesheet" href="https://font.emtech.cc/css/GenSenRoundedTW/500">
@@ -17,24 +17,46 @@
 <body>
 <header class="top">
   <div class="top-in">
-    <h1>福岡旅行規劃工具</h1>
-    <div class="meta-row">
-      <span>2027/2/20（六）– 2/25（四）</span><span>11 人團體</span><span>住宿基地：博多 Grand Prime HAKATA HOTEL</span><span>每天從博多出發</span>
+    <div class="top-left">
+      <h1>福岡旅行規劃工具</h1>
+      <div class="meta-row">
+        <span>2027/2/20（六）– 2/25（四）</span><span>11 人團體</span><span>住宿基地：博多 Grand Prime HAKATA HOTEL</span><span>每天從博多出發</span>
+      </div>
+    </div>
+    <div class="site-search" id="siteSearch">
+      <label for="siteSearchInput">全站檢索</label>
+      <div class="search-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="siteSearchInput" placeholder="搜尋全站：Tully's、拉麵、錢湯、吉伊卡哇…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
+        <button type="button" class="search-clear" id="siteSearchClear" aria-label="清除搜尋">×</button>
+      </div>
+      <div class="search-results" id="searchResults" role="listbox" aria-label="搜尋結果" hidden></div>
     </div>
   </div>
 </header>
 <div class="tabbar" id="tabbar">
   <div class="tabbar-in">
+    <nav class="groups" aria-label="功能分類">
+      <button class="gtab" data-group="home" aria-selected="true">總覽</button>
+      <button class="gtab" data-group="explore" aria-selected="false">探索・美食<span class="cnt">3</span></button>
+      <button class="gtab" data-group="shopping" aria-selected="false">購物<span class="cnt">4</span></button>
+      <button class="gtab" data-group="leisure" aria-selected="false">娛樂・夜遊・雨天<span class="cnt">3</span></button>
+      <button class="gtab" data-group="practical" aria-selected="false">實用資訊<span class="cnt">2</span></button>
+    </nav>
     <nav class="tabs" role="tablist" aria-label="分頁">
-      <button class="tab" role="tab" aria-selected="true" data-page="home">總覽・每日安排</button>
-      <button class="tab" role="tab" aria-selected="false" data-page="map">九州地圖探索</button>
-      <button class="tab" role="tab" aria-selected="false" data-page="food">美食（Tabelog）</button>
-      <button class="tab" role="tab" aria-selected="false" data-page="spots">景點篩選</button>
-      <button class="tab" role="tab" aria-selected="false" data-page="pass">交通票券</button>
-      <button class="tab" role="tab" aria-selected="false" data-page="sim">上網 eSIM／SIM 卡</button>
-      <button class="tab" role="tab" aria-selected="false" data-page="coupon">購物優惠券</button>
-      <button class="tab" role="tab" aria-selected="false" data-page="chains">連鎖店・期間限定</button>
-      <button class="tab" role="tab" aria-selected="false" data-page="omiyage">伴手禮</button>
+      <button class="tab" role="tab" aria-selected="true" data-page="home" data-group="home">總覽・每日安排</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="map" data-group="explore">九州地圖探索</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="spots" data-group="explore">景點篩選</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="food" data-group="explore">美食（Tabelog）</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="chains" data-group="shopping">連鎖店・生活購物</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="limited" data-group="shopping">期間限定</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="coupon" data-group="shopping">購物優惠券</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="omiyage" data-group="shopping">伴手禮</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="fun" data-group="leisure">娛樂</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="night" data-group="leisure">深夜夜遊</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="rainy" data-group="leisure">雨天備案</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="pass" data-group="practical">交通票券</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="sim" data-group="practical">上網 eSIM／SIM 卡</button>
     </nav>
   </div>
 </div>
@@ -351,8 +373,8 @@
 <!-- ================= CHAINS ================= -->
 <div class="page" id="page-chains">
   <section class="block" style="margin-top:0">
-    <h2>連鎖店・生活購物・期間限定</h2>
-    <p class="small">這頁不是名店清單，是「每天都用得到」的底盤：訂不到餐廳時有連鎖餐飲墊底、早餐宵夜靠超商、零食與伴手禮靠便宜超市補貨、雨天躲百貨、ANIME 與 IP 聯名靠期間限定雷達去追。地點以博多站與天神兩大基地為主，營業時間與活動日期變動快，出發前請再點地圖或官網確認。福岡 PARCO 已公告營業到 <b>2027/2/28</b>，這趟 2/20–2/25 剛好是它的最後一週，裡面的店要當期間限定看待。</p>
+    <h2>連鎖店・生活購物</h2>
+    <p class="small">這頁不是名店清單，是「每天都用得到」的底盤：訂不到餐廳時有連鎖餐飲墊底、早餐宵夜靠超商、零食與伴手禮靠便宜超市補貨、雨天躲百貨、ANIME 與 IP 周邊集中在天神一帶。地點以博多站與天神兩大基地為主，營業時間變動快，出發前請再點地圖或官網確認。有截止日期的快閃、聯名與季節商品不放這頁，全部集中在同分類的「期間限定」分頁追蹤。</p>
     <div class="oknote"><b>本團用法（先講結論）</b>
       <ul class="tight">
         <li><b>正餐沒訂到位：</b>松屋、すき家、吉野家、サイゼリヤ（Saizeriya）先頂上。便宜、出餐快、多半有大桌或可分桌，11 人不用全團等一家名店。</li>
@@ -372,7 +394,6 @@
         <button class="chip chain-chip" data-h="life" aria-pressed="false">電器・生活・百圓</button>
         <button class="chip chain-chip" data-h="anime" aria-pressed="false">ANIME・IP 周邊</button>
         <button class="chip chain-chip" data-h="maid" aria-pressed="false">女僕咖啡廳</button>
-        <button class="chip chain-chip" data-h="limited" aria-pressed="false">期間限定活動</button>
       </div>
     </div>
     <p class="food-count" id="chainCount"></p>
@@ -380,22 +401,6 @@
     <p class="small hidden" id="chainEmpty">這個分類目前沒有項目，試試其他分類。</p>
   </section>
 
-  <section class="block">
-    <h2>期間限定雷達：出發前這樣追（換任何 IP、任何城市都適用）</h2>
-    <p class="small">期間限定的資訊不會自己來找你，要照時間去查。下面這套節奏是這趟的版本，下次旅行只要把場地名稱換掉就能重用。</p>
-    <table>
-      <tr><th style="min-width:110px">時間</th><th>要查什麼</th><th>去哪查</th></tr>
-      <tr><td><b>出發前 30 天</b><br>約 2027/1/20</td><td>animate Cafe 當期聯名是哪個 IP、要不要抽選預約；Space Galleria 有料展覽檔期；PARCO／AMU PLAZA／博多 Marui 的 Pop-up 排程；百貨地下街的草莓與甜點祭</td><td>animate 官網活動頁、各商場官網 Events、IP 官方 X（Twitter）</td></tr>
-      <tr><td><b>出發前 7 天</b></td><td>熱門新品的整理券／事前抽選結果、每人限購數量、聯名咖啡的剩餘時段；福岡 PARCO 閉館前最後營業與特賣公告</td><td>各店官方 X、ちいかわらんど等 IP 官方資訊站、商場公告</td></tr>
-      <tr><td><b>到達當天</b></td><td>先看當日 X 有沒有臨時整理券或售完公告，再決定先衝哪一家；限定品先買，逛街行程排後面</td><td>店鋪官方 X、Google Maps 最新評論</td></tr>
-      <tr><td><b>在日本期間</b></td><td>名產的季節限定口味（甘王草莓、二月梅花季商品）看到先買；超商週替限定甜點每週二左右換檔，喜歡就當天買</td><td>博多站 MING・DEITOS、三家超商官網新品頁</td></tr>
-    </table>
-    <ul class="tight">
-      <li><b>常設店不等於快閃店：</b>同一個 IP 可能同時有常設店與期間限定 Pop-up，商品與特典不同，出發前要核對活動名稱、大樓與樓層，別只看舊照片導航。</li>
-      <li><b>聯名咖啡的規則：</b>多採事前預約或抽選、入場送特典、餐點特典隨機，熱門 IP 常在開放預約當天就滿；沒抽到就改逛同棟的周邊賣場，不要現場排隊賭運氣。</li>
-      <li><b>限購是常態：</b>ちいかわ等熱門 IP 常設店在新品期會公告每人每款限購 1 個，11 人同行也不能代購衝量，結帳前先看店頭公告。</li>
-    </ul>
-  </section>
 
   <section class="block">
     <h2>女僕咖啡廳：第一次去先懂規則</h2>
@@ -414,6 +419,170 @@
       <li><b>查分店只看三件事：</b>離住宿或車站幾分鐘、營業到幾點（宵夜場很重要）、付款方式（例如 LOPIA 只收現金、業務超市多以現金為主）。</li>
       <li><b>同品牌比總部情報：</b>限定品與聯名活動都發在品牌或商場官網與 X，追官方帳號比追二手攻略準，也不會撲空。</li>
     </ul>
+  </section>
+</div>
+
+<!-- ================= LIMITED ================= -->
+<div class="page" id="page-limited">
+  <section class="block" style="margin-top:0">
+    <h2>期間限定</h2>
+    <p class="small">這一頁只放「有截止日期、錯過就沒有」的東西，獨立出來才不會被淹沒在常設店清單裡：福岡 PARCO 最後營業週、animate 的聯名檔期、二月限定的草莓與梅花季商品、超商每週換檔的聯名零食。常設的連鎖店與生活購物在同分類的「連鎖店・生活購物」分頁。</p>
+    <div class="oknote"><b>這趟最該先鎖定的三件</b>
+      <ul class="tight">
+        <li><b>福岡 PARCO 最後一週：</b>已公告營業到 <b>2027/2/28</b>，這趟 2/20–2/25 剛好撞上，animate ANNEX、ちいかわらんど都在裡面，建議排在 2/21 或 2/23 的天神日，不要拖到 2/25。</li>
+        <li><b>MAPPA EXPO 15th Anniversary：</b>2027/1/30–3/28 在福岡亞洲美術館，前期展到 3/2，一般前賣 ¥2,000／當日 ¥2,200，週三休館（2/24 去不了）。完整介紹在「雨天備案」分頁。</li>
+        <li><b>宮地嶽神社「光之道」：</b>一年只有 2 月下旬與 10 月下旬夕陽會對準參道，這趟剛好在期間內，下午要先領整理券。介紹在「景點篩選」分頁。</li>
+      </ul>
+    </div>
+    <p class="food-count" id="limitedCount"></p>
+    <div class="cards" id="limitedCards" style="margin-top:10px"></div>
+  </section>
+
+  <section class="block">
+    <h2>期間限定雷達：出發前這樣追（換任何 IP、任何城市都適用）</h2>
+    <p class="small">期間限定的資訊不會自己來找你，要照時間去查。下面這套節奏是這趟的版本，下次旅行只要把場地名稱換掉就能重用。</p>
+    <table>
+      <tr><th style="min-width:110px">時間</th><th>要查什麼</th><th>去哪查</th></tr>
+      <tr><td><b>出發前 30 天</b><br>約 2027/1/20</td><td>animate Cafe 當期聯名是哪個 IP、要不要抽選預約；Space Galleria 有料展覽檔期；PARCO／AMU PLAZA／博多 Marui 的 Pop-up 排程；百貨地下街的草莓與甜點祭</td><td>animate 官網活動頁、各商場官網 Events、IP 官方 X（Twitter）</td></tr>
+      <tr><td><b>出發前 7 天</b></td><td>熱門新品的整理券／事前抽選結果、每人限購數量、聯名咖啡的剩餘時段；福岡 PARCO 閉館前最後營業與特賣公告</td><td>各店官方 X、ちいかわらんど等 IP 官方資訊站、商場公告</td></tr>
+      <tr><td><b>到達當天</b></td><td>先看當日 X 有沒有臨時整理券或售完公告，再決定先衝哪一家；限定品先買，逛街行程排後面</td><td>店鋪官方 X、Google Maps 最新評論</td></tr>
+      <tr><td><b>在日本期間</b></td><td>名產的季節限定口味（甘王草莓、二月梅花季商品）看到先買；超商週替限定甜點每週二左右換檔，喜歡就當天買</td><td>博多站 MING・DEITOS、三家超商官網新品頁</td></tr>
+    </table>
+    <ul class="tight">
+      <li><b>常設店不等於快閃店：</b>同一個 IP 可能同時有常設店與期間限定 Pop-up，商品與特典不同，出發前要核對活動名稱、大樓與樓層，別只看舊照片導航。</li>
+      <li><b>聯名咖啡的規則：</b>多採事前預約或抽選、入場送特典、餐點特典隨機，熱門 IP 常在開放預約當天就滿；沒抽到就改逛同棟的周邊賣場，不要現場排隊賭運氣。</li>
+      <li><b>限購是常態：</b>ちいかわ等熱門 IP 常設店在新品期會公告每人每款限購 1 個，11 人同行也不能代購衝量，結帳前先看店頭公告。</li>
+    </ul>
+  </section>
+</div>
+
+<!-- ================= FUN ================= -->
+<div class="page" id="page-fun">
+  <section class="block" style="margin-top:0">
+    <h2>娛樂</h2>
+    <p class="small">這頁是白天到晚上都排得進去的玩樂清單：Karaoke、錢湯與大眾湯、Live House 與演唱會、市集與市場、電影院。價格為 2026 年 12 月查證的參考值，演唱會檔期以官方公告為準。玩到深夜的組合在同分類的「深夜夜遊」分頁，下雨天的室內行程在「雨天備案」分頁，兩邊都已獨立出來，不用再在同一頁裡翻找。</p>
+    <div class="oknote"><b>這趟剛好遇上的期間限定（先筆記）</b>
+      <ul class="tight">
+        <li><b>MAPPA EXPO 15th Anniversary：</b>2027/1/30–3/28 在福岡亞洲美術館，《鏈鋸人 蕾潔篇》《進擊的巨人》《咒術迴戰》原畫與世界觀展，前期展到 3/2——這趟看到的是前期版本。一般前賣 ¥2,000／當日 ¥2,200，週三休館（2/24 去不了），週五、六開到 20:00。</li>
+        <li><b>2/20（六）抵達當晚就有 Live：</b>SIRUP 在 Zepp Fukuoka（18:00 開演），同週末平井大在 Marine Messe 連唱兩天（2/20–2/21），2/23 祝日 UNICORN 在福岡 Sunpalace。完整場次表在本頁下方。</li>
+        <li><b>錢湯與市場都有公休日陷阱：</b>柳橋連合市場週日與祝日休（2/21、2/23 去不了）；離飯店最近的鶴亀湯週日休、本庄湯週三休、大徳湯週一休，先對好日期再出發。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Karaoke 價格與會員比較（海外旅客能不能加會員？）</h2>
+    <p class="small">先講結論：<b>會員價真的便宜很多</b>，同一時段會員通常比一般價便宜約 25–40%，唱 2 小時一人就差 ¥300–600。好消息是海外旅客大多有路可走——JOYSOUND 直營店甚至有專門給外國客人的「免註冊會員 Pass」。日本 Karaoke 是<b>以人頭計價、每 30 分鐘計費</b>，多數店採一人一杯飲料制（ワンドリンク制），看價目表時要把飲料錢一起算。</p>
+    <div style="overflow-x:auto">
+    <table>
+      <tr><th style="min-width:120px">連鎖</th><th>價格感（每人・含稅參考）</th><th>海外旅客加會員</th><th>特色</th></tr>
+      <tr><td><b>JOYSOUND 直營店</b><br>博多口駅前店等</td><td>會員價與一般價差距與其他家相近；博多口駅前店營業 11:00–翌 6:00，該店為飲料吧包含在內的形式（以店鋪公告為準）</td><td><b>最友善：免註冊</b>。官方有海外旅客專用 MEMBER PASS，在櫃檯出示手機畫面（截圖也可）就直接給會員價，不用裝 App、不用登記，全日本 JOYSOUND 直營店通用、無期限。出發前先把 Pass 頁面存好</td><td>點歌平板可切換繁體中文介面，中文與英文歌庫對旅客最方便；深夜入場或點酒時仍可能要出示護照確認年齡</td></tr>
+      <tr><td><b>まねきねこ Manekineko</b></td><td>天神大名店（24 小時）試算：平日晚上 20:00 唱 2 小時、含一杯飲料約 ¥1,691／人（會員）；飲料一杯 ¥451 起；早晨時段最便宜</td><td><b>全店會員制，但旅客可辦</b>：同行只要 1 人入會即可，櫃檯以<b>護照</b>就能登記（多數旅人指南與官方說明均列護照為可用證件），會員證綁官方 App、全國通用</td><td>分店最多、多數店可自帶食物飲料（仍要點一杯店內飲料）；有 JOYSOUND 與 DAM 機種可選</td></tr>
+      <tr><td><b>カラオケ館 Karaoke-kan</b></td><td>天神本店試算：平日白天會員 ¥240／30 分 vs 一般 ¥320／30 分；平日晚上 2 小時含飲料約 ¥2,030／人（會員）</td><td><b>App 會員免費</b>：入會金、年費都免費，官方 App 註冊即享會員價，一般價約是會員價的 1.33 倍。App 為日文介面，若下載或註冊卡關，到店先問櫃檯協助</td><td>機種最齊（JOYSOUND 與 DAM 新機都有），天神本店營業到翌 6:00（週六到翌 8:00）；一杯飲料 ¥470 起</td></tr>
+      <tr><td><b>ビッグエコー Big Echo</b></td><td>西中洲本店一人價目例：晚上會員 ¥360／30 分 vs 一般 ¥510／30 分（另加一杯飲料）；博多站周邊分店密集</td><td><b>App 會員</b>：官方 App 出示會員證即享會員價並累積點數（每 ¥100 積 1 點）。註冊為日文流程，建議出發前先裝好</td><td>DAM 直營，全室 DAM 機種，常有動畫與藝人聯名包廂；部分店可自帶食物，先查店鋪頁</td></tr>
+      <tr><td><b>ジャンカラ Jankara</b></td><td>天神店：平日夜間會員 ¥390／30 分、一般 ¥470／30 分，<b>軟性飲料喝到飽已含在室料裡</b>；夜間包場（フリータイム）會員約 ¥1,490 起</td><td><b>App／Web 會員</b>：註冊後享會員價，飲料吧含價的算法讓它在深夜時段常是總價最便宜的一家</td><td>24 小時營業、Web 可先預約空室；關西與九州分店多，天神一帶就有數家</td></tr>
+    </table>
+    </div>
+    <ul class="tight">
+      <li><b>本團建議順序：</b>想省事 → JOYSOUND 直營店出示海外 Pass；想最便宜過夜唱 → Jankara 夜間包場；人多分組 → Manekineko 派一位代表用護照先辦會員，其他人跟進即可。</li>
+      <li><b>省錢時段：</b>白天與早晨時段可低到晚上的 1/3–1/2，自由日的下午下雨時，把 Karaoke 排進雨天備案反而最划算；週五、六與祝前夜最貴，這趟 2/20、2/23 都是高價日，預算要抓高一點。</li>
+      <li><b>規矩先懂：</b>未滿 18 歲深夜不能滯留（多數店 23:00 後限制），點酒全員可能要驗證件，護照請隨身帶；延長時間（延長）店員會打內線電話確認，不想續唱要明確拒絕。</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>全部推薦（可依類型篩選）</h2>
+    <div class="filters" style="margin:4px 0 0">
+      <button class="chip fun-chip" data-g="all" aria-pressed="true">全部顯示</button>
+      <button class="chip fun-chip" data-g="karaoke" aria-pressed="false">Karaoke</button>
+      <button class="chip fun-chip" data-g="sento" aria-pressed="false">錢湯・大眾湯</button>
+      <button class="chip fun-chip" data-g="live" aria-pressed="false">音樂祭・Live House</button>
+      <button class="chip fun-chip" data-g="market" aria-pressed="false">市集・市場</button>
+      <button class="chip fun-chip" data-g="cinema" aria-pressed="false">電影院</button>
+    </div>
+    <p class="food-count" id="funCount"></p>
+    <div class="cards" id="funCards" style="margin-top:10px"></div>
+    <p class="small hidden" id="funEmpty">這個分類目前沒有項目，試試其他分類。</p>
+    <div class="note"><b>提醒：博多「万葉の湯」已於 2024 年 8 月閉館</b>，網路上很多舊攻略還在推薦它，導航前請先確認；市區大型溫浴改以波葉の湯、照葉スパリゾート為主。錢湯（銭湯）是社區型小浴場，入浴料全市統一大人 ¥550，要自備毛巾與盥洗用品（或現場買），刺青入場規定各店不同，泡湯禮儀比照一般大眾湯：先洗淨身體再入池、毛巾不入水。</div>
+  </section>
+
+  <section class="block">
+    <h2>音樂活動場次表：2027/2/20–2/25（查證當下已公布）</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <tr><th style="min-width:86px">日期</th><th>演出</th><th>場地</th><th>時間／票價</th><th>備註</th></tr>
+      <tr><td><b>2/20（六）</b></td><td><b>SIRUP</b> LIVE TOUR 2027</td><td>Zepp Fukuoka</td><td>17:00 入場／18:00 開演；1F 站席 ¥8,800、2F 指定席 ¥9,900、U-23 ¥6,800</td><td>抵達日當晚，飯店到唐人町站一帶約 30 分；已開賣，熱門場次先買</td></tr>
+      <tr><td><b>2/20–2/21</b></td><td><b>平井大</b></td><td>Marine Messe 福岡 A 館</td><td>16:00 開演；¥11,000</td><td>一般販售 2026/12/5 起；場館在博多碼頭一帶，看完可接波葉の湯或中洲宵夜</td></tr>
+      <tr><td><b>2/20（六）</b></td><td>Billyrrom／kurayamisaka 等 Live House 場次</td><td>DRUM LOGOS／BEAT STATION</td><td>晚間場，票價依各場公告（站席多附飲料費）</td><td>同一晚天神・大名一帶就有數場，適合分組各選一場</td></tr>
+      <tr><td><b>2/21（日）</b></td><td>the band apart</td><td>BEAT STATION（天神）</td><td>晚間場，以官方公告為準</td><td>老牌樂團現場口碑穩，Live House 站席約千人內規模</td></tr>
+      <tr><td><b>2/23（二・祝）</b></td><td><b>UNICORN</b></td><td>福岡 Sunpalace</td><td>18:00 開演；¥9,500</td><td>祝日晚上場，白天長程行程回來後接剛好；Sunpalace 在博多碼頭旁</td></tr>
+      <tr><td><b>2/25（四）</b></td><td>野口五郎</td><td>Acros 福岡 交響樂廳</td><td>18:00 開演；¥13,000（學生席 ¥2,000）</td><td>最後一天的晚間場，返台班機時間允許的人再考慮</td></tr>
+    </table>
+    </div>
+    <ul class="tight">
+      <li><b>之後還會加開：</b>Live House 的小場次通常提前 1–2 個月才公布，2027 年 1 月中請再刷一次 DRUM LOGOS、BEAT STATION、DRUM Be-1、evoL、INSA 的月間行程表，可能會多出 2/22、2/24 的場次。</li>
+      <li><b>海外買票的現實：</b>e+、Ticket Pia 多數抽選與購票需要日本電話號碼驗證，先看藝人官網有沒有海外販售或 Zaiko 等支援海外信用卡的管道；Zepp 與 Sunpalace 的大場次偶爾會在 Klook／KKday 上架海外票，買不到就請飯店或朋友協助，不要買來路不明的黃牛票（多為實名或會員轉售限制）。</li>
+      <li><b>Live House 規矩：</b>站席場入場多要另付一杯飲料費（約 ¥600），按整理券號碼入場，大行李先寄置物櫃；結束後周邊販售排隊長，趕車的人先離場。</li>
+    </ul>
+  </section>
+
+</div>
+
+<!-- ================= NIGHT ================= -->
+<div class="page" id="page-night">
+  <section class="block" style="margin-top:0">
+    <h2>深夜夜遊</h2>
+    <p class="small">晚餐之後還不想回飯店的人看這頁：屋台、夜景、夜間遊船、敞篷巴士，還有深夜還開著的補給線。福岡的夜生活集中在中洲與博多灣兩帶，從飯店步行或一趟地鐵就到。注意隔天 2/22 團體遊 07:50 集合，2/21 前一晚別玩過頭。</p>
+    <p class="food-count" id="nightCount"></p>
+    <div class="cards" id="nightCards" style="margin-top:10px"></div>
+  </section>
+
+  <section class="block">
+    <h2>深夜營業速查（出發前再確認）</h2>
+    <table>
+      <tr><th style="min-width:150px">地點</th><th>夜間時段</th><th>備註</th></tr>
+      <tr><td><b>中洲屋台</b></td><td>18:00 起陸續開攤到凌晨 1–2 點</td><td>多為現金支付；雨天與強風日可能休息</td></tr>
+      <tr><td><b>福岡塔展望台</b></td><td>開到 22:00</td><td>日落前半小時上塔，一次收夕陽與夜景</td></tr>
+      <tr><td><b>本庄湯</b>（天神・今泉）</td><td>16:00–24:00</td><td>市區開最晚的錢湯之一，大人 ¥550；週三公休</td></tr>
+      <tr><td><b>JOYSOUND 博多口駅前店</b></td><td>11:00–翌 6:00</td><td>唱到凌晨的選擇，海外旅客出示 MEMBER PASS 即會員價，詳見「娛樂」分頁</td></tr>
+      <tr><td><b>ジャンカラ Jankara 天神店</b></td><td>24 小時</td><td>夜間フリータイム會員約 ¥1,490 起，詳見「娛樂」分頁</td></tr>
+      <tr><td><b>唐吉訶德中洲店・天神店</b></td><td>營業到深夜</td><td>最後補貨站，先湊滿 ¥33,000 折 7% 再結帳，券的用法見「購物優惠券」分頁</td></tr>
+    </table>
+  </section>
+
+  <section class="block">
+    <div class="oknote"><b>深夜夜遊組合範例（直接套用）</b>
+      <ul class="tight">
+        <li><b>經典組：</b>中洲屋台晚餐 → 那珂川夜間遊船 → 一蘭本社總本店或深夜拉麵收尾 → 唐吉訶德中洲店補貨回飯店。</li>
+        <li><b>放鬆組：</b>波葉の湯泡到 23:00 → Bayside 海邊散步 → 搭車回博多站看夜間燈光與屋台宵夜。</li>
+        <li><b>音樂組：</b>Live House 看完表演 → Jankara 或 JOYSOUND 續攤唱到凌晨 → 超商買宵夜回飯店（注意隔天 2/22 團體遊 07:50 集合，前一晚別玩過頭）。</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ================= RAINY ================= -->
+<div class="page" id="page-rainy">
+  <section class="block" style="margin-top:0">
+    <h2>雨天備案</h2>
+    <p class="small">下雨天不用取消行程，換成全室內版本就好：美術館、博物館、展覽、水族館都在這頁，並附「哪天去才不撞休館日」對照表。商場型的雨天去處（Canal City、天神地下街、博多站 AMU PLAZA 與阪急）在「連鎖店・生活購物」分頁；Karaoke 的白天時段便宜到晚上的 1/3–1/2，也是很划算的雨天備案，在「娛樂」分頁。</p>
+    <p class="food-count" id="rainyCount"></p>
+    <div class="cards" id="rainyCards" style="margin-top:10px"></div>
+  </section>
+
+  <section class="block">
+    <h2>雨天備案：展覽與博物館「哪天去」對照</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <tr><th style="min-width:130px">場館</th><th>休館日</th><th>這趟的建議日</th><th>重點</th></tr>
+      <tr><td><b>福岡亞洲美術館</b>（中洲川端）</td><td>週三</td><td>2/20（六）開到 20:00，或 2/21、2/22、2/25</td><td>MAPPA EXPO 前期展（一般當日 ¥2,200）＋常設亞洲藝廊只要 ¥200；地鐵站直通大樓，下大雨也淋不到</td></tr>
+      <tr><td><b>福岡市美術館</b>（大濠公園）</td><td>週一</td><td>避開 2/22；2/21 或 2/25</td><td>收藏展展到 2027/3/31，達利、巴斯奇亞與草間彌生南瓜；前川國男建築本身就值得看</td></tr>
+      <tr><td><b>福岡市博物館</b>（百道濱）</td><td>週一</td><td>避開 2/22；可與福岡塔排同區</td><td>國寶金印「漢委奴國王」常設展，福岡歷史一次補完</td></tr>
+      <tr><td><b>九州國立博物館</b>（太宰府）</td><td>週一</td><td>太宰府日避開 2/22</td><td>與天滿宮同區，手扶梯隧道上山；下雨天把太宰府改成「博物館＋表參道」版本</td></tr>
+      <tr><td><b>teamLab Forest 福岡</b></td><td>依官方行事曆</td><td>任一天，先預約時段</td><td>在 BOSS E・ZO FUKUOKA 5F（PayPay 巨蛋旁），全室內、拍照與互動兼具，是雨天最不像備案的備案</td></tr>
+      <tr><td><b>福岡市科學館</b>（六本松）</td><td>多為週二（以官方為準，2/23 祝日多有開館）</td><td>避開一般週二；2/24 或 2/25</td><td>基本展示室與天象儀各 ¥510，互動展品多，適合想動手玩的一組</td></tr>
+    </table>
+    </div>
   </section>
 </div>
 
@@ -504,6 +673,54 @@
   </section>
 
   <section class="block">
+    <h2>便宜與安全性比較</h2>
+    <p class="small">很多人只比商品頁上的標價，但真正的便宜要看「總成本」，安全性也不是看哪一種比較不會被駭，而是看遺失、補發、台灣門號能不能續用、購買憑證會不會外流。下面用本團 6 天行程、每人一張來對照，價格沿用本頁 2026 年 11–12 月的查價參考。</p>
+
+    <h3>便宜比較：eSIM 通常較便宜，實體卡貴在隱藏成本</h3>
+    <div class="cards">
+      <div class="card">
+        <div class="head"><h3>eSIM：標價低、附加成本幾乎為零</h3><span class="area">便宜勝出</span></div>
+        <ul class="tight">
+          <li><b>本體價格最低：</b>以本頁查價為例，KKday 每日 1GB 型 7 天約 NT$110（平均一天約 NT$16）、吃到飽 7 天約 NT$398；Klook 吃到飽型 7 天約 NT$517。同樣流量下，eSIM 多半是三種買法中最便宜的。</li>
+          <li><b>沒有運費與取卡成本：</b>QR Code 用 Email／App 寄送，不用付宅配費、不用出發當天在機場櫃檯排隊領卡，臨時要加買一張也能線上馬上買。</li>
+          <li><b>失敗成本要注意：</b>便宜的前提是不要刪掉。QR Code 多數只能掃一次，誤刪 eSIM 通常無法補發，等於整張重買；安裝前先確認手機型號與 EID，不要拿便宜方案來試錯。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="head"><h3>實體 SIM：標價接近，總成本較高</h3><span class="area">實體 SIM</span></div>
+        <ul class="tight">
+          <li><b>本體價格：</b>KKday 寄送款 NT$196 起、機場領取款總量型 NT$222 起／吃到飽 NT$288 起，和 eSIM 吃到飽差距不大，但輕量方案（每日 1GB）明顯比 eSIM 貴。</li>
+          <li><b>隱藏成本：</b>寄送要預留工作天，太晚下單可能要改用較貴的方案或加急；機場領取要花集合時間排隊；到福岡機場才現場買最貴，Sakura Mobile 每日 3GB 約 ¥3,850 起、吃到飽約 ¥4,510 起，Telecom Square 吃到飽 7+1 天約 ¥6,000 起，約是在台灣先買的 2 倍以上，只適合救急。</li>
+          <li><b>不要用共用熱點假省錢：</b>全團共用一張吃到飽或一台 Wi-Fi 機，平均下來看似最便宜，但自由日一分組就斷網、分享者電量與高速額度消耗最快，省下的錢不值得失聯風險，每人一張才是本團的省錢底線。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small" style="margin-top:8px"><b>便宜結論：</b>輕量使用者選 eSIM 每日 1–2GB 最便宜；重度使用者比 eSIM 吃到飽的總價即可；實體卡只在手機不支援 eSIM 時才買，並務必在台灣先買好、不要到福岡機場才買。</p>
+
+    <h3 style="margin-top:20px">安全性比較：網路本身差不多，差在保管與門號</h3>
+    <p class="small">先澄清一個常見誤解：只要是走 Softbank／docomo 等日本原生網路，eSIM 和實體卡的上網加密與訊號安全等級相同，不會因為是 eSIM 就比較容易被攔截。真正的差別在下面這些日常風險，銀行與重要帳號操作不管用哪一種卡，都建議避免連不明公共 Wi-Fi 進行。</p>
+    <div style="overflow-x:auto">
+    <table>
+      <tr><th style="min-width:110px">安全項目</th><th>eSIM</th><th>實體 SIM 卡</th><th style="min-width:92px">判斷</th></tr>
+      <tr><td><b>遺失風險</b></td><td>沒有實體卡可掉，換機或出國不用拔卡，遺失風險最低</td><td>卡片本身小、換卡時容易掉；更麻煩的是拔出的<b>台灣 SIM 若遺失</b>，回台要補辦門號、旅途中也無法使用</td><td><b>eSIM 較安全</b></td></tr>
+      <tr><td><b>台灣門號與 OTP</b></td><td>台灣門號可同時待機，銀行 OTP、刷卡驗證簡訊與重要來電照常收得到，帳號安全不中斷</td><td>換卡期間台灣門號離線，收不到 OTP 與銀行通知；若臨時要做需要簡訊驗證的操作會卡住</td><td><b>eSIM 較安全</b></td></tr>
+      <tr><td><b>憑證外流風險</b></td><td>QR Code 等於開通鑰匙，截圖若傳到 11 人群組或被轉傳，可能被他人先掃走；請只存自己手機與 Email，不要在群組公開 QR Code</td><td>沒有 QR Code 外流問題，但卡片與包裝上的編號被拍照外流同樣有風險，保管邏輯相同</td><td><b>實體卡略佔優</b><br>但可控</td></tr>
+      <tr><td><b>誤刪／損壞與補救</b></td><td>誤刪通常無法復原、無法補發，只能重買一張；好處是線上重買很快，落地後也能處理</td><td>不會誤刪，但卡片折損、遺失同樣要重買，且在日本只能去機場櫃檯用較貴的價格補買</td><td><b>平手</b><br>都要重買</td></tr>
+      <tr><td><b>購買通路與個資</b></td><td>在 KKday／Klook 等官方平台下單，只需 Email 收 QR Code，不用寄實體地址；避免來路不明的超低價賣家，以免買到來源不明或已被掃過的 QR Code</td><td>寄送款需提供收件地址、機場領取與現場購買需出示訂購憑證或護照；同樣只在官方平台買，避免買到二手或仿冒卡</td><td><b>平手</b><br>通路比形式重要</td></tr>
+      <tr><td><b>手機遺失時</b></td><td>eSIM 綁在手機裡，手機遺失等於卡一起遺失，需先處理手機帳號與門號掛失，無法把卡拔出來換到另一支手機續用</td><td>若手機遺失但卡還在（例如卡在另一支裝置），可拔卡換機續用；但多數情況卡也在遺失的手機裡，優勢有限</td><td><b>實體卡略佔優</b></td></tr>
+    </table>
+    </div>
+    <div class="oknote"><b>安全結論與本團做法</b>
+      <ul class="tight">
+        <li><b>整體安全性 eSIM 佔優：</b>不用拔台灣 SIM、OTP 不中斷、沒有小卡遺失問題，是它最大的安全優勢，前提是 QR Code 只留在自己手上。</li>
+        <li><b>用實體卡的人這樣降低風險：</b>台灣 SIM 一拔出就立刻放入有拉鍊的卡盒或夾鏈袋、固定放在護照夾同一層，不要散放在口袋；出發前先記下台灣電信的掛失電話，回台補辦方式先查好。</li>
+        <li><b>全團共同守則（不分哪種卡）：</b>只在官方平台購買、不買價格異常低的來路不明方案；QR Code 與訂購截圖不傳群組；2/20 落地後先在機場確認 LINE 與地圖可用再離開，連不上先用機場 Wi-Fi 聯絡客服，不要在無網路狀態下分組行動。</li>
+      </ul>
+    </div>
+    <div class="note"><b>怎麼選，一句話版：</b>手機支援 eSIM → 選 eSIM，便宜與安全性都較好；手機不支援 eSIM → 選實體卡，安全性靠「台灣先買好＋台灣 SIM 收好」補回來，不要為了省錢拖到福岡機場才買，那是最貴也最容易出狀況的買法。</div>
+  </section>
+
+  <section class="block">
     <h2>流量估多少？（以 6 天換算）</h2>
     <p class="small">計日方式先搞懂：多數方案採「自然日」——以日本時間計算，啟用當天就算第 1 天（晚上才開通也算 1 天），所以 2/20 落地開通、2/25 離開，買 6 天剛好；實體卡若只有 5／7／8 天的選項，請買 7 天或 8 天，不要買 5 天。</p>
     <table>
@@ -591,12 +808,12 @@
 
 </main>
 <footer>
-  <p>資料來源：Tabelog 百名店官方名單與各店評分、Dcard／YouTube／IG・Threads 旅人心得（各卡附搜尋連結）、福岡縣觀光官方資訊、JR 九州周遊券與福岡交通票券整理、伴手禮價格與購買通路整理、日本優惠券與退稅新制整理、日本 eSIM／實體 SIM 方案查價與福岡機場 SIM 櫃檯比較、animate 與 LOPIA 與寶可夢中心與 maidreamin 官方店鋪資訊、福岡 PARCO 營業結束公告（連結均附於各分頁）。票價、折扣、營業時間、活動檔期與 Klook 行程公告可能變動，出發前請以官方頁面為準。本頁景點清單另可對照全員共用的 Google Maps 清單。</p>
+  <p>資料來源：Tabelog 百名店官方名單與各店評分、Dcard／YouTube／IG・Threads 旅人心得（各卡附搜尋連結）、福岡縣觀光官方資訊、JR 九州周遊券與福岡交通票券整理、伴手禮價格與購買通路整理、日本優惠券與退稅新制整理、日本 eSIM／實體 SIM 方案查價與福岡機場 SIM 櫃檯比較、animate 與 LOPIA 與寶可夢中心與 maidreamin 官方店鋪資訊、福岡 PARCO 營業結束公告、Karaoke 各連鎖官方店鋪與會員說明（JOYSOUND 海外旅客 MEMBER PASS、まねきねこ、カラオケ館、Big Echo、Jankara）、福岡市公眾浴場一覽（入浴料 ¥550 與各錢湯營業時間）、2027 年 2 月福岡演唱會場次整理（Zepp Fukuoka、Marine Messe、福岡 Sunpalace 官方行程）、MAPPA EXPO 15th Anniversary 官方展覽資訊與各美術館博物館官網（連結均附於各分頁）。票價、折扣、營業時間、活動檔期與 Klook 行程公告可能變動，出發前請以官方頁面為準。本頁景點清單另可對照全員共用的 Google Maps 清單。</p>
 </footer>
 </div>
 
-<script src="js/maplibre.js"></script>></script>
-<script src="js/map-helpers.js"></script>></script>
+<script src="js/maplibre.js"></script></script>
+<script src="js/map-helpers.js"></script></script>
 <script src="js/app.js"></script>
 </body>
 </html>
