@@ -119,7 +119,6 @@
 
   <section class="block">
     <h2>行程期間公休提醒（2/20–2/25）</h2>
-    <p class="small">只列已查證的公休日，未查證的看各卡欄位。天神地下街每年 2 月有 1 天休業日，2027 年日期未公布。</p>
     <div style="overflow-x:auto">
     <table class="closed-table">
       <tr><th style="min-width:110px">日期</th><th>這天公休／休園／休館（已查證）</th></tr>
@@ -140,7 +139,6 @@
 <div class="page" id="page-map">
   <section class="block" style="margin-top:0">
     <h2>九州縣市地圖（點縣市看推薦）</h2>
-    <p class="small">點縣市（或 Tab＋Enter）只看該縣推薦。★ 是博多住宿基地。</p>
     <div class="map-layout">
     <div class="kyushu-box">
       <div class="kyushu-svg-wrap">
@@ -198,7 +196,6 @@
     </div>
     <div class="place-list-panel">
       <h3>列出的地點介紹</h3>
-      <p class="small">編號對應下方地圖圖標，點任一列可定位。</p>
       <div id="placeList"></div>
     </div>
     </div>
@@ -206,7 +203,6 @@
 
   <section class="block">
     <h2>推薦地點地圖</h2>
-    <p class="small">點地圖編號或上方清單列可互相定位。圖標顏色：</p>
     <div id="mapEl" role="application" aria-label="九州推薦地點互動地圖"></div>
     <div id="mapFallback">
       <img src="assets/kyushu-map-static.png" alt="九州推薦地點靜態地圖，標示博多、太宰府、糸島、門司港、熊本、高千穗、長崎、由布院的位置" width="1000" height="560" loading="lazy" decoding="async">
@@ -220,7 +216,6 @@
 <div class="page" id="page-food">
   <section class="block" style="margin-top:0">
     <h2>美食推薦（以 Tabelog 為準）</h2>
-    <p class="small">金色徽章＝Tabelog 百名店，分數為 Tabelog 評分。每張卡有招牌品項與公休日。</p>
     <div style="display:flex;flex-wrap:wrap;gap:6px">
       <a class="btn sm ghost" target="_blank" rel="noopener" href="https://award.tabelog.com/hyakumeiten/ramen_west/2025/">拉麵 WEST 百名店 2025</a>
       <a class="btn sm ghost" target="_blank" rel="noopener" href="https://tabelog.com/sweets/fukuoka/A4001/rank/">福岡甜點 Tabelog 排行</a>
@@ -230,7 +225,7 @@
     </div>
 
     <div class="filter-group">
-      <div class="fg-label">① 鹹食・正餐 <span>— 拉麵、鍋物、燒肉、海鮮、博多名物</span></div>
+      <div class="fg-label">① 鹹食・正餐</div>
       <div class="filters" style="margin:4px 0 0">
         <button class="chip food-chip" data-f="all" aria-pressed="true">全部顯示</button>
         <button class="chip food-chip" data-f="ramen" aria-pressed="false">拉麵・沾麵・烏龍麵</button>
@@ -241,7 +236,7 @@
       </div>
     </div>
     <div class="filter-group">
-      <div class="fg-label">② 甜點專區 <span>— 這次新增，依甜點種類細分</span></div>
+      <div class="fg-label">② 甜點專區</div>
       <div class="filters" style="margin:4px 0 0">
         <button class="chip food-chip" data-f="dessert_matcha" aria-pressed="false">抹茶・日本茶</button>
         <button class="chip food-chip" data-f="dessert_pudding_cake" aria-pressed="false">布丁・蛋糕・巴菲</button>
@@ -250,7 +245,7 @@
       </div>
     </div>
     <div class="filter-group">
-      <div class="fg-label">③ 夜生活・地區 <span>— 居酒屋、酒吧、近郊美食</span></div>
+      <div class="fg-label">③ 夜生活・地區</div>
       <div class="filters" style="margin:4px 0 0">
         <button class="chip food-chip" data-f="izakaya" aria-pressed="false">居酒屋・燒鳥</button>
         <button class="chip food-chip" data-f="bar" aria-pressed="false">酒吧 BAR・屋台BAR</button>
@@ -258,7 +253,7 @@
       </div>
     </div>
     <div class="filter-group">
-      <div class="fg-label">④ 咖啡廳 <span>— 精品手沖、連鎖、老派喫茶</span></div>
+      <div class="fg-label">④ 咖啡廳</div>
       <div class="filters" style="margin:4px 0 0">
         <button class="chip food-chip" data-f="cafe" aria-pressed="false">全部咖啡廳</button>
         <button class="chip food-chip" data-f="cafe_specialty" aria-pressed="false">精品・自家烘焙</button>
@@ -267,7 +262,7 @@
       </div>
     </div>
     <div class="filter-group">
-      <div class="fg-label">⑤ 動物咖啡廳 <span>— 貓、狗、小豬、貓頭鷹・刺蝟（天神・大名・今泉）</span></div>
+      <div class="fg-label">⑤ 動物咖啡廳</div>
       <div class="filters" style="margin:4px 0 0">
         <button class="chip food-chip" data-f="animal" aria-pressed="false">全部動物</button>
         <button class="chip food-chip" data-f="animal_cat" aria-pressed="false">貓</button>
@@ -277,7 +272,7 @@
       </div>
     </div>
     <div class="filter-group">
-      <div class="fg-label">⑥ 素食友善 <span>— 全素、蛋奶素、五辛、葷素皆可</span></div>
+      <div class="fg-label">⑥ 素食友善</div>
       <div class="filters" style="margin:4px 0 0">
         <button class="chip food-chip" data-f="veg" aria-pressed="false">全部素食友善</button>
         <button class="chip food-chip" data-f="veg_vegan" aria-pressed="false">全素 Vegan</button>
@@ -286,25 +281,14 @@
         <button class="chip food-chip" data-f="veg_flex" aria-pressed="false">葷素皆可</button>
       </div>
     </div>
-    <div class="oknote"><b>素食分級先看懂：</b>
-      <ul class="tight">
-        <li><b>全素 Vegan：</b>不用蛋、奶與動物性食材。</li>
-        <li><b>蛋奶素：</b>可吃蛋與奶製品。</li>
-        <li><b>五辛素：</b>Vegan 不等於無五辛，不吃蔥蒜洋蔥韭菜要另外確認能不能去五辛。</li>
-        <li><b>湯底先確認：</b>葷店的「素食選項」湯底可能含豬骨、柴魚或雞湯，點餐前先問。</li>
-        <li><b>日文求助句：</b>「ベジタリアン対応のメニューはありますか？」（Bejitarian taiō no menyū wa arimasu ka?＝有素食者可以吃的菜單嗎？） <button class="btn sm ghost" type="button" onclick="goPage('japanese')">看實用日文「過敏・飲食禁忌」情境</button></li>
-      </ul>
-    </div>
     <div class="filter-group">
-      <div class="fg-label">⑦ 平價大份量・學生食堂 <span>— オモウマい店介紹＋ワンコイン午餐</span></div>
+      <div class="fg-label">⑦ 平價大份量・學生食堂</div>
       <div class="filters" style="margin:4px 0 0">
         <button class="chip food-chip" data-f="cheap" aria-pressed="false">全部平價大份量</button>
         <button class="chip food-chip" data-f="cheap_omo" aria-pressed="false">オモウマい店介紹</button>
         <button class="chip food-chip" data-f="cheap_one" aria-pressed="false">ワンコイン午餐 ¥500 左右</button>
       </div>
     </div>
-    <div class="oknote"><b>來源：</b>前半是「オモウマい店」介紹過的福岡市區 10 家（郊區 3 家離博多太遠不排），後半是 ¥500 左右的ワンコイン午餐。價格為播出／查證當年價。</div>
-    <div class="note"><b>提醒：</b>多為小店面、座位少；現金 only 的店先備零錢；午餐尖峰 12:00–13:00 要排隊，11:30 前或 13:00 後去；ワンコイン午餐多只在平日供應。</div>
     <p class="food-count" id="foodCount"></p>
     <div class="cards" id="foodCards" style="margin-top:10px"></div>
     <p class="small hidden" id="foodEmpty">這個分類目前沒有店家，試試其他分類。</p>
@@ -315,18 +299,7 @@
 <div class="page" id="page-tours">
   <section class="block" style="margin-top:0">
     <h2>一日遊・旅行團推薦（Klook／KKday 福岡出發）</h2>
-    <p class="small">集合點多在博多站筑紫口「羅森 福岡東方飯店」前。價格為參考價，以下訂頁為準。山口三點（秋吉洞、元乃隅稻成神社、角島大橋）離博多較遠，這次不排。</p>
-    <div class="oknote"><b>先講結論</b>
-      <ul class="tight">
-        <li><b>2/22 高千穗＋阿蘇已訂：</b>照訂單集合即可，別重複下訂。</li>
-        <li><b>太宰府＋柳川自己去最划算：</b>西鐵套票一人約 NT$785，含車票＋柳川遊船＋梅枝餅，不用跟團。</li>
-        <li><b>由布院、熊本、北九州選團看有沒有含列車／遊船：</b>由布院之森、南阿蘇鐵道要劃位，跟團幫你處理票。</li>
-        <li><b>包車最彈性：</b>14 座車 10 小時約 NT$12,925–19,658 起／台，行程與集合時間自己定。</li>
-      </ul>
-    </div>
-    <div class="note"><b>訂團前必看：</b>拼團遲到逾時不候、不退款；前一天 17:00–21:00 供應商寄導遊與集合資訊，檢查垃圾郵件。山區車程單程 2–3 小時，備暈車藥、好走的鞋與保暖外套。</div>
     <div class="filter-group">
-      <div class="fg-label">依路線篩選 </div>
       <div class="filters" style="margin:4px 0 0">
         <button class="chip tour-chip" data-t="all" aria-pressed="true">全部顯示</button>
         <button class="chip tour-chip" data-t="takachiho" aria-pressed="false">高千穗＋阿蘇</button>
@@ -342,11 +315,11 @@
     <p class="food-count" id="tourCount"></p>
     <div class="cards" id="tourCards" style="margin-top:10px"></div>
     <p class="small hidden" id="tourEmpty">這個路線目前沒有團，試試其他路線。</p>
+    <div class="note"><b>訂團前必看：</b>拼團遲到逾時不候、不退款；前一天 17:00–21:00 供應商寄導遊與集合資訊，檢查垃圾郵件。山區車程單程 2–3 小時，備暈車藥、好走的鞋與保暖外套。</div>
   </section>
 
   <section class="block">
     <h2>一日遊快速比較表</h2>
-    <p class="small">價格為參考價，以下訂頁為準。</p>
     <table>
       <tr><th>路線</th><th>平台</th><th>參考價／人</th><th>時長</th><th>集合</th><th>亮點</th></tr>
       <tr><td><b>高千穗＋阿蘇（已訂）</b></td><td>Klook</td><td>NT$1,456 起</td><td>約 10 小時</td><td>07:50 羅森東方飯店</td><td>高千穗遊船可選、草千里</td></tr>
@@ -366,7 +339,6 @@
 <div class="page" id="page-spots">
   <section class="block" style="margin-top:0">
     <h2>景點篩選</h2>
-    <p class="small">依興趣點選（可複選），再搭配縣市與車程。紫色「小眾」是在地私房景點。<b>期間限定：</b>宮地嶽神社「光之道」2 月下旬出現，剛好撞上這趟。</p>
     <div class="filters" id="catFilters">
       <button class="chip" data-c="niche" aria-pressed="false">小眾私房景點</button>
       <button class="chip" data-c="shopping" aria-pressed="false">購物逛街</button>
@@ -412,7 +384,6 @@
 <div class="page" id="page-pass">
   <section class="block" style="margin-top:0">
     <h2>交通票券怎麼選（先試算，再決定）</h2>
-    <p class="small">2/22 巴士一日遊、2/24 市區聚餐用不到 JR Pass。買不買只看自由日搭幾趟長程 JR，先試算：</p>
     <div class="calc" id="passCalc">
       <b>勾選你預計會搭的長程（來回估算，指定席一般期票價）</b>
       <label><input type="checkbox" class="trip" value="11680"> 博多 ⇄ 熊本（新幹線）約 ¥11,680</label>
@@ -454,7 +425,6 @@
       <tr><td><b>FUKUOKA TOURIST CITY PASS</b></td><td>市內版 ¥2,500／＋太宰府版 ¥2,800</td><td>地鐵＋西鐵巴士＋西鐵電車一日無限搭＋景點優惠</td><td>一天內會狂搭地鐵＋巴士＋去太宰府的人才回本；只去太宰府請買上面的 ¥1,000 散策套票</td></tr>
       <tr><td><b>西鐵巴士福岡市 1 日券</b></td><td>¥1,200</td><td>福岡市區西鐵巴士一日無限搭</td><td>糸島、百道濱等以巴士為主的日子（注意糸島部分是昭和巴士，不在此券範圍）</td></tr>
     </table>
-    <p class="small">票價為參考價，出發前確認官網售價。</p>
     <a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.jathao.com/2020/06/fukuoka-public-transport.html">福岡交通與優惠券總整理</a>
   </section>
 
@@ -469,7 +439,6 @@
   <section class="block" style="margin-top:0">
     <h2>購物折扣券總覽</h2>
     <div class="note"><b>退稅新制（2026/11/1 起）：</b>結帳先付含稅價，出境時在機場（托運前）掃護照完成海關確認後退稅。帶護照正本（或 Visit Japan Web QR），同店同日滿 ¥5,000 可辦，離境期限購買後 90 天內。折扣券 5–7% 結帳當下直接折，可疊加。</div>
-    <p class="small"><b>使用方式：</b>結帳前開官方券頁讓店員掃碼，多數不接受截圖，先存書籤、現場用網路開啟。</p>
     <a class="btn sm" target="_blank" rel="noopener" href="https://watabi.org/articles/japan-discount-coupons-guide">官方領券連結總整理（藥妝・電器・唐吉訶德掃碼券）</a>
   </section>
   <div class="coupon-grid" id="couponGrid"></div>
@@ -489,17 +458,7 @@
 <div class="page" id="page-chains">
   <section class="block" style="margin-top:0">
     <h2>連鎖店・生活購物</h2>
-    <p class="small">每天用得到的底盤：連鎖餐飲、超商、便宜超市、百貨、ANIME 周邊。地點以博多站與天神為主；快閃聯名在「期間限定」分頁。</p>
-    <div class="oknote"><b>先講結論</b>
-      <ul class="tight">
-        <li><b>正餐沒訂到位：</b>松屋、すき家、吉野家、サイゼリヤ先頂上，便宜出餐快。</li>
-        <li><b>早餐・宵夜：</b>7-Eleven、LAWSON、FamilyMart 輪流，飯糰、炸物、甜點各有強項。</li>
-        <li><b>零食補貨：</b>LOPIA（博多 Yodobashi 4F）與業務超市比價，散裝零食最便宜；禮盒回博多站買。</li>
-        <li><b>ANIME 主攻天神：</b>animate 本店在ラシック福岡天神 8F，PARCO 8F 是 ANNEX，別跑錯。</li>
-      </ul>
-    </div>
     <div class="filter-group">
-      <div class="fg-label">依類型篩選 </div>
       <div class="filters" style="margin:4px 0 0">
         <button class="chip chain-chip" data-h="all" aria-pressed="true">全部顯示</button>
         <button class="chip chain-chip" data-h="foodchain" aria-pressed="false">連鎖餐飲</button>
@@ -540,16 +499,7 @@
 <div class="page" id="page-digs">
   <section class="block" style="margin-top:0">
     <h2>挖寶・選物・古著</h2>
-    <p class="small">生活雜貨、日系服飾、二手古著、電視介紹隱匿店。天神・大名密度最高，留半天慢慢逛。每張卡標公休日。</p>
-    <div class="oknote"><b>電視介紹來源：</b>テレビ西日本「ももち浜ストア」的「ヒマつ武士」「路地裏の名店」等單元，官方「お店情報」頁可查播出店家（tnc.co.jp/store/shop）。這類店不一定有品牌、可能很隱匿；非節目介紹的會另外標示。</div>
-    <div class="oknote"><b>竹編・工藝小物提醒</b>
-      <ul class="tight">
-        <li>別府竹細工是大分名產；天神工藝選物店（中川政七商店、BBB POTTERS）與博多站也找得到竹編小物。</li>
-        <li><b>使用者推薦：</b>之前去過的竹編生活物品店，店名待補上，補上後再查證地址與公休日。</li>
-      </ul>
-    </div>
     <div class="filter-group">
-      <div class="fg-label">依類型篩選</div>
       <div class="filters" style="margin:4px 0 0">
         <button class="chip dig-chip" data-g="all" aria-pressed="true">全部顯示</button>
         <button class="chip dig-chip" data-g="zakka" aria-pressed="false">生活雜貨・選物</button>
@@ -557,13 +507,6 @@
         <button class="chip dig-chip" data-g="vintage" aria-pressed="false">二手古著</button>
         <button class="chip dig-chip" data-g="tv" aria-pressed="false">電視介紹・隱匿挖寶店</button>
       </div>
-    </div>
-    <div class="oknote hidden" id="fashionBlock"><b>使用者喜歡的日系休閒品牌＋同風格推薦</b>
-      <ul class="tight">
-        <li>先列喜歡的 LAKOLE、niko and...、HARE、CIAOPANIC、earth，再補同風格品牌。單品約 ¥2,000–¥8,000，LAKOLE 生活雜貨 ¥300 起；免稅門檻約 ¥5,000 起。</li>
-        <li><b>品牌巡禮路線：</b>Solaria Plaza 逛 HARE、LOWRYS FARM、DOORS、Heather、JEANASIS、KBF、moussy、SLY；福岡 PARCO 逛 HARE、URBAN RESEARCH、FREAK’S STORE、WEGO、SPINNS（2/28 閉館，這趟最後一週）；Canal City 逛 LAKOLE、niko and...、GLOBAL WORK、RAGEBLUE；mina 天神逛 UNIQLO、GU；博多站 AMU 逛 URBAN RESEARCH、DOORS、FREAK’S STORE。</li>
-        <li><b>注意：</b>CIAOPANIC Solaria 店不在現行名單、earth 市區無查證分店、LEPSIM mina 天神店 2022 年閉店，卡片上有現況。Ray Cassin 福岡無分店，不列。</li>
-      </ul>
     </div>
     <p class="food-count" id="digCount"></p>
     <div class="cards" id="digCards" style="margin-top:10px"></div>
@@ -592,21 +535,12 @@
 <div class="page" id="page-limited">
   <section class="block" style="margin-top:0">
     <h2>期間限定</h2>
-    <p class="small">有截止日期的東西集中這頁：PARCO 最後營業週、animate 聯名檔期、二月草莓與梅花季商品、超商週替聯名零食。</p>
-    <div class="oknote"><b>這趟最該先鎖定的三件</b>
-      <ul class="tight">
-        <li><b>福岡 PARCO 最後一週：</b>營業到 2027/2/28，animate ANNEX、ちいかわらんど都在裡面，排 2/21 或 2/23，不要拖到 2/25。</li>
-        <li><b>MAPPA EXPO：</b>2027/1/30–3/28 福岡亞洲美術館，前賣 ¥2,000／當日 ¥2,200，週三休館（2/24 去不了）。詳見「雨天備案」。</li>
-        <li><b>宮地嶽神社「光之道」：</b>2 月下旬夕陽對準參道，下午先領整理券。詳見「景點篩選」。</li>
-      </ul>
-    </div>
     <p class="food-count" id="limitedCount"></p>
     <div class="cards" id="limitedCards" style="margin-top:10px"></div>
   </section>
 
   <section class="block">
     <h2>期間限定雷達：出發前這樣追</h2>
-    <p class="small">照時間查，不要等資訊自己來。</p>
     <table>
       <tr><th style="min-width:110px">時間</th><th>要查什麼</th><th>去哪查</th></tr>
       <tr><td><b>出發前 30 天</b><br>約 2027/1/20</td><td>animate Cafe 當期聯名是哪個 IP、要不要抽選預約；Space Galleria 有料展覽檔期；PARCO／AMU PLAZA／博多 Marui 的 Pop-up 排程；百貨地下街的草莓與甜點祭</td><td>animate 官網活動頁、各商場官網 Events、IP 官方 X（Twitter）</td></tr>
@@ -626,7 +560,6 @@
 <div class="page" id="page-fun">
   <section class="block" style="margin-top:0">
     <h2>娛樂總覽</h2>
-    <p class="small">點分類跳到該分頁。深夜組合在「深夜夜遊」，室內行程在「雨天備案」。</p>
     <div class="cards" style="margin-top:14px">
       <article class="card"><div class="head"><h3>Karaoke</h3><span class="area">5 家</span></div><p class="desc">五家連鎖推薦分店，會員比較表在該頁卡片下方。</p><div class="links"><button class="btn sm" type="button" onclick="goPage('karaoke')">查看 Karaoke 推薦</button></div></article>
       <article class="card"><div class="head"><h3>錢湯・大眾湯</h3><span class="area">6 處</span></div><p class="desc">鶴亀湯、本庄湯、波葉の湯、八百治の湯、照葉 Spa Resort，含公休日。</p><div class="links"><button class="btn sm" type="button" onclick="goPage('sento')">查看錢湯・大眾湯推薦</button></div></article>
@@ -642,13 +575,11 @@
 <div class="page" id="page-karaoke">
   <section class="block" style="margin-top:0">
     <h2>Karaoke</h2>
-    <p class="small">五家連鎖推薦分店，會員比較表在卡片下方。</p>
     <p class="food-count" id="karaokeCount"></p>
     <div class="cards" id="karaokeCards" style="margin-top:10px"></div>
   </section>
   <section class="block">
     <h2>Karaoke 價格與會員比較（海外旅客能不能加會員？）</h2>
-    <p class="small"><b>先講結論：</b>會員價比一般價便宜約 25–40%。JOYSOUND 直營店有海外旅客「免註冊會員 Pass」。以人頭計價、每 30 分鐘計費，多數一人一杯飲料制，飲料錢一起算。</p>
     <div style="overflow-x:auto">
     <table>
       <tr><th style="min-width:120px">連鎖</th><th>價格感（每人・含稅參考）</th><th>海外旅客加會員</th><th>特色</th></tr>
@@ -671,7 +602,6 @@
 <div class="page" id="page-sento">
   <section class="block" style="margin-top:0">
     <h2>錢湯・大眾湯</h2>
-    <p class="small">每家都有公休日，卡片已標明，先對日期。</p>
     <p class="food-count" id="sentoCount"></p>
     <div class="cards" id="sentoCards" style="margin-top:10px"></div>
     <div class="note"><b>提醒：</b>博多「万葉の湯」2024 年 8 月已閉館，別照舊攻略去。錢湯入浴料大人 ¥550，自備毛巾與盥洗用品（或現場買）；先洗淨身體再入池、毛巾不入水。</div>
@@ -682,7 +612,6 @@
 <div class="page" id="page-live">
   <section class="block" style="margin-top:0">
     <h2>音樂祭・Live House</h2>
-    <p class="small">2/20–2/25 已公布演出，場次表在卡片下方。</p>
     <p class="food-count" id="liveCount"></p>
     <div class="cards" id="liveCards" style="margin-top:10px"></div>
   </section>
@@ -712,12 +641,10 @@
 <div class="page" id="page-market">
   <section class="block" style="margin-top:0">
     <h2>市集・市場（在地人版）</h2>
-    <p class="small">三類：在地市場（天天有）、假日跳蚤市集（每月不定期）、神社蚤之市（每月一次）。柳橋連合市場週日與祝日休，唐戶市場週末最熱鬧。</p>
   </section>
 
   <section class="block">
     <h2>2/20–2/25 剛好碰得到：在地活動表</h2>
-    <p class="small">只列這趟碰得到的活動，按日期排。</p>
     <div style="overflow-x:auto">
     <table>
       <tr><th style="min-width:96px">日期</th><th>活動</th><th>地點・內容</th><th>排法</th></tr>
@@ -734,21 +661,18 @@
 
   <section class="block">
     <h2>在地市場（天天有）</h2>
-    <p class="small">在地人買菜、吃早餐的市場，各有公休日。</p>
     <p class="food-count" id="marketLocalCount"></p>
     <div class="cards" id="marketLocalCards" style="margin-top:10px"></div>
   </section>
 
   <section class="block">
     <h2>假日跳蚤市集（每月不定期）</h2>
-    <p class="small">約每月一次，日期未公布的出發前確認主辦公告。</p>
     <p class="food-count" id="marketFleaCount"></p>
     <div class="cards" id="marketFleaCards" style="margin-top:10px"></div>
   </section>
 
   <section class="block">
     <h2>神社蚤之市（每月一次）</h2>
-    <p class="small">神社參道蚤之市，每月一次；護國神社那場這次碰不到。</p>
     <p class="food-count" id="marketShrineCount"></p>
     <div class="cards" id="marketShrineCards" style="margin-top:10px"></div>
   </section>
@@ -758,7 +682,6 @@
 <div class="page" id="page-cinema">
   <section class="block" style="margin-top:0">
     <h2>電影院</h2>
-    <p class="small">日片多為日文字幕或無字幕，不懂日文選洋片字幕版；動畫劇場版常有入場特典。</p>
     <p class="food-count" id="cinemaCount"></p>
     <div class="cards" id="cinemaCards" style="margin-top:10px"></div>
   </section>
@@ -768,7 +691,6 @@
 <div class="page" id="page-night">
   <section class="block" style="margin-top:0">
     <h2>深夜夜遊</h2>
-    <p class="small">屋台、夜景、夜間遊船、敞篷巴士、深夜補給線，集中在中洲與博多灣。2/22 一日遊 07:50 集合，前一晚別玩過頭。</p>
     <p class="food-count" id="nightCount"></p>
     <div class="cards" id="nightCards" style="margin-top:10px"></div>
   </section>
@@ -801,32 +723,22 @@
 <div class="page" id="page-morning">
   <section class="block" style="margin-top:0">
     <h2>晨間・早起</h2>
-    <p class="small">給早起的人：排隊麵包店、散步路跑、早市早餐。</p>
-    <div class="note"><b>出門前先看：</b>
-      <ul class="tight">
-        <li><b>2/22 不要排晨間行程：</b>07:50 集合出發去阿蘇・高千穗，這天只在飯店附近買咖啡、吃超商早餐。</li>
-        <li><b>清晨很冷：</b>2 月清晨約 3–5°C，穿保暖外套、戴圍巾或手套；路跑先室內熱身。</li>
-      </ul>
-    </div>
   </section>
 
   <section class="block">
     <h2>早起排隊麵包店</h2>
-    <p class="small">開店前就有人排隊、熱門品項中午前後賣完。開店前 15–30 分鐘到，先買招牌品項。</p>
     <p class="food-count" id="mbakeryCount"></p>
     <div class="cards" id="mbakeryCards" style="margin-top:10px"></div>
   </section>
 
   <section class="block">
     <h2>晨間散步・路跑・運動</h2>
-    <p class="small">以飯店為起點：近的櫛田神社與那珂川沿岸，跑一圈去大濠公園，看海去百道濱。卡片有距離、時間與補水點。</p>
     <p class="food-count" id="mwalkCount"></p>
     <div class="cards" id="mwalkCards" style="margin-top:10px"></div>
   </section>
 
   <section class="block">
     <h2>晨間美食・早市早餐</h2>
-    <p class="small">柳橋市場海鮮丼、博多站熱烏龍麵、飯店旁咖啡店。市場週日與祝日休，先對日期。</p>
     <p class="food-count" id="mfoodCount"></p>
     <div class="cards" id="mfoodCards" style="margin-top:10px"></div>
   </section>
@@ -836,7 +748,6 @@
 <div class="page" id="page-rainy">
   <section class="block" style="margin-top:0">
     <h2>雨天備案</h2>
-    <p class="small">全室內版本：美術館、博物館、展覽、水族館，附「哪天去不撞休館日」對照表。商場在「連鎖店・生活購物」，白天 Karaoke 在「Karaoke」分頁。</p>
     <p class="food-count" id="rainyCount"></p>
     <div class="cards" id="rainyCards" style="margin-top:10px"></div>
   </section>
@@ -861,15 +772,6 @@
 <div class="page" id="page-omiyage">
   <section class="block" style="margin-top:0">
     <h2>伴手禮推薦：買什麼、在哪買最划算</h2>
-    <p class="small">價格為含稅參考價（機場免稅店為免稅價），賞味期限以包裝標示為準。</p>
-    <div class="oknote"><b>哪裡買最便宜？同款禮盒比價結論</b><ul class="tight">
-      <li><b>最便宜：機場國際線出境後免稅店</b> — 直接免稅價，省 10% 消費稅。品項較少、熱門品可能缺貨，只適合補買。</li>
-      <li><b>最齊全：JR 博多站（首選）</b> — MING 名店街＋DEITOS＋博多阪急 B1，九州名產幾乎全到齊。主力在這裡買齊。</li>
-      <li><b>機場國內線 2F：</b>有機場限定，但含稅非免稅，且與國際線不同航廈（接駁巴士約 10 分）。</li>
-      <li><b>零食散裝最便宜：超市・唐吉訶德・藥妝店</b> — 比車站禮盒店便宜，可疊唐吉折扣券；無禮盒包裝，適合自用。</li>
-      <li><b>天神百貨地下街：</b>送禮體面、單價最高，適合重要對象的單盒精品。</li>
-      <li><b>神社授與所：</b>御守只有各神社買得到，機場與博多站都沒有，參拜當天請回。</li>
-    </ul></div>
     <div style="display:flex;flex-wrap:wrap;gap:6px">
       <a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.japantraveltw.com/archives/38194">伴手禮價格・期限・購買位置整理</a>
       <a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.bubu-jp.com/archives/55201">福岡必買 10 款實吃心得</a>
@@ -895,7 +797,6 @@
 
   <section class="block">
     <h2>推薦清單（甜 → 鹹 → 在地限定 → 御守）</h2>
-    <p class="small">「福岡必買特色」是福岡才買得到的味道；「神社御守・緣起物」是授與所才請得到的御守。</p>
     <div class="filters" id="omiFilters">
       <button class="chip omi-chip" data-o="all" aria-pressed="true">全部</button>
       <button class="chip omi-chip" data-o="fukuoka" aria-pressed="false">福岡必買特色</button>
@@ -906,7 +807,7 @@
       <button class="chip omi-chip" data-o="strawberry" aria-pressed="false">甘王草莓・季節限定</button>
     </div>
     <div class="identity-filter" id="omiIdentityFilter">
-      <div class="fg-label">依身分挑御守 <span>— 點身分只顯示適合的御守</span></div>
+      <div class="fg-label">依身分挑御守</div>
       <div class="filters">
         <button class="chip ident-chip" data-ident="all" aria-pressed="true">全部身分</button>
         <button class="chip ident-chip" data-ident="grad" aria-pressed="false">研究生／考生</button>
@@ -918,7 +819,6 @@
         <button class="chip ident-chip" data-ident="health" aria-pressed="false">長輩／家人健康</button>
         <button class="chip ident-chip" data-ident="parent" aria-pressed="false">考生家長／送禮給考生</button>
       </div>
-      <p class="ident-note" id="omiIdentNote">目前顯示全部。</p>
     </div>
     <div class="cards" id="omiCards"></div>
   </section>
@@ -935,7 +835,6 @@
 
   <section class="block">
     <h2>追星・推し活參拜小提醒</h2>
-    <p class="small">福岡在地首選竈門神社（太宰府附近）：勾玉結緣守對應推しとのご縁、抽票、好位子。2/25 去太宰府順路去；太宰府開運御守、心守、夢守對應目標，交通安全御守對應遠征平安。用上方「依身分挑御守」點「追星／推し活」只看這幾張。</p>
     <ul class="tight">
       <li><b>願望分三種：</b>①抽票中選 ②神席／好位子 ③推し活躍順利、遠征平安。勾玉結緣守對應推しとのご縁。</li>
       <li><b>時機：</b>抽票前去拜。</li>
@@ -950,7 +849,6 @@
 <div class="page" id="page-sim">
   <section class="block" style="margin-top:0">
     <h2>上網 eSIM：便宜與安全性比較</h2>
-    <p class="small">6 天行程（2027/2/20–2/25）買 7 天方案剛好。2026 年 12 月查價，以下單時結帳頁為準。買前撥 *#06#，有 EID 才支援 eSIM。</p>
     <table>
       <tr><th>通路</th><th>7 天價格</th><th>線路</th><th>吃到飽降速</th><th>退款／取消</th><th>客服</th></tr>
       <tr><td><b>KKday</b></td><td>每日 2GB NT$310（目前查到最便宜）；無限流量 NT$518</td><td>漫遊（中國移動香港）</td><td>每日型用完降速；無限方案下單前看商品頁</td><td>訂購後不可退款</td><td>未查證</td></tr>
@@ -963,7 +861,6 @@
       <tr><td><b>Shopee 蝦皮</b></td><td>依賣家與規格，常比平台便宜，下單前比價</td><td>依賣家（SoftBank／KDDI／Docomo 都有）</td><td>每日型用完多降 128kbps</td><td>選有蝦皮安心退的賣家；兌換後多不可退</td><td>賣家聊聊（中文）</td></tr>
     </table>
     <p class="small">Klook 注意：Pixel 與 iPad 用每日流量方案不能開熱點，要分享改總量方案。</p>
-    <div class="oknote"><b>結論：</b>預算優先選 KKday 每日 2GB（NT$310）或 Trip.com 總量 10GB（NT$225）；用量大要開熱點選威訊原生吃到飽（NT$809）或 Trip.com 無限（NT$410）；怕買錯選 Klook（退款最寬）；蝦皮找便宜要看賣家評價。</div>
     <h2>安全性提醒</h2>
     <ul class="tight">
       <li>只在官方平台或評價好的賣家買，不要買來路不明的 QR code；太便宜又沒評價的不要買。</li>
@@ -978,18 +875,15 @@
 <div class="page" id="page-japanese">
   <section class="block" style="margin-top:0">
     <h2>實用旅行日文 — 照著念就好</h2>
-    <p class="small">每張卡四層：中文 → 日文 → 平假名 → 羅馬拼音，全部禮貌語氣。不敢開口就把手機畫面指給對方看。</p>
-    <div class="jp-speak-note">點「朗讀」聽日文語音（ja-JP、語速稍慢），再點一次停止。</div>
     <div class="jp-voice-hint hidden" id="jpVoiceHint"><b>小提醒：</b>這台裝置目前沒有偵測到日文語音，朗讀還是可以播放，但發音可能不夠準確。到手機「設定」裡下載日文語音（iPhone：設定 → 輔助使用 → 朗讀內容 → 聲音 → 日文；Android：設定 → 語言與輸入 → 文字轉語音 → 日文）後，發音會更自然、更準。</div>
     <div class="jp-voice-hint hidden" id="jpNoSpeechHint"><b>小提醒：</b>這個瀏覽器不支援內建語音朗讀，請改用 Safari 或 Chrome 開啟這一頁，或照著平假名與羅馬拼音自己念、把畫面指給對方看也可以。</div>
     <div class="jp-intro-grid">
-      <div class="jp-tip"><b>萬用開場白：すみません</b><p class="small"><b>萬用開場白 すみません：</b>問路、叫店員、借過先說這句。</p></div>
-      <div class="jp-tip"><b>萬用結尾：お願いします</b><p class="small"><b>萬用結尾 お願いします：</b>點餐、買票、拜託幫忙，句尾加這句就很禮貌。指著東西說「これ、お願いします」也能通。</p></div>
-      <div class="jp-tip"><b>○○ 就是要換掉的部分</b><p class="small"><b>○○ 是空格：</b>換成地名、食物或人數就好。</p></div>
-      <div class="jp-tip"><b>發音小抄</b><p class="small"><b>發音小抄：</b>tsu 念「粗」、fu 念「夫」、r 是輕彈舌；長音多停一拍，促音っ先停頓。</p></div>
+      <div class="jp-tip"><b>萬用開場白：すみません</b></div>
+      <div class="jp-tip"><b>萬用結尾：お願いします</b></div>
+      <div class="jp-tip"><b>○○ 就是要換掉的部分</b></div>
+      <div class="jp-tip"><b>發音小抄</b></div>
     </div>
     <div class="filter-group">
-      <div class="fg-label">依情境篩選 </div>
       <div class="filters" style="margin:4px 0 0">
         <button class="chip jp-chip" data-j="all" aria-pressed="true">全部顯示</button>
         <button class="chip jp-chip" data-j="greeting" aria-pressed="false">打招呼・基本禮貌</button>

@@ -70,8 +70,10 @@ on the site, search results also link out to Google Maps and Google.
     table: the cable car and slope car are fully suspended 2027/2/15–2/26
     for inspection, so it cannot be visited on this trip; 久住花公園 is
     closed in winter and the 芥屋 boat tour is suspended in winter, also
-    marked on their cards. The day-tours page opens with a one-line note
-    that three Yamaguchi spots are not scheduled this time.
+    marked on their cards. (The three Yamaguchi spots — 秋吉洞, 元乃隅稻成
+    神社, 角島大橋 — are not scheduled this trip; the note saying so was
+    removed with the page intros in the 2026-12-11 follow-up declutter
+    pass, and the spots are not listed as cards.)
   - **美食 / Food** — Tabelog-first recommendations with Tabelog scores and
     Hyakumeiten (百名店) marks where applicable. Categories include ramen and
     other local food, desserts (matcha, pudding, cake, bread, pancakes, ice
@@ -83,14 +85,19 @@ on the site, search results also link out to Google Maps and Google.
     博多華味鳥 (mizutaki hot pot), 元祖博多めんたい重, 博多一雙, and
     博多シーフード うお田 (mentaiko tamagoyaki salmon-roe don).
     There is also a **咖啡廳 / Cafes**
-    filter group (23 cafes in total: the original 12 — specialty shops such
+    filter group (25 cafes in total: the original 12 — specialty shops such
     as REC COFFEE, 豆香洞,
     FILTER SUPPLY and FUK COFFEE, plus chains Tully's Coffee, Starbucks
     and Komeda, and kissaten such as Brasileiro — plus Blue Bottle Coffee
     福岡天神カフェ (Kyushu No. 1, 2024-02-09, inside Kego Shrine) and
     博多カフェ (Kyushu No. 2, 2026-07-21, Hakata Station front; cashless
     only), both with verified reference prices: drip from ¥594 / ¥630,
-    latte from ¥690). Two more filter groups
+    latte from ¥690; plus FUGLEN FUKUOKA (Hakata Station East, Mon–Thu
+    7:00–20:00, Fri 7:00–22:00, Sat–Sun / holidays 8:00–22:00, about
+    ¥1,000–1,999, cocktails Fri–Sun / holidays 18:00–22:00) and FUGLEN
+    KEYAKI DŌRI (Akasaka, Sun–Tue 7:00–22:00, Wed–Sat 7:00–24:00, no
+    closed days; price unverified so no price is listed), both added
+    2026-12-11 in the 精品・自家烘焙 group). Two more filter groups
     were added on 2026-12-11: **動物咖啡廳 / Animal cafes** (9 shops —
     cat cafes Keurig Daimyo / MOCHA Tenjin-Daimyo / Keurig Tenjin LOFT,
     dog cafes Samoyed Park / moffle / Bichon Frise Island / ANELLA CAFE,
@@ -125,8 +132,8 @@ on the site, search results also link out to Google Maps and Google.
     Nagasaki, Kitakyushu, Itoshima and a chartered-van option),
     each with its verified booking link, meeting point and time, and
     cancellation notes. The 2/22 Klook Takachiho tour the group already
-    booked is listed first so nobody books it twice. The page opens with a
-    one-line note that three Yamaguchi spots are not scheduled this time.
+    booked is listed first so nobody books it twice. (The three Yamaguchi
+    spots are not scheduled this trip; they are not listed as cards.)
 - **購物 (Shopping)**
   - **連鎖店・生活購物 / Chain stores & daily shopping** — Chain restaurants
     (Matsuya, Sukiya, Saizeriya), convenience stores (7-Eleven, Lawson,
@@ -243,9 +250,10 @@ on the site, search results also link out to Google Maps and Google.
     (KKday, Klook, Trip.com, 威訊, DJB Plus, Saily, Airalo, Shopee) with
     7-day prices, network type, throttling, refund / cancellation and
     customer service (prices checked December 2026; Shopee lists seller
-    selection rules only, no unverified price). One-line conclusion plus
-    safety reminders (buy only from official platforms or well-reviewed
-    sellers, never buy QR codes of unknown origin).
+    selection rules only, no unverified price). The one-line conclusion
+    was removed in the 2026-12-11 follow-up declutter pass; the safety
+    reminders (buy only from official platforms or well-reviewed
+    sellers, never buy QR codes of unknown origin) remain.
   - **實用旅行日文 / Practical travel Japanese** — 81 polite Japanese
     phrases across 10 situations (greetings, ordering, allergies, transport,
     directions, shopping and outfit help, hotel, payment, photos, emergencies).
@@ -286,6 +294,19 @@ one highlight line plus address / hours / price / closed days / transport
 19,702 characters (about −44%). All 369 cards were kept; the raw data
 and rendered text contain none of 「11 人」「11人」「分組」「團體」「團員」
 「人多」 (the travel-Japanese numbers card now says 「11 位」).
+Follow-up pass, 2026-12-11: every page intro paragraph, every
+「先講結論」-style box (day tours, chains, souvenir price comparison,
+eSIM conclusion, limited-time top 3, vegetarian grading, cheap-portion
+source note, digs TV source and brand-route boxes, morning "before you
+go out" note, Karaoke conclusion) and the small text under filter rows
+were deleted entirely — each page now goes straight from its title to
+the filter chips and then the cards. The same pass added 2 FUGLEN cafe
+cards (FUGLEN FUKUOKA and FUGLEN KEYAKI DŌRI, see the Cafes section),
+bringing the card total to 371. The overview closed-day table, daily
+itinerary, comparison tables, JR Pass calculator, eSIM 8-provider table,
+coupons, market / event tables, omamori identity recommendations, the
+追星 category, Blue Bottle, closed-day fields, digs and TV-introduced
+shops, and the practical-Japanese phrases were all kept.
 
 ## How to view / 怎麼看
 
