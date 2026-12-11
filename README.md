@@ -36,7 +36,15 @@ on the site, search results also link out to Google Maps and Google.
   Dazaifu Plum Blossom Festival (a once-in-25-years Shikinen Taisai year).
   Added 2026-12-11: a "行程期間公休提醒 (2/20–2/25)" table listing, day
   by day, which recommended spots and shops are closed during the trip,
-  so the group can see at a glance what to avoid each day.
+  so the group can see at a glance what to avoid each day. Updated
+  2026-12-11 (TV edition): the TV-featured shops' verified closed-day
+  conflicts were added to the table — 2/21 大和家, 麺やおの食堂, 王餃子,
+  鉄板居酒屋 一喜 and POETRY READING; 2/22 POETRY READING (second day in
+  a row); 2/23 王餃子 and 一喜 on the Emperor's Birthday holiday; 2/24
+  北キツネの大好物; とんとん義太郎 has no lunch on 2/20–2/21 (lunch is
+  weekdays only, not a full-day closure). A note under the table says the
+  TV-featured shops' conflicts are included and unlisted shops should be
+  checked on their own cards.
 - **探索・美食 (Explore & food)**
   - **九州地圖 / Kyushu map** — A real-shape SVG map of the seven Kyushu prefectures
     (Fukuoka, Saga, Nagasaki, Kumamoto, Oita, Miyazaki, Kagoshima). Click a prefecture
