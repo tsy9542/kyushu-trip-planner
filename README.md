@@ -140,7 +140,27 @@ on the site, search results also link out to Google Maps and Google.
     READING and JIVE CLASSICS, a Daimyo–Akasaka alley-walk note, and a
     "隱匿挖寶店怎麼找" how-to-find-hidden-shops note. The がらくた shop
     from the 2019 broadcast closed on 2019/4/14 and is kept only as a
-    do-not-go reminder card.
+    do-not-go reminder card. Added 2026-12-11 (brands edition): a
+    **使用者喜歡的日系休閒品牌＋同風格推薦** block inside the 日系服飾
+    group — 28 cards, starting with the user's five favourites (LAKOLE
+    Canal City Hakata, niko and... Canal City Hakata, HARE Fukuoka PARCO
+    and Solaria Plaza, CIAOPANIC, earth music&ecology) and adding the
+    same-style Adastria brands (GLOBAL WORK, LOWRYS FARM, LEPSIM,
+    studio CLIP, RAGEBLUE, Heather, JEANASIS, AMERICAN HOLIC,
+    apart by lowrys, BAYFLOW), URBAN RESEARCH group (URBAN RESEARCH
+    PARCO + AMU Hakata, DOORS Solaria, SENSE OF PLACE Tenjin Chikagai,
+    KBF) and others (FREAK'S STORE, AZUL by moussy, moussy, SLY, WEGO,
+    SUPER SPINNS, Green Parks), plus a "天神・博多品牌巡禮路線" route
+    note (Solaria Plaza / PARCO / Canal City / mina Tenjin / AMU Hakata
+    in one pass each). Each card has a verified Fukuoka branch address,
+    hours, closed days converted to 2027/2/20–2/25, price band and
+    minutes from Hakata. Corrections verified 2026-12-11: CIAOPANIC's
+    Solaria Plaza shop is no longer on Solaria's current official shop
+    list; earth has no verified shop in central Fukuoka (Solaria shop
+    closed, AMU Hakata shop not found in the official shop search);
+    LEPSIM mina Tenjin closed in 2022; Ray Cassin has no Fukuoka shop
+    and is not listed. PARCO brands are marked open on 2/25, closing
+    with the mall on 2027/2/28 — this trip is PARCO's final week.
   - **期間限定 / Limited-time only** — Only things with a deadline: Fukuoka
     PARCO's final week (closing 2027-02-28), MAPPA EXPO, seasonal strawberry
     and plum-blossom items, and weekly convenience-store collab snacks, plus a
