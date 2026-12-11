@@ -38,13 +38,15 @@ on the site, search results also link out to Google Maps and Google.
   by day, which recommended spots and shops are closed during the trip,
   so the group can see at a glance what to avoid each day. Updated
   2026-12-11 (TV edition): the TV-featured shops' verified closed-day
-  conflicts were added to the table — 2/21 大和家, 麺やおの食堂, 王餃子,
-  鉄板居酒屋 一喜 and POETRY READING; 2/22 POETRY READING (second day in
-  a row); 2/23 王餃子 and 一喜 on the Emperor's Birthday holiday; 2/24
+  conflicts were added to the table — 2/21 大和家, 麺やおの食堂, 王餃子
+  and POETRY READING; 2/22 POETRY READING (second day in
+  a row); 2/23 王餃子 on the Emperor's Birthday holiday; 2/24
   北キツネの大好物; とんとん義太郎 has no lunch on 2/20–2/21 (lunch is
   weekdays only, not a full-day closure). A note under the table says the
   TV-featured shops' conflicts are included and unlisted shops should be
-  checked on their own cards.
+  checked on their own cards. Updated 2026-12-11 (closed-shop removal):
+  鉄板居酒屋 一喜 was removed from the site and from this table
+  (its 2/21 and 2/23 entries were deleted).
 - **探索・美食 (Explore & food)**
   - **九州地圖 / Kyushu map** — A real-shape SVG map of the seven Kyushu prefectures
     (Fukuoka, Saga, Nagasaki, Kumamoto, Oita, Miyazaki, Kagoshima). Click a prefecture
@@ -109,7 +111,7 @@ on the site, search results also link out to Google Maps and Google.
     Cafe NICE, AIGNON, べじさら食堂 — with a vegetarian grading guide
     全素 / 蛋奶素 / 五辛).
     A third filter group was added on 2026-12-11 (TV edition):
-    **平價大份量・學生食堂 / Cheap big-portion student canteens** (16
+    **平價大份量・學生食堂 / Cheap big-portion student canteens** (15
     cards — 10 shops from the national TV show ヒューマングルメンタリー
     オモウマい店 (Chukyo TV / NTV) that introduced Fukuoka shops: 大和家
     YAMATO 魂 (Fukuoka University area, karaage-don and パワー定食),
@@ -117,16 +119,17 @@ on the site, search results also link out to Google Maps and Google.
     松尾商店 (ramen ¥750 + ¥650 all-you-can-eat half fried rice — the
     ¥650 is an add-on, not the ramen price), 王餃子, 中華料理 知味観,
     魁龍 博多本店, ラーメンファミリー, 屋台まみちゃん, ミスタージョージ
-    and 北キツネの大好物, plus 6 ワンコイン lunch spots around ¥500:
-    鉄板居酒屋 一喜, とんとん義太郎, 気分上々, 喰い気配, しらすくじら
+    and 北キツネの大好物, plus 5 ワンコイン lunch spots around ¥500:
+    とんとん義太郎, 気分上々, 喰い気配, しらすくじら
     and 喫茶・お食事の店 ふじ; the three suburban オモウマい店 shops are
     only mentioned in one line as too far from Hakata for this trip).
     Prices are mostly the broadcast / survey-year prices — confirm before
     going. Corrections verified 2026-12-11: 気分上々 moved to 博多駅前
     1-18-15 (the ¥500 menu at the old 4-4-21 address was the 2008–2012
-    price, current price unverified); 一喜's business status conflicts
-    between sources (Tabelog lists it closed, Hot Pepper still lists it)
-    — call first.
+    price, current price unverified). Removed 2026-12-11: 鉄板居酒屋 一喜
+    was deleted entirely (Tabelog lists it closed, Hot Pepper's official
+    page shows Permanently Closed — the conflict could not be verified,
+    so the card was removed rather than kept with a warning).
   - **一日遊・旅行團 / Day tours** — 12 Klook / KKday day tours from
     Fukuoka (Takachiho + Aso, Yufuin + Beppu, Dazaifu + Yanagawa, Kumamoto,
     Nagasaki, Kitakyushu, Itoshima and a chartered-van option),
@@ -157,14 +160,17 @@ on the site, search results also link out to Google Maps and Google.
     10:00–20:00 when broadcast in 2023), Standard Products 博多バスターミナル店,
     the 4-tsubo Daimyo alley shop じぇいず J's style & living, POETRY
     READING and JIVE CLASSICS, a Daimyo–Akasaka alley-walk note, and a
-    "隱匿挖寶店怎麼找" how-to-find-hidden-shops note. The がらくた shop
-    from the 2019 broadcast closed on 2019/4/14 and is kept only as a
-    do-not-go reminder card. Added 2026-12-11 (brands edition): a
+    "隱匿挖寶店怎麼找" how-to-find-hidden-shops note. Removed 2026-12-11:
+    the がらくた shop from the 2019 broadcast (closed 2019/4/14) was
+    deleted entirely, including its do-not-go reminder card — closed or
+    out-of-business shops are no longer shown on the site. Added
+    2026-12-11 (brands edition): a
     **使用者喜歡的日系休閒品牌＋同風格推薦** block inside the 日系服飾
-    group — 28 cards, starting with the user's five favourites (LAKOLE
+    group — 25 cards, starting with the user's three favourites with
+    verified Fukuoka shops (LAKOLE
     Canal City Hakata, niko and... Canal City Hakata, HARE Fukuoka PARCO
-    and Solaria Plaza, CIAOPANIC, earth music&ecology) and adding the
-    same-style Adastria brands (GLOBAL WORK, LOWRYS FARM, LEPSIM,
+    and Solaria Plaza) and adding the
+    same-style Adastria brands (GLOBAL WORK, LOWRYS FARM,
     studio CLIP, RAGEBLUE, Heather, JEANASIS, AMERICAN HOLIC,
     apart by lowrys, BAYFLOW), URBAN RESEARCH group (URBAN RESEARCH
     PARCO + AMU Hakata, DOORS Solaria, SENSE OF PLACE Tenjin Chikagai,
@@ -173,11 +179,15 @@ on the site, search results also link out to Google Maps and Google.
     note (Solaria Plaza / PARCO / Canal City / mina Tenjin / AMU Hakata
     in one pass each). Each card has a verified Fukuoka branch address,
     hours, closed days converted to 2027/2/20–2/25, price band and
-    minutes from Hakata. Corrections verified 2026-12-11: CIAOPANIC's
-    Solaria Plaza shop is no longer on Solaria's current official shop
-    list; earth has no verified shop in central Fukuoka (Solaria shop
-    closed, AMU Hakata shop not found in the official shop search);
-    LEPSIM mina Tenjin closed in 2022; Ray Cassin has no Fukuoka shop
+    minutes from Hakata. Removed 2026-12-11 (closed-shop removal): the
+    CIAOPANIC, earth music&ecology and LEPSIM cards were deleted entirely
+    — CIAOPANIC's Solaria Plaza shop is no longer on Solaria's current
+    official shop list, earth has no verified shop in central Fukuoka
+    (Solaria shop closed, AMU Hakata shop not found in the official shop
+    search), and LEPSIM mina Tenjin closed in 2022 — and every "earth"
+    mention was cleared from the site, including the AMERICAN HOLIC,
+    Green Parks and URBAN RESEARCH DOORS cards, which were rewritten
+    without it. Ray Cassin has no Fukuoka shop
     and is not listed. PARCO brands are marked open on 2/25, closing
     with the mall on 2027/2/28 — this trip is PARCO's final week.
   - **期間限定 / Limited-time only** — Only things with a deadline: Fukuoka
@@ -277,14 +287,16 @@ overview page's 公休提醒 table collects them day by day. The zoo's rule
 was corrected 2026-12-11: it is closed Mondays, so it is closed 2/22,
 open 2/23 (Tuesday, a public holiday) and open 2/24 — the deferred
 closure does not apply because 2/22 is an ordinary Monday.
-Note on the 2026-12-11 TV edition: the 23 new TV-introduced shops' closing
-days are recorded on their own cards (the CLOSED field in `js/app.js`) and
+Note on the 2026-12-11 TV edition: the 21 remaining TV-introduced shops'
+closing days are recorded on their own cards (the CLOSED field in `js/app.js`) and
 in search — e.g. 大和家 and 麺やおの食堂 are closed Sundays (2/21),
-POETRY READING is closed Sunday–Monday (2/21–2/22), 王餃子 and 一喜 are
-closed Sunday and the 2/23 public holiday, 北キツネの大好物 is closed
+POETRY READING is closed Sunday–Monday (2/21–2/22), 王餃子 is
+closed Sundays and the 2/23 public holiday, 北キツネの大好物 is closed
 Wednesdays (2/24), and 気分上々 has moved (see above). These conflicts
 were also added to the static overview 公休提醒 table in a follow-up
-edit, so the table and the cards now agree.
+edit, so the table and the cards now agree. Two TV-edition shops were
+removed on 2026-12-11 (closed-shop removal): 鉄板居酒屋 一喜 and the
+がらくた reminder card — see the closed-shop removal note below.
 
 Declutter pass, 2026-12-11: all group-size advice was removed from the
 site (the "11 人" notes, group-splitting advice and the group-tips
@@ -307,6 +319,22 @@ itinerary, comparison tables, JR Pass calculator, eSIM 8-provider table,
 coupons, market / event tables, omamori identity recommendations, the
 追星 category, Blue Bottle, closed-day fields, digs and TV-introduced
 shops, and the practical-Japanese phrases were all kept.
+Closed-shop removal pass, 2026-12-11: shops that are closed or out of
+business are no longer shown at all — no card, no closed-day entry, no
+search keyword, no mention in the overview closed-day table. Removed:
+がらくた (closed 2019/4/14), LEPSIM mina 天神店 (closed 2022), earth
+music&ecology ソラリア店 (closed), CIAOPANIC 福岡市區分店 (no shop on
+the current official list), 万葉の湯 (closed 2024-08-28; its reminder
+note in the baths section was also removed) and 鉄板居酒屋 一喜
+(Tabelog lists it closed, Hot Pepper shows Permanently Closed). The
+AMERICAN HOLIC card was rewritten without any earth mention, and every
+"earth" reference was cleared site-wide. The ワンコイン lunch group
+went from 6 to 5 shops and the brands block from 28 to 25 cards,
+bringing the card total from 371 to 366. Kept on purpose: the 皿倉山
+cable-car suspension (2027/2/15–2/26, seasonal inspection), the 久住花公園
+winter closure and the 芥屋 boat winter suspension (seasonal warnings,
+not closures), and the PARCO 2027/2/28 end-of-business notice (the
+mall is still open during the trip).
 
 ## How to view / 怎麼看
 
@@ -350,7 +378,7 @@ js/
                       its own page: karaoke, sento, live, market, cinema,
                       mbakery, mwalk, mfood), TOURS (12 Klook / KKday day
                       tours), PHRASES (81 travel-Japanese phrases), DIGS
-                      (22 treasure-hunting / zakka / vintage cards), CLOSED
+                      (53 treasure-hunting / zakka / vintage cards), CLOSED
                       (verified closing days per spot / shop, shown next to
                       opening hours and collected in the overview's
                       2/20–2/25 closing-day reminder table)
