@@ -36,6 +36,14 @@ header.top{background:var(--card)}
 .filter-group .fg-label span{font-weight:400;color:var(--ink2)}
 .must{background:var(--sage-soft);border-radius:10px;padding:7px 11px;font-size:.86rem}
 .must b{color:var(--sage-d)}
+/* 公休日／休店日欄位：每張卡固定位置，撞到行程日期用暖黃、無休用鼠尾草綠、未查證用灰 */
+.closed{background:var(--warn-bg);border:1px solid #e3d3a8;border-radius:10px;padding:7px 11px;font-size:.87rem;line-height:1.6}
+.closed b{color:var(--warn-ink)}
+.closed.open{background:var(--sage-soft);border-color:var(--sage-bg)}
+.closed.open b{color:var(--sage-d)}
+.closed.unknown{background:var(--card2);border-color:var(--line);color:var(--ink2)}
+.closed.unknown b{color:var(--ink2)}
+.closed-table td:first-child{white-space:nowrap;font-weight:700}
 /* 御守：適合誰／產業・身分推薦欄 + 依身分挑御守篩選 */
 .omi-who{background:var(--sage-soft);border:1px solid var(--sage-bg);border-radius:10px;padding:9px 11px;font-size:.87rem;line-height:1.65}
 .omi-who-title{font-size:.8rem;font-weight:700;color:var(--sage-d);letter-spacing:.05em;margin-bottom:3px;font-family:var(--font-title)}

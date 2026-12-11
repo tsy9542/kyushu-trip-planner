@@ -21,7 +21,7 @@ itineraries are intentionally not included.
 
 ## What is inside / 網站內容
 
-The site has 21 pages under 5 top-level groups. The top bar shows the
+The site has 22 pages under 5 top-level groups. The top bar shows the
 5 groups; each group opens its own second row of pages, so the navigation
 stays short even as pages are added. There is also a site-wide search box
 in the header (Ctrl/⌘+K): it searches every page, supports English and
@@ -34,6 +34,9 @@ on the site, search results also link out to Google Maps and Google.
   Conan 30th Anniversary Exhibition at JR Hakata City, 2/21 is the
   Kitakyushu Marathon (don't plan Kokura that weekend), and 2/25 is the
   Dazaifu Plum Blossom Festival (a once-in-25-years Shikinen Taisai year).
+  Added 2026-12-11: a "行程期間公休提醒 (2/20–2/25)" table listing, day
+  by day, which recommended spots and shops are closed during the trip,
+  so the group can see at a glance what to avoid each day.
 - **探索・美食 (Explore & food)**
   - **九州地圖 / Kyushu map** — A real-shape SVG map of the seven Kyushu prefectures
     (Fukuoka, Saga, Nagasaki, Kumamoto, Oita, Miyazaki, Kagoshima). Click a prefecture
@@ -47,7 +50,7 @@ on the site, search results also link out to Google Maps and Google.
     Buddha), 篠栗九大の森 (metasequoia by the water), 志賀島 (Shikanoshima),
     博多寺町・博多千年門 (old temple town), 福岡市動植物園 (zoo & botanical
     garden), 清流公園南端エリア・Canal Base (opened 2027-01-09, with
-    Mr.Gentleman, ballaholic FUKUOKA and BRICKSTAND HAKATA) and
+    Mr.Gentleman, ballaholic FUKUOKA and BRISK STAND (BRISKSTAND HAKATA) and
     西日本シティビル (the new Hakata Station-front building, opened
     2026-07-21) as a "new Hakata" walk.
   - **美食 / Food** — Tabelog-first recommendations with Tabelog scores and
@@ -90,6 +93,16 @@ on the site, search results also link out to Google Maps and Google.
     (Matsuya, Sukiya, Saizeriya), convenience stores (7-Eleven, Lawson,
     FamilyMart), cheap supermarkets (LOPIA and others), department stores,
     ANIME / IP shops (Animate, Chiikawa and other collabs) and maid cafes.
+  - **挖寶・選物・古著 / Treasure hunting, zakka & vintage** — Added
+    2026-12-11, 22 cards in three filter groups: 生活雜貨・選物
+    (BBB POTTERS, MoMA Design Store, 中川政七商店, 3COINS+plus,
+    Afternoon Tea LIVING and a bamboo-craft / 竹編 note — the user's own
+    bamboo-weaving shop is kept as a "店名待使用者補上" placeholder card
+    until they supply the name), 日系服飾 (mina 天神 UNIQLO / GU, BEAMS,
+    UNITED ARROWS, JOURNAL STANDARD, SHIPS, TOMORROWLAND, plus Daimyo
+    independent select shops) and 二手古著 (JAM, 西海岸 ANCHOR, Ace in
+    the Hole, AURA, TWOFACE, alconne, TideMark, Favol), with a
+    "大名古著徒步路線" walking-route note.
   - **期間限定 / Limited-time only** — Only things with a deadline: Fukuoka
     PARCO's final week (closing 2027-02-28), MAPPA EXPO, seasonal strawberry
     and plum-blossom items, and weekly convenience-store collab snacks, plus a
@@ -169,7 +182,17 @@ on the site, search results also link out to Google Maps and Google.
     built-in Japanese voice (Web Speech API, ja-JP, 0.9x speed).
 
 Every food and spot entry includes transport from Hakata and a Google Maps
-route link.
+route link. Every card on the site (spots, food, cafes, baths, markets,
+museums, exhibitions, shops) shows a 公休日 / 休店日 field next to its
+opening hours, verified against official sources where available; where a
+closing day could not be verified it says 公休日未查證 and asks the reader
+to check the official notice before going. Closing days that fall inside
+the 2027-02-20 – 2027-02-25 trip are spelled out as actual dates (e.g.
+週一休 means 2/22 is closed, 週四休 means 2/25 is closed), and the
+overview page's 公休提醒 table collects them day by day. The zoo's rule
+was corrected 2026-12-11: it is closed Mondays, so it is closed 2/22,
+open 2/23 (Tuesday, a public holiday) and open 2/24 — the deferred
+closure does not apply because 2/22 is an ordinary Monday.
 
 ## How to view / 怎麼看
 
@@ -197,7 +220,7 @@ css/
                       filters, passes / coupons)
   maplibre.css        MapLibre vendor CSS, extracted unchanged — do not edit
 js/
-  app.js              Main programme: two-level navigation (5 groups, 21 pages),
+  app.js              Main programme: two-level navigation (5 groups, 22 pages),
                       site-wide search (SYN synonyms + INDEX, Ctrl/⌘+K),
                       slim sticky tabbar hide-on-scroll, food / spot /
                       souvenir / chain-store / fun filters and cards, pass
@@ -212,7 +235,11 @@ js/
                       array; renderFunCategory renders each fun category into
                       its own page: karaoke, sento, live, market, cinema,
                       mbakery, mwalk, mfood), TOURS (12 Klook / KKday day
-                      tours), PHRASES (81 travel-Japanese phrases)
+                      tours), PHRASES (81 travel-Japanese phrases), DIGS
+                      (22 treasure-hunting / zakka / vintage cards), CLOSED
+                      (verified closing days per spot / shop, shown next to
+                      opening hours and collected in the overview's
+                      2/20–2/25 closing-day reminder table)
   map-helpers.js      Map helpers, extracted unchanged: mountMap /
                       mountPlaceListMap (interactive map + list linking),
                       Google Maps links, static-map URL builder
