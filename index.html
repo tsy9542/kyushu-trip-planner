@@ -258,6 +258,37 @@
         <button class="chip food-chip" data-f="cafe_kissaten" aria-pressed="false">喫茶・早餐・深夜</button>
       </div>
     </div>
+    <div class="filter-group">
+      <div class="fg-label">⑤ 動物咖啡廳 <span>— 貓、狗、小豬、貓頭鷹・刺蝟都在天神・大名・今泉一帶；價格為 2026/12/11 查證參考價，以現場／官網為準</span></div>
+      <div class="filters" style="margin:4px 0 0">
+        <button class="chip food-chip" data-f="animal" aria-pressed="false">全部動物</button>
+        <button class="chip food-chip" data-f="animal_cat" aria-pressed="false">貓</button>
+        <button class="chip food-chip" data-f="animal_dog" aria-pressed="false">狗</button>
+        <button class="chip food-chip" data-f="animal_pig" aria-pressed="false">小豬</button>
+        <button class="chip food-chip" data-f="animal_owl" aria-pressed="false">貓頭鷹・刺蝟</button>
+      </div>
+    </div>
+    <div class="note"><b>11 人去動物咖啡廳先講好：</b>這類店面大多很小、座位少，11 人幾乎不可能同場同桌——請先預約，並拆成 2–3 組分批進場，或只派有興趣的人去，其他人去附近逛街，約好時間再會合。有動物過敏、氣喘或怕動物的人請先說，不要硬跟。進場前要消毒雙手、全程聽店員指示：不要強抱動物、不要餵店家以外的食物、不要對動物開閃光燈拍照。小豬咖啡廳 mipig 另有入場限制（見該卡），建議排在行程第 3 天之後。</div>
+    <div class="filter-group">
+      <div class="fg-label">⑥ 素食友善 <span>— 全素、蛋奶素、五辛與葷素同行的選擇都有；價格為 2026/12/11 查證參考價，以現場／官網為準</span></div>
+      <div class="filters" style="margin:4px 0 0">
+        <button class="chip food-chip" data-f="veg" aria-pressed="false">全部素食友善</button>
+        <button class="chip food-chip" data-f="veg_vegan" aria-pressed="false">全素 Vegan</button>
+        <button class="chip food-chip" data-f="veg_lacto" aria-pressed="false">蛋奶素</button>
+        <button class="chip food-chip" data-f="veg_gokun" aria-pressed="false">五辛素・可去五辛</button>
+        <button class="chip food-chip" data-f="veg_flex" aria-pressed="false">葷素皆可</button>
+      </div>
+    </div>
+    <div class="oknote"><b>素食分級先看懂：</b>
+      <ul class="tight">
+        <li><b>全素 Vegan：</b>不用蛋、奶與任何動物性食材。</li>
+        <li><b>蛋奶素：</b>可以吃蛋與奶製品。</li>
+        <li><b>五辛素：</b>注意——<b>Vegan 不等於無五辛</b>。不吃蔥、蒜、洋蔥、韭菜的人，點餐時要另外跟店家確認能不能去五辛，不要預設全素餐點就沒五辛。</li>
+        <li><b>湯底要先確認：</b>日本很多拉麵、咖哩的湯底本來就含豬骨、柴魚或雞湯，葷店的「素食選項」務必先確認湯底與醬料再點。</li>
+        <li><b>日文求助句：</b>「ベジタリアン対応のメニューはありますか？」（Bejitarian taiō no menyū wa arimasu ka?＝有素食者可以吃的菜單嗎？） <button class="btn sm ghost" type="button" onclick="goPage('japanese')">看實用日文「過敏・飲食禁忌」情境</button></li>
+      </ul>
+    </div>
+    <div class="note"><b>11 人吃素食先講好：</b>素食專門店大多座位少、只有十幾個位子，11 人請拆組、分批，或先預約／詢問包場，不要直接整團走進去。葷素同行時，優先選葷素皆有的店（例如咖哩、法式 AIGNON），或素食者先去專門店、其他人去附近吃，約好時間再會合。</div>
     <p class="food-count" id="foodCount"></p>
     <div class="cards" id="foodCards" style="margin-top:10px"></div>
     <p class="small hidden" id="foodEmpty">這個分類目前沒有店家，試試其他分類。</p>
@@ -1030,12 +1061,12 @@
 </main>
 <button type="button" id="backTop" aria-label="回到頁面頂部">↑ 回到頂部</button>
 <footer>
-  <p>資料來源：Klook／KKday 福岡出發一日遊商品頁（2026/12/11 查證，價格與成團以訂購頁為準）、Tabelog 百名店官方名單與各店評分、Dcard／YouTube／IG・Threads 旅人心得（各卡附搜尋連結）、福岡縣觀光官方資訊、JR 九州周遊券與福岡交通票券整理、伴手禮價格與購買通路整理、日本優惠券與退稅新制整理、日本 eSIM／實體 SIM 方案查價與福岡機場 SIM 櫃檯比較、animate 與 LOPIA 與寶可夢中心與 maidreamin 官方店鋪資訊、福岡 PARCO 營業結束公告、福岡咖啡廳官方店鋪頁與 Tabelog 資料（REC COFFEE、豆香洞コーヒー、FILTER SUPPLY、Tully's Coffee、Starbucks、Komeda 珈琲店）、Karaoke 各連鎖官方店鋪與會員說明（JOYSOUND 海外旅客 MEMBER PASS、まねきねこ、カラオケ館、Big Echo、Jankara）、福岡市公眾浴場一覽（入浴料 ¥550 與各錢湯營業時間）、2027 年 2 月福岡演唱會場次整理（Zepp Fukuoka、Marine Messe、福岡 Sunpalace 官方行程）、MAPPA EXPO 15th Anniversary 官方展覽資訊與各美術館博物館官網（連結均附於各分頁）。票價、折扣、營業時間、活動檔期與 Klook 行程公告可能變動，出發前請以官方頁面為準。本頁景點清單另可對照全員共用的 Google Maps 清單。</p>
+  <p>資料來源：Klook／KKday 福岡出發一日遊商品頁（2026/12/11 查證，價格與成團以訂購頁為準）、Tabelog 百名店官方名單與各店評分、Dcard／YouTube／IG・Threads 旅人心得（各卡附搜尋連結）、福岡縣觀光官方資訊、JR 九州周遊券與福岡交通票券整理、伴手禮價格與購買通路整理、日本優惠券與退稅新制整理、日本 eSIM／實體 SIM 方案查價與福岡機場 SIM 櫃檯比較、animate 與 LOPIA 與寶可夢中心與 maidreamin 官方店鋪資訊、福岡 PARCO 營業結束公告、福岡咖啡廳官方店鋪頁與 Tabelog 資料（REC COFFEE、豆香洞コーヒー、FILTER SUPPLY、Tully's Coffee、Starbucks、Komeda 珈琲店）、福岡動物咖啡廳各店官方店鋪資訊（Neko Cafe Keurig、Cat Cafe MOCHA、Samoyed Park、moffle、Bichon Frise Island、ANELLA CAFE、mipig cafe、ふくろうのいるカフェ天神）、福岡素食友善店家官方資訊（Vegan Ramen YADOKARI、BUGORO ALL VEGAN、Sonu Sonu、ちゃぶや咖喱魚、Evah Dining、Plant-based Cafe NICE、AIGNON、べじさら食堂）、Karaoke 各連鎖官方店鋪與會員說明（JOYSOUND 海外旅客 MEMBER PASS、まねきねこ、カラオケ館、Big Echo、Jankara）、福岡市公眾浴場一覽（入浴料 ¥550 與各錢湯營業時間）、2027 年 2 月福岡演唱會場次整理（Zepp Fukuoka、Marine Messe、福岡 Sunpalace 官方行程）、MAPPA EXPO 15th Anniversary 官方展覽資訊與各美術館博物館官網（連結均附於各分頁）。票價、折扣、營業時間、活動檔期與 Klook 行程公告可能變動，出發前請以官方頁面為準。本頁景點清單另可對照全員共用的 Google Maps 清單。</p>
 </footer>
 </div>
 
-<script src="js/maplibre.js"></script>
-<script src="js/map-helpers.js"></script>
+<script src="js/maplibre.js"></script></script>
+<script src="js/map-helpers.js"></script></script>
 <script src="js/app.js"></script>
 </body>
 </html>

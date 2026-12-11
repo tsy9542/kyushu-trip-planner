@@ -47,7 +47,17 @@ on the site, search results also link out to Google Maps and Google.
     signature / most-recommended items. There is also a **咖啡廳 / Cafes**
     filter group (12 cafes: specialty shops such as REC COFFEE, 豆香洞,
     FILTER SUPPLY and FUK COFFEE, plus chains Tully's Coffee, Starbucks
-    and Komeda, and kissaten such as Brasileiro).
+    and Komeda, and kissaten such as Brasileiro). Two more filter groups
+    were added on 2026-12-11: **動物咖啡廳 / Animal cafes** (9 shops —
+    cat cafes Keurig Daimyo / MOCHA Tenjin-Daimyo / Keurig Tenjin LOFT,
+    dog cafes Samoyed Park / moffle / Bichon Frise Island / ANELLA CAFE,
+    mipig cafe Tenjin micro-pig cafe, and the Tenjin owl & hedgehog cafe;
+    filter by cat / dog / micro-pig / owl & hedgehog, with booking rules
+    and the note that 11 people must split into 2–3 groups) and
+    **素食友善 / Vegetarian-friendly** (8 shops — Vegan Ramen YADOKARI,
+    BUGORO ALL VEGAN, Sonu Sonu, ちゃぶや咖喱魚, Evah Dining, Plant-based
+    Cafe NICE, AIGNON, べじさら食堂 — with a vegetarian grading guide
+    全素 / 蛋奶素 / 五辛, and 11-person notes for the small shops).
   - **一日遊・旅行團 / Day tours** — 12 Klook / KKday day tours from
     Fukuoka (Takachiho + Aso, Yufuin + Beppu, Dazaifu + Yanagawa, Kumamoto,
     Nagasaki, Kitakyushu, Itoshima and a chartered-van option for 11 people),
@@ -101,9 +111,12 @@ on the site, search results also link out to Google Maps and Google.
   - **上網 / eSIM & SIM** — eSIM vs. physical SIM comparison for a 6-day trip,
     with data plans, approximate prices, where to buy, QR-code activation,
     airport pickup, and how to check whether your phone supports eSIM.
-  - **實用旅行日文 / Practical travel Japanese** — 80 polite Japanese
+  - **實用旅行日文 / Practical travel Japanese** — 81 polite Japanese
     phrases across 10 situations (greetings, ordering, allergies, transport,
     directions, shopping and outfit help, hotel, payment, photos, emergencies).
+    The allergy situation also has vegetarian help sentences
+    (e.g. asking for a vegetarian menu, saying "I am vegetarian"), and the
+    food page's 素食友善 section explains the vegetarian grading.
     Every phrase shows the Chinese meaning, Japanese text, hiragana reading
     and romaji, with a one-tap copy button for the Japanese and the romaji,
     plus a "朗讀" button that reads the sentence aloud with the browser's
@@ -152,7 +165,7 @@ js/
                       array; renderFunCategory renders each fun category into
                       its own page: karaoke, sento, live, market, cinema,
                       mbakery, mwalk, mfood), TOURS (12 Klook / KKday day
-                      tours), PHRASES (80 travel-Japanese phrases)
+                      tours), PHRASES (81 travel-Japanese phrases)
   map-helpers.js      Map helpers, extracted unchanged: mountMap /
                       mountPlaceListMap (interactive map + list linking),
                       Google Maps links, static-map URL builder
