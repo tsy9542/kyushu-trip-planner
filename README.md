@@ -46,16 +46,20 @@ on the site, search results also link out to Google Maps and Google.
   TV-featured shops' conflicts are included and unlisted shops should be
   checked on their own cards. Updated 2026-12-11 (closed-shop removal):
   鉄板居酒屋 一喜 was removed from the site and from this table
-  (its 2/21 and 2/23 entries were deleted).
+  (its 2/21 and 2/23 entries were deleted). Updated 2026-12-12:
+  2/21 路地裏カレー Tiki / 安兵衛 / 旦過市場 (most shops), 2/23
+  博多百年蔵 / 吉塚うなぎ屋 / 旦過市場 (most shops), and 2/24
+  吉塚うなぎ屋 / 宝雲亭 were added.
 - **探索・美食 (Explore & food)**
   - **九州地圖 / Kyushu map** — A real-shape SVG map of the seven Kyushu prefectures
     (Fukuoka, Saga, Nagasaki, Kumamoto, Oita, Miyazaki, Kagoshima). Click a prefecture
     to filter recommendations. Hakata is marked as the base.
     The prefecture map and the spot list are side by side on desktop and stack
     on mobile. The interactive location map is below that block.
-  - **景點 / Spots** — 71 spots across Fukuoka city, Itoshima, Kumamoto, Nagasaki,
+  - **景點 / Spots** — 92 spots across Fukuoka city, Itoshima, Kumamoto, Nagasaki,
     Miyazaki and more, including 16 lesser-known spots. Filter by shopping,
-    ANIME pilgrimage, nature, history, shrine visits, night views, prefecture,
+    ANIME pilgrimage, nature, history, shrine visits, night views, 體驗,
+    雨天 OK, prefecture,
     and travel time from Hakata. Added 2026-12-11: 南蔵院 (giant reclining
     Buddha), 篠栗九大の森 (metasequoia by the water), 志賀島 (Shikanoshima),
     博多寺町・博多千年門 (old temple town), 福岡市動植物園 (zoo & botanical
@@ -130,6 +134,17 @@ on the site, search results also link out to Google Maps and Google.
     was deleted entirely (Tabelog lists it closed, Hot Pepper's official
     page shows Permanently Closed — the conflict could not be verified,
     so the card was removed rather than kept with a warning).
+    Added 2026-12-12: 15 more food categories / shops with four new
+    filter groups — ひょうたんの回転寿司, 釜喜利うどん 博多店,
+    路地裏カレー Tiki (closed Sun, so 2/21 is out), 宝雲亭 中洲本店
+    (closed Wed, so 2/24 is out; open on the 2/23 holiday),
+    極味や 福岡パルコ店 (still open during the trip but in PARCO's
+    final days before its end-of-February 2027 closure), あぷろ,
+    106 サウスインディアン, ダパイダン105, ピッツェリア イゾラ 博多,
+    但馬屋 KITTE博多店, 安兵衛 (closed Sun, cash only),
+    銀座 天一 博多店, 吉塚うなぎ屋 (closed both 2/23 and 2/24),
+    博多ぼて (winter closing days irregular — phone first) and
+    椒房庵.
   - **一日遊・旅行團 / Day tours** — 12 Klook / KKday day tours from
     Fukuoka (Takachiho + Aso, Yufuin + Beppu, Dazaifu + Yanagawa, Kumamoto,
     Nagasaki, Kitakyushu, Itoshima and a chartered-van option),
@@ -139,10 +154,11 @@ on the site, search results also link out to Google Maps and Google.
     spots are not scheduled this trip; they are not listed as cards.)
 - **購物 (Shopping)** — 6 pages.
   - **必吃必買清單 / Must-eat & must-buy list** — Added 2026-12-11,
-    16 sections and 145 mini-cards: 9 destinations (太宰府天滿宮, 柳川,
+    17 sections and 149 mini-cards: 9 destinations (太宰府天滿宮, 柳川,
     糸島, 由布院, 別府, 門司港, 熊本城周邊, 高千穗, 阿蘇), each split
     into 必吃 / 街邊美食 / 紀念品・用品, and 7 shops (7-Eleven, LAWSON,
-    FamilyMart, 唐吉訶德, LOPIA, 業務超市, 松本清), each split into
+    FamilyMart, 唐吉訶德, LOPIA, 業務超市, 松本清), plus a 博多站周邊・
+    自販機名物 section, each split into
     必吃 / 必買日用品. Every item has one highlight line, a reference
     price where verified (priced December 2026, re-check before the
     trip; no price shown where it could not be verified), a closed-day
@@ -162,10 +178,17 @@ on the site, search results also link out to Google Maps and Google.
     from ¥1,040, convenience-store fried chicken ¥248–288.
     プレミアムロールケーキ is LAWSON's Uchi Café signature (listed
     under LAWSON); 7-Eleven lists its own 7プレミアム ロールケーキ.
-  - **連鎖店・生活購物 / Chain stores & daily shopping** — Chain restaurants
-    (Matsuya, Sukiya, Saizeriya), convenience stores (7-Eleven, Lawson,
-    FamilyMart), cheap supermarkets (LOPIA and others), department stores,
-    ANIME / IP shops (Animate, Chiikawa and other collabs) and maid cafes.
+  - **連鎖店・生活購物 / Chain stores & daily shopping** — 53 chain cards:
+    chain restaurants (Matsuya, Sukiya, Saizeriya, 資さんうどん, くら寿司,
+    CoCo壱番屋, 餃子の王将, ロイヤルホスト, モスバーガー,
+    ミスタードーナツ, DONQ, 鳥貴族, 焼肉きんぐ), convenience stores
+    (7-Eleven, Lawson, FamilyMart), cheap supermarkets (LOPIA, サニー and
+    others), drugstores under the new 藥妝 filter (ドラッグイレブン,
+    サンドラッグ and others), department stores, daily-life shops
+    (無印良品, Can★Do, BOOKOFF, ジュンク堂書店, しまむら,
+    WORKMAN Plus), ANIME / IP shops (Animate, Chiikawa and other
+    collabs) and maid cafes. Facility-based shops note that February
+    2027 facility closing days were not yet published.
   - **挖寶・選物・古著 / Treasure hunting, zakka & vintage** — Added
     2026-12-11, 22 cards in three filter groups: 生活雜貨・選物
     (BBB POTTERS, MoMA Design Store, 中川政七商店, 3COINS+plus,
@@ -323,15 +346,15 @@ removed on 2026-12-11 (closed-shop removal): 鉄板居酒屋 一喜 and the
 がらくた reminder card — see the closed-shop removal note below.
 
 Declutter pass, 2026-12-11: all group-size advice was removed from the
-site (the "11 人" notes, group-splitting advice and the group-tips
+site (the group-size notes, group-splitting advice and the group-tips
 section), page intros were shortened to one line, and each card now keeps
 one highlight line plus address / hours / price / closed days / transport
 / Google Maps link. Static visible text fell from about 35,298 to about
 19,702 characters (about −44%). All 369 cards were kept; the raw data
-and rendered text contain none of 「11 人」「11人」「分組」「團體」「團員」
+and rendered text contain none of the group-size / group-splitting terms
 「人多」 (the travel-Japanese numbers card now says 「11 位」).
 Follow-up pass, 2026-12-11: every page intro paragraph, every
-「先講結論」-style box (day tours, chains, souvenir price comparison,
+conclusion-style box (day tours, chains, souvenir price comparison,
 eSIM conclusion, limited-time top 3, vegetarian grading, cheap-portion
 source note, digs TV source and brand-route boxes, morning "before you
 go out" note, Karaoke conclusion) and the small text under filter rows
@@ -379,6 +402,27 @@ showing a loading hint instead of a blank box, and falling back to the static
 Kyushu map + spot list if the interactive map does not render within 12
 seconds or cannot load on the device, with a 「重新載入互動地圖」 button.
 No other content or design was changed; the card total stays 511.
+Special-points and expansion pass, 2026-12-12: added the 18 researched
+special points (呼子朝市, 石蔵酒造 博多百年蔵, 浜地酒造 杉能舎,
+有田焼工房, 白糸の森 森林咖啡, 高千穗神樂 with a stay-overnight
+warning, 軍艦島上陸巡遊 with a weather warning, 白野江河津櫻,
+地獄蒸し工房鉄輪, 進撃の巨人 in HITA, ゾンビランドサガ唐津,
+ONE PIECE 熊本銅像, やまや明太子自販機, 海鳴 / 一風堂拉麵自販機
+(一風堂 corrected to 博多區山王 2-2-7), いのちのたび博物館,
+九州鐵道記念館 and 福岡市科學館 with its 2/24 closure warning),
+plus 體驗 and 雨天 OK spot filters. Then added 46 more items:
+19 chain stores (with a 藥妝 filter), 15 food categories / shops
+(with four new filter groups) and 12 more special points
+(宮地嶽神社 光の道, 柳川雛祭さげもん, 宝満宮竈門神社, 櫻井神社,
+関門トンネル人道, 旦過市場, 武雄市図書館, 祐徳稲荷神社,
+九重夢大吊橋, 稻佐山展望台, 竹瓦温泉, 黒川温泉入湯手形, with a
+佐賀 day-tour filter). The must-buy list grew to 17 sections /
+149 mini-cards (杉能舎地酒 added under Itoshima and a 博多站周邊・
+自販機名物 section added). Privacy fix in the same pass: the shared
+Google Maps list short link was removed from the whole site; the
+overview now only says the shared-list link is passed on privately
+by the organiser and is not published on the site. Card total:
+511 → 594 (445 card objects + 149 must-buy mini-cards).
 
 ## How to view / 怎麼看
 
@@ -415,7 +459,7 @@ js/
                       single-column cards, tables that stack into cards on
                       phones, lazy-loaded images, copy buttons on the
                       Japanese phrases page.
-                      Data arrays: SPOTS (71 spots), FOODS, COUPONS, CHAINS, OMIYAGE
+                      Data arrays: SPOTS (92 spots), FOODS, COUPONS, CHAINS (53 cards), OMIYAGE
                       (25 entries: 24 souvenirs + 1 推し活 shrine note card),
                       ACTS (fun / night / rainy / morning cards share one
                       array; renderFunCategory renders each fun category into
@@ -455,8 +499,10 @@ readable source — there is no separate hidden original.
 - Prices for transport passes, coupons and eSIM / SIM plans were checked in
   November–December 2026. Prices, availability and tax-refund rules can change.
   Confirm them again before booking or buying.
-- The shared Google Maps list that the group maintains is linked in the site.
-  It is not copied in full, so the link is always the latest version.
+- The group's shared Google Maps list is not linked from the site or this
+  repository. The overview only says the shared-list link is passed on
+  privately by the organiser, so strangers cannot join from the public
+  site or GitHub.
 
 ## Design / 設計
 
