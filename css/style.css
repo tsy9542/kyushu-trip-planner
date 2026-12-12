@@ -60,7 +60,6 @@ header.top{background:var(--card)}
 .food-count{font-size:.86rem;color:var(--ink2);margin:6px 0 0}
 .top-in{max-width:1120px;margin:0 auto;padding:12px 16px 10px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-start;justify-content:space-between}
 .top-left{min-width:0;flex:1 1 420px}
-.meta-row{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.86rem;color:var(--ink2);margin-top:2px}
 /* 全站檢索 — 放在標題右邊區塊，跨所有分頁搜尋 */
 .site-search{position:relative;flex:0 1 360px;width:360px;max-width:100%;margin-top:2px}
 .site-search label{display:block;font-size:.78rem;font-weight:700;color:var(--sage-d);letter-spacing:.04em;margin:0 0 4px 6px;font-family:var(--font-title)}
@@ -285,7 +284,6 @@ html{scroll-padding-top:112px}
   .top-in{padding:12px 12px 10px;gap:8px}
   h1{font-size:1.22rem}
   h2{font-size:1.12rem}
-  .meta-row{font-size:.84rem;gap:4px 10px}
 
   /* 全站檢索：標題下方整列、好點、結果全寬不超出螢幕 */
   .site-search{flex:1 1 100%;width:100%;margin-top:4px}

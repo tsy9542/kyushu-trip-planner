@@ -19,9 +19,6 @@
   <div class="top-in">
     <div class="top-left">
       <h1>福岡旅行規劃工具</h1>
-      <div class="meta-row">
-        <span>2027/2/20（六）– 2/25（四）</span><span>營業時間・公休日・價格出發前再確認官方公告</span><span>住宿基地：博多 Grand Prime HAKATA HOTEL</span><span>每天從博多出發</span>
-      </div>
     </div>
     <div class="site-search" id="siteSearch">
       <label for="siteSearchInput">全站檢索</label>
@@ -39,7 +36,7 @@
     <nav class="groups" aria-label="功能分類">
       <button class="gtab" data-group="home" aria-selected="true">總覽</button>
       <button class="gtab" data-group="explore" aria-selected="false">探索・美食<span class="cnt">4</span></button>
-      <button class="gtab" data-group="shopping" aria-selected="false">購物<span class="cnt">6</span></button>
+      <button class="gtab" data-group="shopping" aria-selected="false">購物<span class="cnt">7</span></button>
       <button class="gtab" data-group="leisure" aria-selected="false">娛樂・夜遊・雨天<span class="cnt">9</span></button>
       <button class="gtab" data-group="practical" aria-selected="false">實用資訊<span class="cnt">3</span></button>
     </nav>
@@ -55,6 +52,7 @@
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="coupon" data-group="shopping">購物優惠券</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="omiyage" data-group="shopping">伴手禮</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="mustbuy" data-group="shopping">必吃必買清單</button>
+      <button class="tab hidden-group" role="tab" aria-selected="false" data-page="gacha" data-group="shopping">扭蛋・特殊自販機</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="fun" data-group="leisure">娛樂總覽</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="karaoke" data-group="leisure">Karaoke</button>
       <button class="tab hidden-group" role="tab" aria-selected="false" data-page="sento" data-group="leisure">錢湯・大眾湯</button>
@@ -88,10 +86,6 @@
       <div class="v">Grand Prime HAKATA HOTEL</div>
       <p class="small">博多區住吉 2-16-12，Canal City 正對面。博多站步行 12 分、地鐵櫛田神社前站 6 分。入住 15:00（最晚 22:00）、退房 10:00，無人櫃檯，入住代碼先確認。</p>
       <a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Grand+Prime+HAKATA+HOTEL+%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E4%BD%8F%E5%90%892-16-12">在 Google Maps 開啟</a>
-    </div>
-    <div class="fcard">
-      <div class="k">共用景點清單</div>
-      <p class="small">共用景點清單（32 個地點）連結由主揪私下分享，不公開放在網站上。</p>
     </div>
   </div>
 
@@ -532,7 +526,7 @@
     <h2>隱匿挖寶店怎麼找</h2>
     <ul class="tight">
       <li><b>沒招牌是常態：</b>大名・赤坂巷弄多 4–5 坪小雜貨店，慢慢走、慢慢看。</li>
-      <li><b>先存地圖：</b>想去的店存進共用清單，現場照地圖找。</li>
+      <li><b>先存地圖：</b>想去的店先存進地圖，現場照地圖找。</li>
       <li><b>先查營業：</b>小店臨時店休常見，未查證的店先看官方 IG／公告。</li>
       <li><b>備現金：</b>很多小店只收現金，備千圓鈔與零錢。</li>
     </ul>
@@ -872,6 +866,25 @@
       <button class="chip mb-chip" data-mb="store" aria-pressed="false">商店必買清單</button>
     </div>
     <div id="mustBuyList"></div>
+  </section>
+</div>
+
+<!-- ================= GACHA ================= -->
+<div class="page" id="page-gacha">
+  <section class="block" style="margin-top:0">
+    <h2>扭蛋・特殊自販機</h2>
+    <div class="filter-group">
+      <div class="filters" style="margin:4px 0 0">
+        <button class="chip gacha-chip" data-g="all" aria-pressed="true">全部</button>
+        <button class="chip gacha-chip" data-g="gacha" aria-pressed="false">扭蛋專門店</button>
+        <button class="chip gacha-chip" data-g="vend" aria-pressed="false">特殊自販機</button>
+        <button class="chip gacha-chip" data-g="route" aria-pressed="false">順路型</button>
+      </div>
+    </div>
+    <p class="food-count" id="gachaCount"></p>
+    <div class="cards" id="gachaCards" style="margin-top:10px"></div>
+    <p class="small hidden" id="gachaEmpty">這個分類目前沒有項目，試試其他分類。</p>
+    <p class="small" style="margin-top:14px">やまや明太子、海鳴、一風堂三台冷凍自販機已收在「必吃必買清單」，不在這頁重複。 <button type="button" class="btn sm" onclick="goPage('mustbuy')">查看必吃必買清單</button></p>
   </section>
 </div>
 
