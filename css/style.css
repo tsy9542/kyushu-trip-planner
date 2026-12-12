@@ -1,4 +1,5 @@
 
+
 :root{
   color-scheme: light;
   --bg:#faf7f0; --bg2:#f3eee1; --card:#fffdf8; --card2:#f6f1e6;
@@ -200,6 +201,7 @@ section.block{margin:18px 0}
 ul.tight{margin:.3rem 0;padding-left:1.25rem}
 ul.tight li{margin:.22rem 0}
 footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 8px;font-size:.83rem;color:var(--ink2)}
+footer .version{font-size:.78rem;margin-top:6px}
 .hidden{display:none !important}
 /* 實用旅行日文 */
 .jp-intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
