@@ -1231,6 +1231,63 @@ document.querySelectorAll('.gacha-chip').forEach(function(ch){
 });
 applyGachaFilter('all');
 
+/* ---------- 置物櫃・行李（2026-12-12 查證；價格／付款查不到寫未查證） ---------- */
+var LOCKERLABEL={hakata:'博多站',tenjin:'天神',spot:'空港・景點',service:'人工寄放・配送'};
+var LOCKERS=[
+ {n:'Grand Prime 不能寄放行李',cat:'alert',area:'先看這張',dir:'Grand Prime HAKATA HOTEL 福岡市博多区住吉2-16-12',kw:'置物櫃 コインロッカー 行李寄放 Grand Prime寄放 飯店寄放 宅配 代收 入住前 退房後 28吋',link:'https://bead-hotels.com/grandprime/',lt:'飯店官方網站',warn:'無人櫃台飯店，官網明示不提供入住前／退房後行李寄放，也不代收宅配，不要拖著行李去飯店碰運氣。',d:'2/20 抵達後 15:00 入住前、2/25 10:00 退房後，行李改寄博多站、機場或天神。',info:[['寄放時機','2/20 15:00 入住前、2/25 10:00 退房後這兩段空檔都要另外寄'],['替代地點','博多站（地下鐵櫃／Crosta）、福岡空港、天神地下鐵櫃'],['配送注意','機場送飯店型配送原則不適用（飯店不代收）；改用送到 Crosta／機場櫃台自領型'],['28 吋箱判定','地下鐵「大」內寸寬 35.5×高 86.8×深 64.5cm，直立多半放得下；「中」高 56.7cm 放不下；「特大」最穩']]},
+ {n:'地下鐵博多站置物櫃（大箱首選）',cat:'hakata',area:'地下鐵博多站',dir:'地下鉄博多駅 コインロッカー',kw:'置物櫃 コインロッカー 地下鐵 博多站 大箱 特大 IC',link:'https://subway.city.fukuoka.lg.jp/las/',lt:'福岡市地下鐵官方',d:'空港線大 184 口、特大 13 口，全區大箱櫃最多，28 吋優先找這裡。',info:[['位置','地下鐵博多站改札外多處'],['尺寸・價格','標準 ¥500／中 ¥700／大 ¥900／特大 ¥1,200'],['付款','全數支援交通系 IC'],['時間','首班至末班車，最長 3 日；末班車後取不出']]},
+ {n:'JR 博多站筑紫口側置物櫃',cat:'hakata',area:'JR 博多站筑紫口',dir:'JR博多駅 筑紫口 コインロッカー',kw:'置物櫃 コインロッカー JR 博多站 筑紫口 ひかり広場 24小時',link:'https://sn-fukuoka.com/pages/58/',lt:'官方資訊頁',d:'日本旅行旁 221 台是全站最大群，大 58 口、特大 16 口。',info:[['位置','日本旅行旁 221 台；新幹線 2F ひかり広場 110 台；筑紫口軒下 64 台'],['尺寸・價格','價格未查證（2026-12 改價未列新價），現場確認'],['付款','現金／鐵道系 IC'],['時間','日本旅行旁 5:00–24:30；筑紫口軒下 24 小時']]},
+ {n:'JR 博多站通常型置物櫃（中央改札／博多口側）',cat:'hakata',area:'JR 博多站博多口',dir:'JR博多駅 中央改札 コインロッカー',kw:'置物櫃 コインロッカー JR 博多站 中央改札 博多口 特大',d:'博多口側進站前先寄，但特大全站僅 5 口，大箱不要只指望這側。',info:[['位置','中央改札／博多口側'],['尺寸・價格','最小 ¥400／小 ¥500／中 ¥800／大 ¥1,000／特大 ¥1,200；全站大 135 口、特大僅 5 口'],['付款','未查證，備現金與交通系 IC'],['時間','約 5:00–24:30，進站前先寄']]},
+ {n:'JR 博多シティ置物櫃（AMU／くうてん／DEITOS）',cat:'hakata',area:'JR 博多シティ',dir:'JR博多シティ コインロッカー アミュプラザ博多',kw:'置物櫃 コインロッカー JR博多シティ AMU くうてん DEITOS',link:'https://jrhakatacity.com/coinlocker/',lt:'JR 博多シティ官方',d:'商場內多處分散，くうてん大櫃合計 66 口，逛街順路寄。',info:[['位置','AMU B1F／AMU 3F（大 64 口）／くうてん 9–10F（大合計 66 口）／DEITOS Annex 1F'],['尺寸・價格','小 ¥500／中 ¥800／大 ¥1,000／特大 ¥1,200'],['付款','くうてん無現金專用櫃，備交通系 IC'],['時間','AMU B1F 5:30–24:00；AMU 3F 9:30–21:30；くうてん 10:00–23:00；DEITOS Annex 1F 24 小時']]},
+ {n:'KITTE 博多 10F 置物櫃（最便宜）',cat:'hakata',area:'KITTE 博多 10F',dir:'KITTE博多 コインロッカー',kw:'置物櫃 コインロッカー KITTE博多 最便宜 信用卡 QR',link:'https://hakata.jp-kitte.jp/',lt:'KITTE 博多官方',d:'大櫃只要 ¥700 是博多站周邊最便宜，付款方式也最齊。',info:[['位置','KITTE 博多 10F'],['尺寸・價格','小 ¥300／中 ¥500／大 ¥700'],['付款','現金、信用卡感應、電子錢、QR、交通系 IC'],['時間','10:30–23:00，僅限當日']]},
+ {n:'可預約智慧櫃 SPACER（博多站）',cat:'hakata',area:'博多站 1F・2F',dir:'SPACER 博多駅 コインロッカー',kw:'置物櫃 コインロッカー SPACER 預約 智慧櫃 無現金',link:'https://spacer.co.jp/',lt:'SPACER 官方',d:'手機先預約卡位，不怕到場才發現大櫃滿了。',info:[['位置','博多站 1F＋2F バスターミナル連絡通路'],['尺寸・價格','小 ¥500／中 ¥800／大 ¥1,000／24 小時'],['付款','無現金，手機預約'],['時間','5:00–23:00']]},
+ {n:'博多バスターミナル置物櫃',cat:'hakata',area:'博多巴士總站',dir:'博多バスターミナル コインロッカー',kw:'置物櫃 コインロッカー 博多バスターミナル 巴士總站',d:'巴士總站 B1–3F 多處有櫃，搭巴士前順路寄。',info:[['位置','博多バスターミナル B1–3F 多處'],['尺寸・價格','現行價格與櫃數未查證，現場確認'],['付款','未查證，備現金與交通系 IC'],['時間','未查證，依設施時間']]},
+ {n:'地下鐵天神站置物櫃',cat:'tenjin',area:'地下鐵天神站',dir:'地下鉄天神駅 コインロッカー',kw:'置物櫃 コインロッカー 地下鐵 天神站 大箱 特大 IC',link:'https://subway.city.fukuoka.lg.jp/las/',lt:'福岡市地下鐵官方',d:'大 115 口、特大 12 口，天神逛街寄大箱首選這裡。',info:[['位置','地下鐵天神站改札外多處，連通天神地下街'],['尺寸・價格','標準 ¥500／中 ¥700／大 ¥900／特大 ¥1,200'],['付款','全數支援交通系 IC'],['時間','首班至末班車，最長 3 日']]},
+ {n:'地下鐵天神南站置物櫃',cat:'tenjin',area:'地下鐵天神南站',dir:'地下鉄天神南駅 コインロッカー',kw:'置物櫃 コインロッカー 地下鐵 天神南站',d:'有大櫃但無特大，28 吋先確認放不放得下再寄。',info:[['位置','地下鐵天神南站'],['尺寸・價格','標準 ¥500／中 ¥700／大 ¥900，無特大'],['付款','未查證，備現金'],['時間','依車站營運，最長 3 日']]},
+ {n:'西鉄福岡（天神）站＋高速巴士總站置物櫃',cat:'tenjin',area:'西鐵天神站',dir:'西鉄福岡（天神）駅 コインロッカー',kw:'置物櫃 コインロッカー 西鐵 天神站 高速巴士總站 三越口',d:'三越口附近櫃數最多，去太宰府、柳川前寄這裡。',info:[['位置','西鐵福岡（天神）站改札外多處＋天神高速巴士總站，三越口附近最多'],['尺寸・價格','小 ¥500／中 ¥700／大 ¥900／特大 ¥1,200'],['付款','未查證，備現金與交通系 IC'],['時間','首班至末班車，上限 3 日']]},
+ {n:'天神地下街／ソラリアステージ／PARCO（無自有櫃）',cat:'tenjin',area:'天神商場',dir:'天神地下街 コインロッカー',kw:'置物櫃 コインロッカー 天神地下街 ソラリアステージ PARCO 渡辺通',d:'商場官方未查到自有置物櫃，改用連通的地下鐵天神站櫃與西鐵站連絡口櫃。',info:[['位置','天神地下街、ソラリアステージ、PARCO 內勿宣稱有櫃'],['尺寸・價格','改用地下鐵天神站（大 ¥900／特大 ¥1,200）或西鐵站連絡口櫃'],['付款','地下鐵櫃全 IC 支援'],['時間','首班至末班車；渡辺通站僅標準 5／中 3 口，28 吋放不下，勿在此寄大箱']]},
+ {n:'福岡空港コインロッカー',cat:'spot',area:'福岡空港',dir:'福岡空港 コインロッカー',kw:'置物櫃 コインロッカー 福岡空港 機場 大ワイド 28吋',link:'https://fukuoka-airport.jp/service/m-coin-locker.html',lt:'福岡空港官方',d:'大ワイド寬 45cm，28 吋以上找這個；全在安檢前，寄完再去報到。',info:[['位置','國內線 4 處（B2F 地下鐵アクセスホール 94 台最多）、國際線 3 處，全在安檢前'],['尺寸・價格','小 ¥400／中 ¥600／大 ¥800／特大 ¥900／大ワイド ¥1,200'],['付款','現金、交通系 IC 為主'],['時間','最長含起始日 7 日']]},
+ {n:'キャナルシティ博多置物櫃',cat:'spot',area:'Canal City 博多',dir:'キャナルシティ博多 コインロッカー',kw:'置物櫃 コインロッカー キャナルシティ Canal City 大型箱',link:'https://canalcity.co.jp/service',lt:'Canal City 官方',d:'センターウォーク B1F 櫃高至 116.2cm，大型箱優先寄這裡，離飯店最近。',info:[['位置','センターウォーク B1F 最大'],['尺寸・價格','¥400–1,300，櫃高至 116.2cm'],['付款','未查證，備現金與百圓硬幣'],['時間','7:00–翌 0:30，最長 3 日']]},
+ {n:'西鉄太宰府站置物櫃＋太宰府館人工寄放',cat:'spot',area:'太宰府',dir:'西鉄太宰府駅 コインロッカー',kw:'置物櫃 コインロッカー 西鐵 太宰府站 太宰府館 人工寄放',d:'特大僅 2 個、平日也常早早滿櫃，勿全員指望這裡。',info:[['位置','西鉄太宰府站改札外 1F 観光案内所旁'],['尺寸・價格','小 ¥500／中 ¥700／大 ¥900／特大 ¥1,000（僅 2 個）'],['付款','未查證，備現金'],['時間','依車站營運；人工寄放太宰府館 ¥800／個，10:30–17:00，週三休館（2/24 撞期），2027 年 2 月是否恢復未查證，出發前確認']]},
+ {n:'一日遊目的地車站置物櫃（彙整）',cat:'spot',area:'九州各站',dir:'JR九州 コインロッカー',kw:'置物櫃 コインロッカー 門司港 小倉 熊本 長崎 由布院 筑前前原 唐津 柳川 一日遊',d:'太宰府、唐津、筑前前原大櫃少，行李留博多不要帶去。',info:[['共通價格','JR 九州共通價小 ¥500／中 ¥700／大 ¥800／特大 ¥1,000（由布院高一級）'],['櫃量充裕','熊本站大 66 口、長崎站大 114／特大 12 口、由布院特大 28 口'],['櫃量吃緊','門司港大 9／特大 1 口、小倉大 34 口無特大、唐津大 7 口易滿、西鉄柳川價格未查證'],['人工寄放替代','由布院站旁ゆふいんチッキ L ¥800，9:00–17:00，17:00 後無法領取；筑前前原僅中型 9 個大箱放不下，改北口糸島市観光協会人工寄放 ¥500／件，9:00–17:00']]},
+ {n:'Crosta 博多（人工寄放首選）',cat:'service',area:'JR 博多站 2F',dir:'Crosta博多 JR博多駅 ひかり広場',kw:'人工寄放 行李寄放 Crosta 博多 ひかり広場 30日',link:'https://handsfree-japan.com/hakata/',lt:'Crosta 官方',d:'¥1,000／件／日、年中無休、最長 30 日，多件大箱以這裡為主。',info:[['位置','JR 博多站 2F ひかり広場改札外'],['尺寸・價格','¥1,000／件／日；單件長 2m 以內、30kg 以內'],['付款','未查證，現場確認'],['時間','9:00–20:00 年中無休，最長 30 日；土日祝可能客滿暫停，2/20、21、23 正中風險，勿全押單一櫃台']]},
+ {n:'JR 九州博多站手荷物預かり所',cat:'service',area:'JR 博多站 1F',dir:'JR九州 博多駅 手荷物預かり所',kw:'人工寄放 行李寄放 JR九州 博多站 手荷物預かり所',d:'大型箱可寄，但 18:30 就關門，晚餐後領不適合。',info:[['位置','JR 博多站 1F 大廳'],['尺寸・價格','通常期 ¥1,000／件／日、繁忙期 ¥1,500（2/20–25 是否繁忙期未查證）'],['付款','未查證，現場確認'],['時間','10:30–18:30']]},
+ {n:'TABINAKA（KITTE 博多マルイ 2F）',cat:'service',area:'KITTE 博多マルイ 2F',dir:'TABINAKA 博多マルイ',kw:'人工寄放 行李寄放 TABINAKA KITTE博多 預約 自由取放',link:'https://tabinaka-hakata.com/price/',lt:'TABINAKA 官方',d:'營業到 21:00 最晚，可事前預約，寄放期間可自由取放。',info:[['位置','KITTE 博多マルイ 2F'],['尺寸・價格','S ¥600／M ¥1,000／L ¥1,400／日'],['付款','未查證，預約時確認'],['時間','10:00–21:00']]},
+ {n:'福岡空港人工寄放（國際線 1F）',cat:'service',area:'福岡空港國際線 1F',dir:'福岡空港国際線 手荷物預かり',kw:'人工寄放 行李寄放 福岡空港 佐川急便 ヤマト DELIBAG',d:'退房日直奔機場的人工寄放選擇，佐川開到 21:40 最晚。',info:[['位置','福岡空港國際線 1F（國內線人工寄放官方未掲載，改用置物櫃）'],['尺寸・價格','佐川急便 100cm 以內 ¥500／101–200cm ¥1,000／件／日；ヤマト ¥1,000／件；DELIBAG ¥500／件'],['付款','未查證，現場確認'],['時間','佐川 7:30–21:40；ヤマト 7:30–20:00；DELIBAG 8:00–18:00']]},
+ {n:'ecbo cloak（手機預約寄店家）',cat:'service',area:'博多・天神',dir:'ecbo cloak 博多 天神',kw:'人工寄放 行李寄放 ecbo cloak 預約 店家 Grand Prime推薦',link:'https://cloak.ecbo.io/',lt:'ecbo cloak 官方',d:'手機預約寄提攜店家，Grand Prime 官網亦推薦這個服務。',info:[['位置','博多、天神有據點，依預約畫面選店'],['尺寸・價格','包包約 ¥500、行李箱約 ¥800／日，現行以預約畫面為準'],['付款','手機預約付款'],['時間','依各店營業時間；各店容量有限，多件可能拆多店，提前預約']]},
+ {n:'行李配送（彙整）',cat:'service',area:'博多・機場',dir:'Crosta博多 福岡空港 荷物配送',kw:'行李配送 Crosta DELIBAG CARGO PASS 機場配送 自領',d:'送飯店型本團不適用（飯店不代收），改用櫃台自領型，退房日省回博多站一趟。',info:[['Crosta ⇄ 機場','一律 ¥1,500／件，12:00 前寄、14:00 後領'],['DELIBAG','飯店門口本人取件 → 機場 ¥1,000／件，前日預約，機場 18:00 前自領'],['CARGO PASS','機場市區當日配送 ¥550 起，不收無人飯店'],['計價注意','配送按件計，無團體折扣']]},
+ {n:'置物櫃使用注意',cat:'tips',area:'寄之前先看',dir:'ロッカーコンシェルジュ JR博多駅',kw:'置物櫃 コインロッカー 使用注意 空櫃查詢 ロッカーコンシェルジュ IC卡 滿櫃',link:'https://fujielectric.co.jp/fit/solution/locker/',lt:'ロッカーコンシェルジュ',d:'大／特大口數少、週末祝日易滿，2/20、21、23 是高風險日。',info:[['最長天數','一般車站櫃含開始日 3 日、空港櫃 7 日；計日切換多為 0 時，開櫃取出即結束，再寄重新付費'],['滿櫃對策','多件大箱以人工寄放為主、置物櫃為輔，拆 2–3 個據點'],['空櫃查詢','ロッカーコンシェルジュ可查 JR 博多站＋地下鐵天神／博多站空櫃；SPACER 可預約卡位'],['使用提醒','IC 卡開櫃須同一張卡、餘額不足先加值；寄放當下拍櫃號、樓層、地標傳群組；現金、貴重品、危險物勿寄']]}
+];
+function lockerCard(c){
+  var rows=c.info.slice();if(!c.link)rows.push(['官方連結','未查證']);
+  var tag=(c.cat==='alert')?'<span class="tag niche">重要提醒</span>':(c.cat==='tips'?'<span class="tag niche">使用注意</span>':'<span class="tag">'+LOCKERLABEL[c.cat]+'</span>');
+  return '<article class="card'+(c.cat==='alert'?' alert':(c.cat==='tips'?' tips':''))+'" data-lcat="'+c.cat+'"><div class="head"><h3>'+c.n+'</h3><span class="area">'+c.area+'</span></div>'
+   +'<div>'+tag+'</div>'
+   +warnHtml(c)+'<p class="desc">'+brief(c.d,true)+'</p>'
+   +infoHtml({info:rows})
+   +'<div class="links">'+linkHtml(c)+'<a class="btn sm ghost" target="_blank" rel="noopener" href="'+gDir(c.dir||(c.n+' 福岡'))+'">Google 路線</a>'
+   +'<a class="btn sm ghost" target="_blank" rel="noopener" href="'+gSearch(c.dir||(c.n+' 福岡'))+'">地圖位置</a></div></article>';
+}
+document.getElementById('lockerCards').innerHTML=LOCKERS.map(lockerCard).join('');
+function applyLockerFilter(f){
+  var shown=0;
+  document.querySelectorAll('#lockerCards .card').forEach(function(card){
+    var pinned=(card.dataset.lcat==='alert'||card.dataset.lcat==='tips');
+    var ok=pinned||f==='all'||card.dataset.lcat===f;
+    card.classList.toggle('hidden',!ok); if(ok&&!pinned)shown++;
+  });
+  document.getElementById('lockerCount').textContent=(f==='all'?'全部共 ':'此分類共 ')+shown+' 處';
+  document.getElementById('lockerEmpty').classList.toggle('hidden',shown>0);
+}
+document.querySelectorAll('.locker-chip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    document.querySelectorAll('.locker-chip').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    ch.setAttribute('aria-pressed','true');
+    applyLockerFilter(ch.dataset.l);
+  });
+});
+applyLockerFilter('all');
+
 document.getElementById('chainCards').innerHTML=CHAINS.filter(function(c){return c.cat!=='limited';}).map(chainCard).join('');
 document.getElementById('limitedCards').innerHTML=CHAINS.filter(function(c){return c.cat==='limited'||c.limited;}).map(chainCard).join('');
 document.getElementById('limitedCount').textContent='共 '+CHAINS.filter(function(c){return c.cat==='limited'||c.limited;}).length+' 項';
@@ -2103,7 +2160,7 @@ function goInternalCard(page,title){
   var clearBtn=document.getElementById('siteSearchClear');
   var wrap=document.getElementById('siteSearch');
   if(!input||!box)return;
-  var PAGE_LABELS={home:'總覽・每日安排',map:'九州地圖探索',food:'美食（Tabelog）',spots:'景點篩選',tours:'一日遊・旅行團',pass:'交通票券',sim:'上網 eSIM',coupon:'購物優惠券',chains:'連鎖店・生活購物',limited:'期間限定',fun:'娛樂總覽',karaoke:'Karaoke',sento:'錢湯・大眾湯',live:'音樂・Live House',market:'市集・市場',cinema:'電影院',night:'深夜夜遊',morning:'晨間・早起',rainy:'雨天備案',omiyage:'伴手禮',mustbuy:'必吃必買清單',digs:'挖寶・選物・古著',gacha:'扭蛋・一番賞・特殊自販機',japanese:'實用旅行日文'};
+  var PAGE_LABELS={home:'總覽・每日安排',map:'九州地圖探索',food:'美食（Tabelog）',spots:'景點篩選',tours:'一日遊・旅行團',pass:'交通票券',sim:'上網 eSIM',coupon:'購物優惠券',chains:'連鎖店・生活購物',limited:'期間限定',fun:'娛樂總覽',karaoke:'Karaoke',sento:'錢湯・大眾湯',live:'音樂・Live House',market:'市集・市場',cinema:'電影院',night:'深夜夜遊',morning:'晨間・早起',rainy:'雨天備案',omiyage:'伴手禮',mustbuy:'必吃必買清單',digs:'挖寶・選物・古著',gacha:'扭蛋・一番賞・特殊自販機',japanese:'實用旅行日文',locker:'置物櫃・行李'};
   function sNorm(s){return String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/'/g,'').replace(/[・·]/g,' ').replace(/\s+/g,' ').trim();}
   function snippet(s,n){s=plainText(String(s||'').replace(/<[^>]*>/g,'')).replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n)+'…':s;}
   /* 中英日同義詞：打 coffee 也找得到「咖啡」、打 sukia 也找得到「すき家」 */
@@ -2112,7 +2169,7 @@ function goInternalCard(page,title){
 ['ひょうたんの回転寿司','ひょうたん寿司','天神迴轉壽司'],['釜喜利うどん','釜喜利','すだちうどん'],['路地裏カレー','Tiki','香料咖哩','スパイスカレー'],['宝雲亭','一口餃子','博多餃子'],['極味や','漢堡排','ハンバーグ','伊万里牛'],['あぷろ','韓式料理','サムギョプサル','韓国料理'],['サウスインディアン','106','印度料理','南印度','ミールス'],['ダパイダン105','港式點心','台灣料理','焼小籠包'],['イゾラ','isola','披薩','ピッツェリア','義大利料理'],['但馬屋','涮涮鍋','しゃぶしゃぶ','壽喜燒','すきやき'],['安兵衛','關東煮','おでん'],['天一','銀座天一','天婦羅','天ぷら'],['吉塚うなぎ','吉塚鰻魚','うなぎ屋','鰻魚飯'],['博多ぼて','河豚','ふぐ料理','虎河豚'],['椒房庵','明太子專門','めん鯛まぶし'],
 ['光の道','宮地嶽神社','夕陽のまつり','光之道'],['さげもん','柳川雛祭','雛祭り','ひなまつり'],['竈門神社','宝満宮','鬼滅之刃','鬼滅','炭治郎'],['櫻井神社','櫻井大神宮','嵐聖地','櫻井翔'],['関門トンネル','海底隧道','縣境線','関門海峡'],['旦過市場','北九州台所','ぬか炊き','小倉市場'],['武雄市図書館','武雄圖書館','365天圖書館'],['祐徳稲荷','祐徳神社','日本三大稻荷','鎮西日光'],['九重夢大吊橋','九重夢大橋','震動之瀑','吊橋'],['稻佐山','長崎纜車','千萬美元夜景','稲佐山'],['竹瓦温泉','砂湯','別府溫泉','共同浴場'],['黒川温泉','入湯手形','露天風呂めぐり','溫泉手形'],
 ['警固神社','警固','お固り','厄除強運固り'],['十日恵比須','十日惠比須','えびす銭','商売繁昌守'],['鳥飼八幡宮','鳥飼','色守り','組紐'],['護國神社','護国神社','音恵守','舞鶴公園梅園'],['光雲神社','黒田官兵衛','へし切長谷部','武将カード'],['紅葉八幡宮','レースお守り','蕾絲御守','紅葉鈴'],['愛宕神社','えんむすび守','博多灣夕景'],['柳川日吉神社','お多福門','結びの宝袋'],['鎮懐石八幡宮','鎮懐石','開運の導き守り','陸海空の安全守り'],['唐津神社','曳山','唐津くんち'],['陶山神社','磁器鳥居','有田燒御守','水琴鈴'],['諫早神社','推し守','アマビエ守','シン開運守'],['加藤神社','藤崎八旛宮','加藤清正','結貝守'],['星守','住吉神社星守'],['キティー肌守','キティー','Hello Kitty御守','月授與品','花まもり'],['銭洗','銭洗金運守','金運玉','必勝守'],['うまくいく守','一等星','祐徳稲荷御守'],['大楠守','宝来守','武雄神社御守'],['神ひな','青島神社御守','しあわせ守'],['花彫御守り','高千穗御守','天岩戶御守'],['愛され守','クリスタルハート守','恋木神社御守'],['くすの香','鳳凰守','無事カエル守'],['釣針守','龍神勝守','金印守'],['櫻井勝守','五色勾玉','猫鈴守'],['交通安全守水引','神水守','宗像大社御守'],
-['扭蛋','ガチャ','ガシャポン','gacha','轉蛋','扭蛋機','ガチャガチャ'],['自販機','自動販賣機','自動販売機','vending'],['#c-pla','c-pla','シープラ'],['ガチャガチャの森','扭蛋之森'],['一番くじ','一番賞','ラストワン','半券','神殘り','くじ'],['我的英雄學院','僕のヒーローアカデミア','爆豪勝己','轟焦凍'],['鬼滅','鬼滅之刃','鬼滅の刃','宇髓天元'],['ONE PIECE','ワンピース','海賊王','航海王'],['Keroro','ケロロ軍曹','Keroro軍曹'],['mofusand','貓福珊迪','モフサンド'],['魔法少女小圓','魔法少女まどか','鹿目圓'],['七龍珠','ドラゴンボール','悟空'],['排球少年','ハイキュー'],['火影忍者','ナルト','佐助','鼬'],['麵包小偷','パンどろぼう'],['Colorful Peach','カラフルピーチ'],['だし道楽','出汁自販機','飛魚出汁'],['昆蟲食','昆虫食','炸蟋蟀'],['御守自販機','油山観音'],['feed me orange','柳橙汁自販機','現搾柳橙汁'],['肉扭蛋','肉ガチャ','あか牛扭蛋'],['冷凍自販機','冷凍食品自販機']];
+['扭蛋','ガチャ','ガシャポン','gacha','轉蛋','扭蛋機','ガチャガチャ'],['自販機','自動販賣機','自動販売機','vending'],['#c-pla','c-pla','シープラ'],['ガチャガチャの森','扭蛋之森'],['一番くじ','一番賞','ラストワン','半券','神殘り','くじ'],['我的英雄學院','僕のヒーローアカデミア','爆豪勝己','轟焦凍'],['鬼滅','鬼滅之刃','鬼滅の刃','宇髓天元'],['ONE PIECE','ワンピース','海賊王','航海王'],['Keroro','ケロロ軍曹','Keroro軍曹'],['mofusand','貓福珊迪','モフサンド'],['魔法少女小圓','魔法少女まどか','鹿目圓'],['七龍珠','ドラゴンボール','悟空'],['排球少年','ハイキュー'],['火影忍者','ナルト','佐助','鼬'],['麵包小偷','パンどろぼう'],['Colorful Peach','カラフルピーチ'],['だし道楽','出汁自販機','飛魚出汁'],['昆蟲食','昆虫食','炸蟋蟀'],['御守自販機','油山観音'],['feed me orange','柳橙汁自販機','現搾柳橙汁'],['肉扭蛋','肉ガチャ','あか牛扭蛋'],['冷凍自販機','冷凍食品自販機'],['置物櫃','コインロッカー','coin locker','locker','寄物櫃'],['行李寄放','人工寄放','手荷物預かり','寄放行李'],['行李配送','荷物配送','宅配','配送'],['crosta','クロスタ'],['ecbo','cloak','エクボ'],['spacer','智慧櫃','預約置物櫃'],['grand prime寄放','飯店寄放','grand prime']];
   function expansions(term){
     var out=[term];
     SYN.forEach(function(g){if(g.indexOf(term)>=0){g.forEach(function(x){if(out.indexOf(x)<0)out.push(x);});}});
@@ -2132,6 +2189,7 @@ function goInternalCard(page,title){
   var ACT_PAGE={karaoke:'karaoke',sento:'sento',live:'live',market:'market',cinema:'cinema',night:'night',rainy:'rainy',mbakery:'morning',mwalk:'morning',mfood:'morning'};ACTS.forEach(function(c){addEntry(c.n,ACT_PAGE[c.cat]||'fun',c.d,'公休日 休店日 休園 休館 '+(CLOSED[c.n]||'公休日未查證')+' '+c.area+' '+(FUNLABEL[c.cat]||'')+' '+(c.must||'')+' '+(c.tip||'')+' '+(c.addr||'')+' '+(c.hours||'')+' '+(c.access||'')+' '+(c.ticket||'')+' '+(c.kw||'')+' '+(c.warn||'')+' '+infoText(c));});
   DIGS.forEach(function(c){addEntry(c.n,'digs',c.d,'挖寶 古著 vintage 二手 雜貨 選物 竹編 公休日 休店日 '+(CLOSED[c.n]||'公休日未查證')+' '+c.area+' '+(DIGLABEL[c.cat]||'')+' '+(c.must||'')+' '+(c.tip||'')+' '+(c.kw||'')+' '+(c.src||'')+' '+infoText(c));});
   if(typeof GACHAS!=='undefined'){GACHAS.forEach(function(c){addEntry(c.n,'gacha',c.d,'扭蛋 ガチャ ガシャポン 一番賞 一番くじ 自販機 自動販賣機 公休日 休店日 '+c.closed+' '+c.area+' '+(GACHALABEL[c.cat]||'')+(c.route?' 順路型':'')+' '+(c.kw||'')+' '+(c.warn||'')+' '+c.trans+' '+infoText(c));});}
+  if(typeof LOCKERS!=='undefined'){LOCKERS.forEach(function(c){addEntry(c.n,'locker',c.d,'置物櫃 コインロッカー 行李寄放 人工寄放 行李配送 Crosta ecbo SPACER Grand Prime寄放 28吋 大箱 特大 '+c.area+' '+(LOCKERLABEL[c.cat]||'')+' '+(c.kw||'')+' '+(c.warn||'')+' '+infoText(c));});}
   addEntry('天神・博多品牌巡禮路線','digs','Solaria Plaza 一次逛 HARE、LOWRYS FARM、DOORS；福岡 PARCO 一次逛 HARE、URBAN RESEARCH（2027/2/28 閉館、這趟是最後一週）；Canal City 一次逛 LAKOLE、niko and...、GLOBAL WORK；mina 天神逛 UNIQLO、GU','LAKOLE ラコレ niko ニコアンド HARE ハレ GLOBAL WORK LOWRYS FARM URBAN RESEARCH DOORS SENSE OF PLACE FREAKS STORE AZUL moussy WEGO SPINNS 日系休閒品牌 巡禮路線','日系休閒品牌推薦');
   addEntry('大名古著徒步路線','digs','從天神站出發，大名巷弄步行串連西海岸、TWOFACE、alconne、Ace in the Hole、古着屋 JAM，留半天慢慢逛','古著 vintage 二手 挖寶 大名 徒步路線','大名古著徒步路線');
   addEntry('隱匿挖寶店怎麼找','digs','沒有招牌、開在二樓或巷弄深處是常態，Google Maps 先存好位置、營業時間出發前再確認、很多小店只收現金','ももち浜ストア 路地裏 隱匿 穴場 電視介紹 挖寶 巷弄','隱匿挖寶店怎麼找');
@@ -2202,6 +2260,7 @@ function goInternalCard(page,title){
       if(page==='spots'){activeCats.clear();document.querySelectorAll('#catFilters .chip').forEach(function(x){x.setAttribute('aria-pressed','false');});document.getElementById('prefSelect').value='all';document.getElementById('timeSelect').value='999';document.getElementById('spotSearch').value='';renderSpots();}
       if(page==='japanese'){document.querySelectorAll('.jp-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.j==='all'?'true':'false');});if(typeof applyJpFilter==='function')applyJpFilter('all');}
       if(page==='mustbuy'){if(typeof applyMustBuyFilter==='function')applyMustBuyFilter('all');}
+      if(page==='locker'){document.querySelectorAll('.locker-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.l==='all'?'true':'false');});if(typeof applyLockerFilter==='function')applyLockerFilter('all');}
       if(page==='gacha'){document.querySelectorAll('.gacha-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g==='all'?'true':'false');});if(typeof applyGachaFilter==='function')applyGachaFilter('all');}
       if(page==='tours'){document.querySelectorAll('.tour-chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.t==='all'?'true':'false');});if(typeof applyTourFilter==='function')applyTourFilter('all');}
     }catch(err){}
