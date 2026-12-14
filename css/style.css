@@ -138,17 +138,18 @@ main{padding-top:12px}
 .kyushu-svg-wrap{max-width:460px;margin:4px auto}
 .kyushu-svg{width:100%;height:auto;display:block}
 .pref-g{cursor:pointer;outline:none}
-.pref-g path{fill:var(--sage-soft);stroke:var(--sage-d);stroke-width:1.6;stroke-linejoin:round;transition:fill .15s}
-.pref-g:nth-child(odd) path{fill:var(--card2)}
+.pref-g path{fill:var(--sage-soft);stroke:var(--sage-d);stroke-width:1.5;stroke-linejoin:round;transition:fill .15s}
+.pref-g.alt path{fill:var(--card2)}
 .pref-g:hover path,.pref-g:focus-visible path{fill:var(--sage-bg)}
 .pref-g[aria-pressed="true"] path{fill:var(--sage)}
-.pref-g text{fill:var(--ink);pointer-events:none}
+.pref-g text{fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
 .pref-g .pn{font-size:17px;font-weight:700;letter-spacing:.06em;font-family:var(--font-title)}
 .pref-g .pc{font-size:9.5px;fill:var(--ink2)}
-.pref-g[aria-pressed="true"] text{fill:#fff}
+.pref-g[aria-pressed="true"] text{fill:#fff;stroke:var(--sage)}
 .pref-g[aria-pressed="true"] .pc{fill:#e9f0e4}
 .sea-label{font-size:10px;fill:var(--blue);letter-spacing:.35em;opacity:.75}
 .hakata-badge{pointer-events:none}
+.hakata-badge text{stroke:none}
 @media(max-width:520px){.pref-g .pn{font-size:16px}.pref-g .pc{font-size:9px}}
 
 /* map */
@@ -278,7 +279,7 @@ html{scroll-padding-top:112px}
 @media(max-width:860px){
   #mapEl{height:380px}
   .kyushu-svg-wrap{max-width:520px}
-  .pref-g path{stroke-width:2.4}
+  .pref-g path{stroke-width:1.9}
   .place-list-panel{padding:14px}
 }
 @media(max-width:700px){
