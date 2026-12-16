@@ -17,7 +17,7 @@
   document.querySelectorAll('.save-place').forEach(b=>{
    const saved=list.some(p=>p.name===b.dataset.name)
    b.setAttribute('aria-pressed',String(saved))
-   b.textContent=saved?'✓ 已加入':'＋ 加入清單'
+   b.title=(saved?'取消收藏':'收藏')+' '+b.dataset.name
   })
  }
  function save(){
@@ -25,7 +25,7 @@
   sync()
  }
  function show(){
-  status.textContent=!list.length?'從地點卡片按「加入清單」，就能在這裡找到它。':persistent?'這份清單保存在目前的瀏覽器。':'瀏覽器不允許儲存，請先複製清單。'
+  status.textContent=!list.length?'點一下卡片右上角的書籤，就能在這裡找到收藏的地點。':persistent?'這份清單保存在目前的瀏覽器。':'瀏覽器不允許儲存，請先複製清單。'
   copy.hidden=!list.length
   dialog.querySelector('ul').replaceChildren(...list.map((p,i)=>{
    const row=document.createElement('li'),a=document.createElement('a'),del=document.createElement('button')
@@ -50,7 +50,10 @@
    if(!name||!url)continue
    const b=document.createElement('button')
    b.type='button';b.className='save-place';b.dataset.name=name;b.setAttribute('aria-label','收藏 '+name)
-   b.onclick=()=>{
+   b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-4.8L5 21Z"/></svg>'
+   card.classList.add('bookmark-card')
+   b.onclick=e=>{
+    e.stopPropagation()
     const i=list.findIndex(p=>p.name===name)
     if(i<0)list.push({name,url});else list.splice(i,1)
     save()

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://font.emtech.cc/css/GenSenRoundedTW/500">
 <link rel="stylesheet" href="https://font.emtech.cc/css/GenSenRoundedTW/700">
 <link rel="stylesheet" href="https://font.emtech.cc/css/GenSenRoundedTW/900">
-<link rel="stylesheet" href="css/style.css?v=3.0.0">
+<link rel="stylesheet" href="css/style.css?v=3.0.1">
 </head>
 <body>
 <header class="top">
@@ -157,7 +157,7 @@
       <p class="small" id="prefInfo">全部縣市。福岡縣內多在 1 小時內；熊本約 40 分、長崎與由布院約 2 小時、高千穗參加一日遊團。</p>
     </div>
     <div class="place-list-panel">
-      <h3>列出的地點介紹</h3>
+      <h3 id="mapListTitle" aria-live="polite">推薦地點</h3>
       <div id="placeList"></div>
     </div>
     </div>
@@ -171,7 +171,7 @@
     <div id="mapFallback">
       <img id="mapFallbackImg" src="assets/kyushu-map-static.png" alt="九州推薦地點靜態地圖，標示博多、太宰府、糸島、門司港、熊本、高千穗、長崎、由布院的位置" width="1000" height="560" loading="lazy" decoding="async">
       <p class="small"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
-      <p class="small">互動地圖在此裝置無法載入，改顯示這張靜態地圖；地點介紹與交通請看上方「列出的地點介紹」清單，每個地點都有 Google 路線連結。</p>
+      <p class="small">互動地圖在此裝置無法載入，改顯示這張靜態地圖；地點介紹與交通請看上方「推薦地點」清單，每個地點都有 Google 路線連結。</p>
       <button type="button" class="btn sm" id="mapRetryBtn">重新載入互動地圖</button>
     </div>
   </section>
@@ -305,21 +305,21 @@
     <p class="food-count" id="tourCount"></p>
     <div class="cards" id="tourCards" style="margin-top:10px"></div>
     <p class="small hidden" id="tourEmpty">這個路線目前沒有團，試試其他路線。</p>
-    <div class="note"><b>訂團前必看：</b>拼團遲到逾時不候、不退款；前一天 17:00–21:00 供應商寄導遊與集合資訊，檢查垃圾郵件。山區車程單程 2–3 小時，備暈車藥、好走的鞋與保暖外套。</div>
+    <div class="note">挑選一日遊時，先確認行車時間、是否含門票、成團門檻與取消規則。班次與費用以平台公告為準。</div>
   </section>
   <section class="block">
     <h2>一日遊快速比較表</h2>
     <table>
-      <tr><th>路線</th><th>平台</th><th>參考價／人</th><th>時長</th><th>集合</th><th>亮點</th></tr>
-      <tr><td><b>高千穗＋阿蘇</b></td><td>Klook</td><td>NT$1,456 起</td><td>約 10 小時</td><td>07:50 羅森東方飯店</td><td>高千穗遊船可選、草千里</td></tr>
-      <tr><td><b>高千穗神話線</b></td><td>KKday</td><td>NT$1,432–2,863</td><td>約 10 小時</td><td>07:50 羅森東方飯店</td><td>上色見＋高千穗神社</td></tr>
-      <tr><td><b>由布院＋別府</b></td><td>Klook／KKday</td><td>NT$1,442 起</td><td>9–10.5 小時</td><td>08:30 羅森東方飯店</td><td>由布院之森列車可選</td></tr>
-      <tr><td><b>太宰府＋柳川（自助套票）</b></td><td>KKday 票券</td><td>NT$785</td><td>自訂（2 日內有效）</td><td>天神／藥院站兌換</td><td>西鐵＋柳川遊船＋梅枝餅</td></tr>
-      <tr><td><b>熊本城＋南阿蘇鐵道</b></td><td>Klook／KKday</td><td>NT$1,432 起</td><td>8–10 小時</td><td>博多站周邊（依訂單）</td><td>南阿蘇鐵道＋草千里，二選一黑川／熊本城</td></tr>
-      <tr><td><b>長崎</b></td><td>Klook／KKday</td><td>NT$3,072 起（KKday）</td><td>9.5–9.7 小時</td><td>07:50 或 12:50 羅森東方飯店</td><td>哥拉巴園、稻佐山夜景</td></tr>
-      <tr><td><b>北九州・門司港＋皿倉山</b></td><td>Klook</td><td>NT$1,444 起</td><td>約 10 小時</td><td>冬季 10:00 羅森東方飯店</td><td>唐戶市場＋元乃隅＋夜景</td></tr>
-      <tr><td><b>糸島</b></td><td>KKday／Klook</td><td>HK$436 起／NT$1,440 起</td><td>約 10 小時</td><td>08:50 羅森東方飯店</td><td>白絲瀑布＋二見浦＋冬季草莓</td></tr>
-      <tr><td><b>包車 10 小時</b></td><td>Klook／KKday</td><td>NT$12,925 起／台</td><td>10 小時</td><td>飯店接送</td><td>行程自訂</td></tr>
+      <tr><th>路線</th><th>平台</th><th>參考價／人</th><th>時長</th><th>亮點</th></tr>
+      <tr><td><b>高千穗＋阿蘇</b></td><td>Klook</td><td>NT$1,456 起</td><td>約 10 小時</td><td>高千穗遊船可選、草千里</td></tr>
+      <tr><td><b>高千穗神話線</b></td><td>KKday</td><td>NT$1,432–2,863</td><td>約 10 小時</td><td>上色見＋高千穗神社</td></tr>
+      <tr><td><b>由布院＋別府</b></td><td>Klook／KKday</td><td>NT$1,442 起</td><td>9–10.5 小時</td><td>由布院之森列車可選</td></tr>
+      <tr><td><b>太宰府＋柳川（自助套票）</b></td><td>KKday 票券</td><td>NT$785</td><td>自訂（2 日內有效）</td><td>西鐵＋柳川遊船＋梅枝餅</td></tr>
+      <tr><td><b>熊本城＋南阿蘇鐵道</b></td><td>Klook／KKday</td><td>NT$1,432 起</td><td>8–10 小時</td><td>南阿蘇鐵道＋草千里，二選一黑川／熊本城</td></tr>
+      <tr><td><b>長崎</b></td><td>Klook／KKday</td><td>NT$3,072 起（KKday）</td><td>9.5–9.7 小時</td><td>哥拉巴園、稻佐山夜景</td></tr>
+      <tr><td><b>北九州・門司港＋皿倉山</b></td><td>Klook</td><td>NT$1,444 起</td><td>約 10 小時</td><td>唐戶市場＋元乃隅＋夜景</td></tr>
+      <tr><td><b>糸島</b></td><td>KKday／Klook</td><td>HK$436 起／NT$1,440 起</td><td>約 10 小時</td><td>白絲瀑布＋二見浦＋冬季草莓</td></tr>
+      <tr><td><b>包車 10 小時</b></td><td>Klook／KKday</td><td>NT$12,925 起／台</td><td>10 小時</td><td>可自選景點</td></tr>
     </table>
   </section>
 </div>
@@ -335,7 +335,7 @@
       <button class="chip" data-c="history" aria-pressed="false">歷史古蹟</button>
       <button class="chip" data-c="shrine" aria-pressed="false">神社參訪</button>
       <button class="chip" data-c="view" aria-pressed="false">夜景・展望</button>
-      <button class="chip" data-c="food" aria-pressed="false">吃貨行程</button>
+      <button class="chip" data-c="food" aria-pressed="false">在地美食</button>
       <button class="chip" data-c="exp" aria-pressed="false">體驗</button>
       <button class="chip" data-c="rainy" aria-pressed="false">雨天 OK</button>
     </div>
@@ -355,16 +355,16 @@
     <p class="small hidden" id="spotEmpty">沒有符合的景點，試著放寬篩選條件。</p>
   </section>
   <section class="block">
-    <h2>自由日行程範例（直接套用）</h2>
+    <h2>依興趣探索地點</h2>
     <div class="cards">
-      <div class="card"><h3>購物組一日</h3><p class="desc">博多站 AMU PLAZA・阪急 → 天神（地下街、PARCO、大丸）→ LaLaport 鋼彈 → Canal City。不用買 Pass。</div>
-      <div class="card"><h3>神社歷史組一日</h3><p class="desc">櫛田神社・東長寺 → 太宰府天滿宮＋九州國立博物館 → 博多町家ふるさと館。</div>
-      <div class="card"><h3>自然組一日（糸島）</h3><p class="desc">JR 筑肥線到筑前前原轉昭和巴士：牡蠣小屋午餐 → 芥屋大門或海灘咖啡 → 櫻井二見浦夕陽。巴士班次少，先查回程末班車。</div>
-      <div class="card"><h3>ANIME 聖地組一日</h3><p class="desc">LaLaport ν 鋼彈＋Gundam Park → 天神 PARCO・博多站 ANIME 樓層 → 上色見熊野座神社（《螢火之森》氛圍）。</div>
-      <div class="card"><h3>長程組一日（擇一）</h3><p class="desc">熊本城（新幹線 40 分）／長崎哥拉巴園＋稻佐山夜景（約 2 小時）／由布院金鱗湖（約 2 小時，需劃位）。三選一。</div>
-      <div class="card"><h3>太宰府＋柳川一日（西鐵）</h3><p class="desc">天神搭西鐵到太宰府（梅枝餅）→ 柳川遊船＋鰻魚蒸籠飯 → 回天神。JR Pass 用不到，買西鐵套票。遊船路線依水位和當日公告調整。</div>
-      <div class="card"><h3>小眾私房組半日</h3><p class="desc">篠栗南藏院臥佛＋九大之森 → 福間宮地嶽神社等「光之道」夕陽（下午先領整理券）。</div>
-      <div class="card"><h3>甜點＋伴手禮組半日</h3><p class="desc">藥院 16 区＋Prince of the Fruit → 天神 I’m donut?、伊都きんぐ → 博多站 MING・DEITOS 買伴手禮。</div>
+      <div class="card"><h3>購物</h3><p class="desc">博多站 AMU PLAZA・阪急、天神（地下街、PARCO、大丸）→ LaLaport 鋼彈、Canal City。不用買 Pass。</div>
+      <div class="card"><h3>神社歷史</h3><p class="desc">櫛田神社・東長寺、太宰府天滿宮＋九州國立博物館、博多町家ふるさと館。</div>
+      <div class="card"><h3>自然（糸島）</h3><p class="desc">JR 筑肥線到筑前前原轉昭和巴士：牡蠣小屋午餐、芥屋大門或海灘咖啡、櫻井二見浦夕陽。巴士班次少，先查回程末班車。</div>
+      <div class="card"><h3>ANIME 聖地</h3><p class="desc">LaLaport ν 鋼彈＋Gundam Park、天神 PARCO・博多站 ANIME 樓層、上色見熊野座神社（《螢火之森》氛圍）。</div>
+      <div class="card"><h3>跨縣市景點</h3><p class="desc">熊本城（新幹線 40 分）／長崎哥拉巴園＋稻佐山夜景（約 2 小時）／由布院金鱗湖（約 2 小時，需劃位）。三選一。</div>
+      <div class="card"><h3>太宰府＋柳川一日（西鐵）</h3><p class="desc">天神搭西鐵到太宰府（梅枝餅）→ 柳川遊船＋鰻魚蒸籠飯、回天神。JR Pass 用不到，買西鐵套票。遊船路線依水位和當日公告調整。</div>
+      <div class="card"><h3>小眾私房</h3><p class="desc">篠栗南藏院臥佛＋九大之森、福間宮地嶽神社等「光之道」夕陽（下午先領整理券）。</div>
+      <div class="card"><h3>甜點＋伴手禮</h3><p class="desc">藥院 16 区＋Prince of the Fruit、天神 I’m donut?、伊都きんぐ、博多站 MING・DEITOS 買伴手禮。</div>
     </div>
   </section>
 </div>
@@ -520,13 +520,13 @@
     <div class="cards" id="limitedCards" style="margin-top:10px"></div>
   </section>
   <section class="block">
-    <h2>期間限定雷達：出發前這樣追</h2>
+    <h2>期間限定商品怎麼查</h2>
     <table>
-      <tr><th style="min-width:110px">時間</th><th>要查什麼</th><th>去哪查</th></tr>
-      <tr><td><b>出發前 30 天</b></td><td>animate Cafe 當期聯名是哪個 IP、要不要抽選預約；Space Galleria 有料展覽檔期；PARCO／AMU PLAZA／博多 Marui 的 Pop-up 排程；百貨地下街的草莓與甜點祭</td><td>animate 官網活動頁、各商場官網 Events、IP 官方 X（Twitter）</td></tr>
-      <tr><td><b>出發前 7 天</b></td><td>熱門新品的整理券／事前抽選結果、每人限購數量、聯名咖啡的剩餘時段；福岡 PARCO 閉館前最後營業與特賣公告</td><td>各店官方 X、ちいかわらんど等 IP 官方資訊站、商場公告</td></tr>
-      <tr><td><b>到達當天</b></td><td>先看當日 X 有沒有臨時整理券或售完公告，再決定先衝哪一家；限定品先買，逛街行程排後面</td><td>店鋪官方 X、Google Maps 最新評論</td></tr>
-      <tr><td><b>在日本期間</b></td><td>名產的季節限定口味（甘王草莓、二月梅花季商品）看到先買；超商週替限定甜點每週二左右換檔，喜歡就當天買</td><td>博多站 MING・DEITOS、三家超商官網新品頁</td></tr>
+      <tr><th style="min-width:110px">項目</th><th>要查什麼</th><th>去哪查</th></tr>
+      <tr><td><b>聯名活動</b></td><td>animate Cafe 當期聯名是哪個 IP、要不要抽選預約；Space Galleria 有料展覽檔期；PARCO／AMU PLAZA／博多 Marui 的 Pop-up 排程；百貨地下街的草莓與甜點祭</td><td>animate 官網活動頁、各商場官網 Events、IP 官方 X（Twitter）</td></tr>
+      <tr><td><b>限量新品</b></td><td>熱門新品的整理券／事前抽選結果、每人限購數量、聯名咖啡的剩餘時段；福岡 PARCO 閉館前最後營業與特賣公告</td><td>各店官方 X、ちいかわらんど等 IP 官方資訊站、商場公告</td></tr>
+      <tr><td><b>售票公告</b></td><td>先看當日 X 有沒有臨時整理券或售完公告，再決定先衝哪一家；限定品先買，逛街行程排後面</td><td>店鋪官方 X、Google Maps 最新評論</td></tr>
+      <tr><td><b>地方特產</b></td><td>名產的季節限定口味（甘王草莓、二月梅花季商品）看到先買；超商週替限定甜點每週二左右換檔，喜歡就當天買</td><td>博多站 MING・DEITOS、三家超商官網新品頁</td></tr>
     </table>
     <ul class="tight">
       <li><b>常設店 ≠ 快閃店：</b>商品與特典不同，核對活動名稱、大樓與樓層再去。</li>
@@ -698,7 +698,7 @@
       <tr><td><b>JR 博多站</b><br>MING・DEITOS・阪急 B1</td><td>含稅標準價<br>（新制事後退稅）</td><td>★★★★★ 最齊全</td><td>一次買齊、送禮主力</td><td>傍晚熱門品易售完；建議提早購買，別拖到離境日</td></tr>
       <tr><td><b>福岡機場國際線</b><br>出境後免稅店（3F）</td><td><b>免稅價，最便宜</b></td><td>★★★ 定番為主</td><td>最後補買、自用</td><td>7:00～最後一班國際線；過了安檢就回不去市區，缺貨只能放棄</td></tr>
       <tr><td><b>福岡機場國內線</b><br>2F 土產店街</td><td>含稅價</td><td>★★★★＋機場限定</td><td>想要機場限定款的人</td><td>與國際線不同航廈，接駁巴士約 10 分；非免稅</td></tr>
-      <tr><td><b>天神百貨</b><br>岩田屋・大丸 B2</td><td>含稅，偏高</td><td>★★★ 精品和菓子</td><td>送重要對象</td><td>買完要提回飯店，先想好行李空間</td></tr>
+      <tr><td><b>天神百貨</b><br>岩田屋・大丸 B2</td><td>含稅，偏高</td><td>★★★ 精品和菓子</td><td>送重要對象</td><td>注意包裝尺寸與行李空間</td></tr>
       <tr><td><b>超市・唐吉・藥妝</b></td><td><b>散裝零食最便宜</b></td><td>★★ 零食類</td><td>自用、辦公室分食</td><td>多為簡易包裝；唐吉可疊券（見購物券頁）</td></tr>
       <tr><td><b>神社授與所</b><br>太宰府・竈門・櫛田・警固・筥崎宮等</td><td>初穗料（約 ¥1,000–¥2,000 為主，以現場為準）</td><td>★★★★★ 御守・緣起物唯一通路</td><td>買御守、御朱印、破魔矢</td><td>只有該神社買得到該款御守；授與所多在 9:00–17:00，參拜日提早去，熱門款可能售完</td></tr>
     </table></div>
@@ -846,7 +846,7 @@
       <div class="jp-num"><div class="n">2 人</div><div class="k">ふたり</div><div class="r">Futari</div></div>
       <div class="jp-num"><div class="n">3 人</div><div class="k">さんにん</div><div class="r">Sannin</div></div>
       <div class="jp-num"><div class="n">4 人</div><div class="k">よにん</div><div class="r">Yonin</div></div>
-      <div class="jp-num"><div class="n">11 位</div><div class="k">じゅういちにん</div><div class="r">Juuichinin</div></div>
+      <div class="jp-num"><div class="n">5 人</div><div class="k">ごにん</div><div class="r">Gonin</div></div>
       <div class="jp-num"><div class="n">1 個</div><div class="k">ひとつ</div><div class="r">Hitotsu</div></div>
       <div class="jp-num"><div class="n">2 個</div><div class="k">ふたつ</div><div class="r">Futatsu</div></div>
       <div class="jp-num"><div class="n">3 個</div><div class="k">みっつ</div><div class="r">Mittsu</div></div>
@@ -889,13 +889,13 @@
 <button type="button" id="backTop" aria-label="回到頁面頂部">↑ 回到頂部</button>
 <footer>
   <p>資料來源：Klook／KKday 商品頁、Tabelog 百名店名單、各店與場館官方資訊（2026/12/11 查證，連結附於各分頁）。票價、折扣、營業時間與檔期可能變動，出發前以官方頁面為準。</p>
-  <p class="version">福岡旅行規劃工具 v3.0.0</p>
+  <p class="version">福岡旅行規劃工具 v3.1.0</p>
 </footer>
 </div>
 <script src="js/maplibre.js"></script>
 <script src="js/map-helpers.js"></script>
-<script src="js/data.js?v=3.0.0"></script>
-<script src="js/app.js?v=3.0.0"></script>
-<script src="js/shortlist.js?v=1"></script>
+<script src="js/data.js?v=3.1.0"></script>
+<script src="js/app.js?v=3.1.0"></script>
+<script src="js/shortlist.js?v=2"></script>
 </body>
 </html>
