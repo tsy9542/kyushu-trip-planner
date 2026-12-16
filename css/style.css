@@ -435,3 +435,16 @@ footer{padding-bottom:90px}
  #page-map .day{padding:10px 8px;grid-template-columns:42px minmax(0,1fr)}
  #placeList{max-height:52dvh}
 }
+#mapWrap{isolation:isolate}
+#mapWrap[hidden],.locate[hidden]{display:none}
+#mapEl{isolation:isolate;font-family:inherit;font-size:14px}
+#mapLoading{z-index:2}
+.map-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.88rem;margin-bottom:10px}
+.map-toolbar .btn{flex:none}
+#mapEl .guide-pin{display:grid;place-items:center;background:#3a614d;color:#fff;border-radius:50%;font:bold 13px/1 system-ui;border:2px solid white;box-shadow:0 1px 5px #112f3e44}
+#mapEl .guide-pin.selected,#mapEl .guide-pin:hover,#mapEl .guide-pin:focus{background:#a4462d;outline:3px solid #fff9}
+#mapEl .leaflet-popup-content{font:15px/1.55 var(--font-body)}
+#mapEl .map-link{display:block;font-size:14px;margin-top:7px;text-decoration:underline}
+#placeList .locate{margin-inline-start:6px}
+#placeList .day.map-selected{outline-offset:-3px;background:var(--sage-bg)}
+#mapEl .leaflet-control-attribution{font-size:10px}
