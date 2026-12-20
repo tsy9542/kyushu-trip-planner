@@ -195,6 +195,7 @@
         <button class="chip food-chip" data-f="ramen" aria-pressed="false">拉麵・沾麵・烏龍麵</button>
         <button class="chip food-chip" data-f="nabe" aria-pressed="false">鍋物 もつ鍋・水炊き</button>
         <button class="chip food-chip" data-f="yakiniku" aria-pressed="false">燒肉・和牛・牛舌</button>
+        <button class="chip food-chip" data-f="yakitori" aria-pressed="false">串燒・燒鳥</button>
         <button class="chip food-chip" data-f="seafood" aria-pressed="false">海鮮・壽司・明太子料理</button>
         <button class="chip food-chip" data-f="local" aria-pressed="false">博多小吃・定食・天婦羅</button>
       </div>
@@ -211,7 +212,7 @@
     <div class="filter-group">
       <div class="fg-label">③ 夜生活・地區</div>
       <div class="filters" style="margin:4px 0 0">
-        <button class="chip food-chip" data-f="izakaya" aria-pressed="false">居酒屋・燒鳥</button>
+        <button class="chip food-chip" data-f="izakaya" aria-pressed="false">居酒屋</button>
         <button class="chip food-chip" data-f="bar" aria-pressed="false">酒吧 BAR・屋台BAR</button>
         <button class="chip food-chip" data-f="area" aria-pressed="false">近郊・他縣美食</button>
       </div>
@@ -263,14 +264,13 @@
       </div>
     </div>
     <div class="filter-group">
-      <div class="fg-label">⑨ 串揚げ・馬肉・壽司・燒鳥・甜點飲品</div>
+      <div class="fg-label">⑨ 串揚げ・馬肉・壽司・甜點飲品</div>
       <div class="filters" style="margin:4px 0 0">
-        <button class="chip food-chip" data-f="kushiage" aria-pressed="false">串揚げ</button>
+        <button class="chip food-chip" data-f="kushiage" aria-pressed="false">炸串・串揚げ</button>
         <button class="chip food-chip" data-f="baniku" aria-pressed="false">馬肉</button>
         <button class="chip food-chip" data-f="sea" aria-pressed="false">東南亞（泰式・越南）</button>
         <button class="chip food-chip" data-f="sushiya" aria-pressed="false">壽司（板前）</button>
         <button class="chip food-chip" data-f="soba" aria-pressed="false">蕎麥</button>
-        <button class="chip food-chip" data-f="yakitori" aria-pressed="false">燒鳥</button>
         <button class="chip food-chip" data-f="don" aria-pressed="false">丼飯・親子丼</button>
         <button class="chip food-chip" data-f="teppan" aria-pressed="false">鐵板燒・大阪燒</button>
         <button class="chip food-chip" data-f="craftbeer" aria-pressed="false">精釀啤酒・酒吧</button>
@@ -280,9 +280,16 @@
         <button class="chip food-chip" data-f="patisserie" aria-pressed="false">甜點專門・下午茶</button>
       </div>
     </div>
-    <p class="food-count" id="foodCount"></p>
+    <div id="foodResults" style="scroll-margin-top:9rem">
+      <div class="filters" style="align-items:center">
+        <input id="foodSearch" type="search" aria-label="在美食分類中搜尋" placeholder="店名、地區、料理或多人聚餐" style="flex:1 1 230px;min-width:0;min-height:44px">
+        <button type="button" class="chip" id="resetFood">清除篩選</button>
+      </div>
+      <p class="food-count" id="foodCount" aria-live="polite"></p>
+      <p class="small">「每人消費參考」取自 Tabelog 食客回報，實際金額依點餐而定。多人聚餐請先確認能否同桌。</p>
+    </div>
     <div class="cards" id="foodCards" style="margin-top:10px"></div>
-    <p class="small hidden" id="foodEmpty">這個分類目前沒有店家，試試其他分類。</p>
+    <p class="small hidden" id="foodEmpty">找不到符合條件的店家，請更換關鍵字或清除篩選。</p>
   </section>
 </div>
 <!-- ================= TOURS ================= -->
@@ -894,8 +901,8 @@
 </footer>
 </div>
 <script src="js/guide-map.js?v=1"></script>
-<script src="js/data.js?v=3.1.0"></script>
-<script src="js/app.js?v=3.2.0"></script>
+<script src="js/data.js?v=3.3.0"></script>
+<script src="js/app.js?v=3.3.0"></script>
 <script src="js/shortlist.js?v=2"></script>
 </body>
 </html>
