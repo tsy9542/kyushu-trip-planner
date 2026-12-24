@@ -1,5 +1,7 @@
 # 九州旅行規劃工具
 
+[支持這個專案](https://sponsor.madebyseren.com/support?project=kyushu)
+
 從福岡出發，用地圖找景點，依飲食偏好選餐廳，並比較近郊路線、交通票券和住宿區域。
 
 [開啟旅行工具](https://tsy9542.github.io/kyushu-trip-planner/)
